@@ -261,6 +261,16 @@ export function readSource(source) {
       manualBlock = item.standalone ? cite.blockId : undefined;
       const text = unmark(raw);
       if (!text || item.reviewOnly) continue;
+      // Printed page numbers can look like alternative step references (e.g. 1 / 2).
+      // Use the page position and actual pagination so a real numbered choice survives.
+      const box = cite.bbox;
+      const folio = box && (box[1] >= .90 || box[3] <= .09) && /^(\d+)\s*\/\s*(\d+)$/u.exec(text);
+      if (folio && Number(folio[1]) === cite.page && Number(folio[2]) === source.pages) continue;
+      if (/^(?:references|bibliography|sources)\s*[:：]?$/iu.test(text)) {
+        current = undefined;
+        field = undefined;
+        continue;
+      }
       if (item.role==="figure-text" && !stageHeading(text) && !fieldLine(text)) continue;
       if (item.role === "field-label" || (item.role === "form-field" && !fieldLine(text) && !stageHeading(text))) {
         field = undefined;

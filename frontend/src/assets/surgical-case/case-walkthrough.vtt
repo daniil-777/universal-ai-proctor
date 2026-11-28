@@ -1,0 +1,112 @@
+WEBVTT
+
+00:00:00.400 --> 00:00:03.982
+An operative brief, a scanned theatre card, and a completed
+
+00:00:03.982 --> 00:00:07.205
+handover form describe one case in three different ways.
+
+00:00:07.476 --> 00:00:10.207
+Follow a simulated laparoscopic cholecystectomy from
+
+00:00:10.207 --> 00:00:12.938
+its documents to a stage guide.
+
+00:00:13.958 --> 00:00:16.966
+Open the surgical case on the Cueveris home page.
+
+00:00:17.237 --> 00:00:20.032
+The operative brief has two illustrated pages.
+
+00:00:20.303 --> 00:00:21.881
+The theatre card is a scan.
+
+00:00:22.152 --> 00:00:24.755
+The handover form contains five saved fields.
+
+00:00:25.776 --> 00:00:27.248
+Choose Process example.
+
+00:00:27.518 --> 00:00:30.537
+Cueveris reads the digital text, recognizes writing on
+
+00:00:30.537 --> 00:00:33.556
+the scanned card, and reads the form values.
+
+00:00:33.827 --> 00:00:37.133
+The processing history shows which files supplied evidence.
+
+00:00:37.404 --> 00:00:39.346
+The reading takes place in your browser.
+
+00:00:40.366 --> 00:00:42.596
+The guide contains six stages, from
+
+00:00:42.596 --> 00:00:44.825
+team time-out to sign-out and handover.
+
+00:00:45.096 --> 00:00:47.442
+Open the case guide to inspect how
+
+00:00:47.442 --> 00:00:49.789
+each stage connects to the original documents.
+
+00:00:50.810 --> 00:00:53.093
+Select cystic duct and artery control.
+
+00:00:53.364 --> 00:00:56.585
+The brief lists the critical view review as a prerequisite.
+
+00:00:56.856 --> 00:01:00.717
+Open the citation to inspect the original wording on page two.
+
+00:01:01.738 --> 00:01:03.786
+Open the theatre observation card.
+
+00:01:04.057 --> 00:01:06.105
+Its text was recovered from the image.
+
+00:01:06.376 --> 00:01:08.274
+Compare the reading with the scanned page.
+
+00:01:08.545 --> 00:01:10.337
+Image review is marked pending.
+
+00:01:11.358 --> 00:01:14.920
+Open specimen and handover, then expand Document fields.
+
+00:01:15.191 --> 00:01:17.026
+The specimen label is gallbladder.
+
+00:01:17.297 --> 00:01:19.729
+The recorded count status is reconciled.
+
+00:01:20.000 --> 00:01:22.154
+Both values come from the saved form.
+
+00:01:23.175 --> 00:01:25.116
+To try the upload yourself, download
+
+00:01:25.116 --> 00:01:27.058
+the three files from the case.
+
+00:01:27.329 --> 00:01:30.123
+Choose Upload documents and select them together.
+
+00:01:30.394 --> 00:01:32.282
+Your copies pass through the same
+
+00:01:32.282 --> 00:01:34.170
+browser reader as the stored example.
+
+00:01:35.191 --> 00:01:38.286
+Open the completed guide and choose Export guide
+
+00:01:38.286 --> 00:01:40.994
+to save its stages, fields, and citations.
+
+00:01:41.264 --> 00:01:44.189
+A reviewer can now compare the documented plan
+
+00:01:44.189 --> 00:01:46.747
+with a recording before confirming what happened.

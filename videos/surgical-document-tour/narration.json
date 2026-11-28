@@ -1,0 +1,47 @@
+[
+  [
+    "The surgical case",
+    "An operative brief, a scanned theatre card, and a completed handover form describe one case in three different ways.",
+    "Follow a simulated laparoscopic cholecystectomy from its documents to a stage guide."
+  ],
+  [
+    "Inside the case file",
+    "Open the surgical case on the Cueveris home page. The operative brief has two illustrated pages.",
+    "The theatre card is a scan. The handover form contains five saved fields."
+  ],
+  [
+    "Process the example",
+    "Choose Process example. Cueveris reads the digital text, recognizes writing on the scanned card, and reads the form values.",
+    "The processing history shows which files supplied evidence. The reading takes place in your browser."
+  ],
+  [
+    "Review the sequence",
+    "The guide contains six stages, from team time-out to sign-out and handover.",
+    "Open the case guide to inspect how each stage connects to the original documents."
+  ],
+  [
+    "Trace a prerequisite",
+    "Select cystic duct and artery control. The brief lists the critical view review as a prerequisite.",
+    "Open the citation to inspect the original wording on page two."
+  ],
+  [
+    "Check the scan",
+    "Open the theatre observation card. Its text was recovered from the image.",
+    "Compare the reading with the scanned page. Image review is marked pending."
+  ],
+  [
+    "Inspect the form",
+    "Open specimen and handover, then expand Document fields.",
+    "The specimen label is gallbladder. The recorded count status is reconciled. Both values come from the saved form."
+  ],
+  [
+    "Upload local copies",
+    "To try the upload yourself, download the three files from the case. Choose Upload documents and select them together.",
+    "Your copies pass through the same browser reader as the stored example."
+  ],
+  [
+    "Export the evidence",
+    "Open the completed guide and choose Export guide to save its stages, fields, and citations.",
+    "A reviewer can now compare the documented plan with a recording before confirming what happened."
+  ]
+]

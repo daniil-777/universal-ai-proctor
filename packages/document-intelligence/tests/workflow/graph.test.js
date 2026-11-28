@@ -264,3 +264,23 @@ test("an explicitly prohibited jump suppresses a conflicting numbered default", 
   assert.ok(g.issues.some((i)=>i.code==="restricted-route" && i.stageIds.includes("stage-2")));
   assert.ok(g.stages.every((s)=>s.review));
 });
+
+test("physical page fractions and bibliography stay out of documented prerequisites", () => {
+  const blocks = [
+    {id:"stages",page:1,text:"Step 1 — Inspect label\nStep 2 — Verify contents\nStep 3 — Close case\nRequires: Step 2"},
+    {id:"folio",page:1,text:"1 / 2",bbox:[.89,.94,.96,.97]},
+    {id:"references",page:2,text:"References\nExample bibliography citation"},
+  ];
+  const make = (blocks) => buildProcessGraph([{id:"brief", name:"brief.pdf", pages:2, blocks}]);
+  const graph = make(blocks);
+  assert.deepEqual(graph.stages[2].prerequisites,["Step 2"]);
+  assert.deepEqual(graph.edges.filter(e => e.kind === "prerequisite").map(e => [e.from,e.to]),[["stage-2","stage-3"]]);
+  const interior = make([blocks[0], {...blocks[1],bbox:[.2,.4,.4,.42]}]);
+  assert.ok(interior.stages[2].prerequisites.some(value => value.includes("1 / 2")));
+  const continued = make([
+    {id:"instruction",page:1,text:"Step 1 — Inspect housing\nActions: Check the upper surface"},
+    blocks[1],
+    {id:"continued",page:2,text:"and the underside for cracks."},
+  ]);
+  assert.match(continued.stages[0].row.actions,/and the underside for cracks/);
+});

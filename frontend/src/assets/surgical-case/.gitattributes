@@ -1,0 +1,4 @@
+# Preserve the exact bytes of the downloadable, checksum-verified documents.
+*.pdf binary
+*.jpg binary
+*.mp4 binary

@@ -16,6 +16,7 @@ import { useAppearance } from "@/lib/useAppearance";
 import { GuidanceGoals } from "./GuidanceGoals";
 import { IntroTour } from "./IntroTour";
 import { ManufacturingReference } from "./ManufacturingReference";
+import { SurgicalCase } from "./documents/SurgicalCase";
 import { DocumentImport } from "./documents/DocumentImport";
 import { SampleDocumentSelect } from "./SampleDocumentSelect";
 import { SampleVideoSelect } from "./SampleVideoSelect";
@@ -103,6 +104,7 @@ export function IntroPage() {
               <a className="intro-setup-link !mt-0" href="#session-setup">
                 Set up your session <ArrowRight className="h-4 w-4" />
               </a>
+              <a className="intro-case-link" href="#surgical-case">Explore the surgical case</a>
               <VideoLibraryLink />
             </div>
             <div className="intro-feature-list">
@@ -124,6 +126,7 @@ export function IntroPage() {
             <li><span>03</span><div><b>Review</b><p>Turn observations into a report.</p></div></li>
           </ol>
         </div>
+        <SurgicalCase onWatchChange={setReferenceOpen} />
         <ManufacturingReference onOpenChange={setReferenceOpen} />
         <div className="intro-setup" id="session-setup">
           <div className="intro-section-title">

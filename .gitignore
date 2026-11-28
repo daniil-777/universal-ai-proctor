@@ -42,3 +42,6 @@
 frontend/public/document-readers/
 !packages/document-intelligence/examples/label-station/stations.webm
 **/__pycache__/
+
+# Narrated film for the homepage surgical document case.
+!frontend/src/assets/surgical-case/case-walkthrough.mp4

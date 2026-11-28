@@ -1,0 +1,273 @@
+.intro-case-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: hsl(var(--primary));
+  font-size: 0.85rem;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.surgical-case {
+  scroll-margin-top: 20px;
+  margin: 0 0 44px;
+  padding: clamp(22px, 3.1vw, 44px);
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius-surface);
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+}
+.surgical-case-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(24px, 4.5vw, 70px);
+}
+.surgical-kicker {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  text-transform: uppercase;
+  color: hsl(var(--primary));
+  font-size: 0.69rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.surgical-kicker span {
+  width: 20px;
+  height: 2px;
+  background: currentColor;
+}
+.surgical-copy h2 {
+  font-size: clamp(1.8rem, 3vw, 3.1rem);
+  font-weight: 540;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.surgical-dek,
+.surgical-help,
+.surgical-caption {
+  color: hsl(var(--muted-foreground));
+}
+.surgical-dek {
+  font-size: 0.93rem;
+  line-height: 1.65;
+  max-width: 52ch;
+}
+.surgical-file-heading {
+  font-size: 0.78rem;
+  font-weight: 650;
+  margin-top: 22px;
+}
+.surgical-files {
+  margin: 5px 0 16px;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid hsl(var(--border));
+}
+.surgical-files a {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid hsl(var(--border));
+  padding: 6px 1px;
+}
+.surgical-files svg {
+  width: 18px;
+  height: 18px;
+  color: hsl(var(--primary));
+  flex: none;
+}
+.surgical-files svg:last-child {
+  margin-left: auto;
+  width: 15px;
+}
+.surgical-files strong,
+.surgical-files small {
+  display: block;
+}
+.surgical-files strong {
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+.surgical-files small {
+  color: hsl(var(--muted-foreground));
+  font-size: 0.7rem;
+}
+.surgical-files a:hover strong,
+.surgical-player-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.surgical-actions,
+.surgical-player-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.surgical-actions button,
+.surgical-result {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-control);
+  border: 1px solid hsl(var(--border));
+  font-size: 0.81rem;
+  font-weight: 650;
+}
+.surgical-actions button:hover {
+  background: hsl(var(--muted));
+}
+.surgical-actions button.surgical-primary,
+.surgical-result {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+  border-color: transparent;
+}
+.surgical-actions button.surgical-primary:hover,
+.surgical-result:hover {
+  background: hsl(var(--primary) / 0.9);
+}
+.surgical-actions button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.surgical-actions svg {
+  width: 16px;
+  height: 16px;
+}
+.surgical-help,
+.surgical-caption {
+  margin-top: 9px;
+  font-size: 0.72rem;
+  line-height: 1.55;
+}
+.surgical-visual {
+  min-width: 0;
+}
+.surgical-cover {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: #123d3f;
+  border-radius: var(--radius-control);
+}
+.surgical-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transition: transform 0.4s ease;
+}
+.surgical-cover:after {
+  content: '';
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgba(6, 27, 29, 0.76));
+  pointer-events: none;
+}
+.surgical-watch {
+  position: absolute;
+  bottom: clamp(12px, 2.2vw, 30px);
+  left: clamp(12px, 2.2vw, 30px);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: white;
+  text-shadow: 0 1px 3px #07302f;
+  font-weight: 630;
+  font-size: clamp(0.9rem, 1.3vw, 1.2rem);
+}
+.surgical-play {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: white;
+  color: #134748;
+}
+.surgical-play svg {
+  width: 16px;
+  margin-left: 2px;
+}
+.surgical-player {
+  width: min(94vw, 980px);
+  max-width: 980px;
+  max-height: 94dvh;
+  overflow-y: auto;
+}
+.surgical-player video {
+  width: 100%;
+  background: #143836;
+  aspect-ratio: 16/9;
+  border-radius: 6px;
+}
+.surgical-player-links a,
+.surgical-loading button {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: hsl(var(--primary));
+}
+.surgical-player-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.85rem;
+}
+.surgical-receipt,
+.surgical-loading,
+.surgical-error {
+  margin-top: 20px;
+}
+.surgical-receipt .doc-audit {
+  margin-top: 0;
+}
+.surgical-receipt ul[aria-label],
+.surgical-error {
+  font-size: 0.85rem;
+  color: hsl(var(--foreground));
+}
+.surgical-loading button,
+.surgical-result {
+  margin: 8px;
+}
+.surgical-result {
+  margin-left: 0;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .surgical-cover:hover img {
+    transform: scale(1.02);
+  }
+}
+@media (max-width: 800px) {
+  .surgical-case-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .surgical-copy h2 {
+    font-size: clamp(1.8rem, 6vw, 2.8rem);
+  }
+  .surgical-visual {
+    max-width: 640px;
+  }
+}
+@media (max-width: 430px) {
+  .surgical-case {
+    padding: 18px;
+  }
+  .surgical-actions {
+    gap: 8px;
+  }
+  .surgical-actions button {
+    padding: 8px 10px;
+  }
+}

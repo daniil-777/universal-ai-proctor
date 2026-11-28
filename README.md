@@ -35,6 +35,8 @@ Provider keys remain in the ignored `backend/.env`; they are never sent to the b
 
 ## On-device document guides
 
+The homepage includes a [surgical training case](https://cueveris.demtsev.com/#surgical-case) with an illustrated operative brief, a scanned theatre card and a completed handover form. Choose **Process example** to build its six-stage guide locally, or download the three original files and use **Upload documents**. A narrated film shows the workflow through evidence export. [Case sources and film production](videos/surgical-document-tour/README.md)
+
 Choose **Add documents** or **Scan pages** in setup or the sources drawer to combine instructions, Office files, PDFs, scans, handwriting and process diagrams. **Try packing example** opens two workcards and a four-second recording. **Review document guide** opens the source evidence and stage logic alongside a video or camera. The import history shows extracted stages. The source inspector links fields to their original values. Document parsing, handwriting recognition, frame matching and optional visual generation all run in the browser. The separate server-analysis option supports existing provider-based sessions. [Library, setup, examples and training](packages/document-intelligence/README.md) · [Research and validation](packages/document-intelligence/research/README.md)
 
 [Production browser release and rollback](deployment/oracle/DOCUMENT_BROWSER.md) · [Photographed paper evaluation and reproduction](packages/document-intelligence/research/real-paper.md) · [Versioned release and test photos](https://github.com/daniil-777/universal-ai-proctor/releases/tag/v1.2.0-document-intelligence-20261128)

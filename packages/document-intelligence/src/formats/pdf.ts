@@ -299,7 +299,15 @@ export function readPdf(
         }
         for(const block of natives) {
           const mid=(block.bbox[1]+block.bbox[3])/2;
-          if (widgetRows.get(labelKey(block.text))?.some(b=>mid>=b[1]-.012 && mid<=b[3]+.012)) block.role='field-label';
+          const label = block.bbox;
+          const isCaption = widgetRows.get(labelKey(block.text))?.some(widget => {
+            if (mid >= widget[1] - .012 && mid <= widget[3] + .012) return true;
+            // A stacked caption must sit directly above this control in the same column.
+            const gap = widget[1] - label[3];
+            return gap >= 0 && gap <= Math.min(.026, 1.6 * (label[3] - label[1])) &&
+              label[0] >= widget[0] - .015 && label[2] <= widget[2] + .015;
+          });
+          if (isCaption) block.role = 'field-label';
         }
         natives.push(...widgets);
         pageBlocks.push(...widgets);

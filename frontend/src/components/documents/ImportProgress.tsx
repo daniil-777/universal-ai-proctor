@@ -48,11 +48,13 @@ export function ImportProgress({
   progress,
   cancel,
   compact,
+  stageLimit = 4,
 }: {
   receipt: ImportReceipt;
   progress: IntakeProgress | null;
   cancel: () => void;
   compact: boolean;
+  stageLimit?: number;
 }) {
   const working = receipt.outcome === 'working';
   const added = receipt.files.filter((file) => file.added);
@@ -156,14 +158,14 @@ export function ImportProgress({
           <div className="doc-receipt-stages">
             <h5>{count(receipt.stages.length, 'stage')} in this guide</h5>
             <ol aria-label="Extracted stage titles">
-              {receipt.stages.slice(0, 4).map((stage, index) => (
+              {receipt.stages.slice(0, stageLimit).map((stage, index) => (
                 <li key={stage.id}>
                   <span>{index + 1}</span>
                   {stage.title}
                 </li>
               ))}
             </ol>
-            {receipt.stages.length > 4 && <p>Review the guide to see {receipt.stages.length - 4} more.</p>}
+            {receipt.stages.length > stageLimit && <p>Review the guide to see {receipt.stages.length - stageLimit} more.</p>}
           </div>
         ))}
       {!working && !!added.length && !receipt.stages.length && (
