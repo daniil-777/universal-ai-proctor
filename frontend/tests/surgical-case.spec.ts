@@ -151,15 +151,23 @@ test('the narrated film loads on demand with captions, a transcript and keyboard
   const player = dialog.locator('video');
   await expect.poll(() => player.evaluate((v) => v.duration)).toBeGreaterThan(90);
   await expect(player.locator('track')).toHaveAttribute('srclang', 'en');
-  await expect.poll(() => player.evaluate((v) => v.textTracks[0]?.cues?.length ?? 0)).toBeGreaterThan(20);
   const captions = await player.locator('track').getAttribute('src');
   expect(captions).toMatch(/\.vtt/);
+  const chapter = dialog.getByRole('combobox', { name: 'Chapter', exact: true });
+  await expect(chapter.locator('option')).toHaveCount(9);
   await player.evaluate(async (v) => {
     v.muted = true;
-    v.currentTime = 40;
     await v.play();
   });
-  await expect.poll(() => player.evaluate((v) => v.currentTime)).toBeGreaterThan(40.1);
+  await chapter.selectOption('4');
+  await expect.poll(() => player.evaluate((v) => v.currentTime)).toBeGreaterThan(50.41);
+  const toggle = dialog.getByRole('button', { name: 'English captions' });
+  if ((await toggle.getAttribute('aria-pressed')) === 'true') await toggle.click();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await expect
+    .poll(() => player.locator('track').evaluate((t) => t.track.cues?.length ?? 0))
+    .toBeGreaterThan(20);
   const transcript = await dialog.getByRole('link', { name: 'Download transcript' }).getAttribute('href');
   expect(await (await page.request.get(transcript!)).text()).toContain('Trace a prerequisite');
   await page.keyboard.press('Escape');
@@ -169,13 +177,11 @@ test('the narrated film loads on demand with captions, a transcript and keyboard
 
 test('retry verifies the example bytes and preserves an existing unrelated guide', async ({ page }) => {
   const { section, writes } = await home(page);
-  await page
-    .getByTestId('local-document-input')
-    .setInputFiles({
-      name: 'orientation-notes.txt',
-      mimeType: 'text/plain',
-      buffer: Buffer.from('Step 1 — Log the training session'),
-    });
+  await page.getByTestId('local-document-input').setInputFiles({
+    name: 'orientation-notes.txt',
+    mimeType: 'text/plain',
+    buffer: Buffer.from('Step 1 — Log the training session'),
+  });
   await page.getByRole('button', { name: 'Review document guide' }).waitFor();
   await page.route(
     '**/*theatre-observation-scan*.jpg',

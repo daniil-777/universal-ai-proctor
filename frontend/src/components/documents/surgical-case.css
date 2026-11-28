@@ -68,6 +68,7 @@
   border-top: 1px solid hsl(var(--border));
 }
 .surgical-files a {
+  color: hsl(var(--foreground));
   min-height: 48px;
   display: flex;
   align-items: center;
@@ -270,4 +271,40 @@
   .surgical-actions button {
     padding: 8px 10px;
   }
+}
+
+.surgical-playback-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+}
+.surgical-playback-tools label {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+.surgical-playback-tools select,
+.surgical-playback-tools button {
+  min-height: 44px;
+  min-width: 0;
+  max-width: 100%;
+  border: 1px solid hsl(var(--border));
+  border-radius: var(--radius-control);
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-size: 0.82rem;
+  padding: 7px 10px;
+}
+.surgical-playback-tools button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.surgical-playback-tools button[aria-pressed='true'] {
+  border-color: hsl(var(--primary));
+  color: hsl(var(--primary));
 }

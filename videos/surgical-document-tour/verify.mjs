@@ -48,7 +48,15 @@ try {
       await section.waitFor();
       if (theme === 'dark' && !(await page.locator('html').evaluate((el) => el.classList.contains('dark'))))
         await page.getByRole('button', { name: 'Toggle dark appearance' }).click();
+      await page.waitForFunction(
+        (dark) => document.documentElement.classList.contains('dark') === dark,
+        theme === 'dark',
+      );
       await section.evaluate((el) => el.scrollIntoView({ block: 'start' }));
+      await page.evaluate(() => document.fonts.ready);
+      await page.evaluate(
+        () => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))),
+      );
       await section.locator('.surgical-cover img').evaluate((im) => im.decode());
       const dimensions = await page.evaluate(() => ({
         screen: window.innerWidth,
@@ -65,7 +73,7 @@ try {
         );
         layout.accessibilityViolations = result.violations.map((v) => ({
           id: v.id,
-          nodes: v.nodes.map((n) => n.target),
+          nodes: v.nodes.map((n) => ({ target: n.target, details: n.failureSummary })),
         }));
         assert.deepEqual(layout.accessibilityViolations, []);
       }
@@ -100,17 +108,21 @@ try {
         .evaluate((e) => e.href);
       report.durationSeconds = await vid.evaluate((v) => v.duration);
       assert.ok(report.durationSeconds > 106 && report.durationSeconds < 109);
-      // Safari follows the operating system's caption preference. Exercise the explicit English choice.
-      await vid.locator('track').evaluate((track) => { track.track.mode = 'showing'; });
       await vid.evaluate(async (v) => {
         v.muted = true;
-        v.currentTime = 62;
         await v.play();
       });
-      await page.waitForFunction(() => document.querySelector('.surgical-player video')?.currentTime > 62.25);
-      await page.waitForFunction(() =>
-        [...document.querySelector('.surgical-player video').textTracks].some((t) => t.cues?.length > 20),
+      const selector = dialog.getByRole('combobox', { name: 'Chapter', exact: true });
+      assert.equal(await selector.locator('option').count(), 9);
+      await selector.selectOption('5');
+      await page.waitForFunction(() => document.querySelector('.surgical-player video')?.currentTime > 61.6);
+      const toggle = dialog.getByRole('button', { name: 'English captions' });
+      if ((await toggle.getAttribute('aria-pressed')) === 'true') await toggle.click();
+      await toggle.click();
+      await page.waitForFunction(
+        () => document.querySelector('.surgical-player track')?.track.cues?.length > 20,
       );
+      report.captionCues = await vid.locator('track').evaluate((track) => track.track.cues.length);
       const range = await page.request.get(report.assetUrls.film, { headers: { Range: 'bytes=0-1023' } });
       report.rangeStatus = range.status();
       assert.equal(range.status(), 206);

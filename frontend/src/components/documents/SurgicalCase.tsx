@@ -13,9 +13,7 @@ import { useApp } from '@/lib/store';
 import { documentTypes } from '@/lib/deviceGuide/import';
 import { loadSurgicalFile, surgicalFiles, surgicalSourceId } from '@/lib/deviceGuide/surgicalCase';
 import poster from '@/assets/surgical-case/case-poster.jpg?url&no-inline';
-import film from '@/assets/surgical-case/case-walkthrough.mp4?url&no-inline';
-import captions from '@/assets/surgical-case/case-walkthrough.vtt?url&no-inline';
-import transcript from '@/assets/surgical-case/case-transcript.txt?url&no-inline';
+import { SurgicalWalkthrough } from './SurgicalWalkthrough';
 import { ImportProgress } from './ImportProgress';
 import './surgical-case.css';
 
@@ -175,26 +173,7 @@ export function SurgicalCase({ onWatchChange }: { onWatchChange: (open: boolean)
               <DialogDescription>
                 Follow the upload, recognition, stage review and evidence export for this case.
               </DialogDescription>
-              {watching && (
-                <video
-                  controls
-                  playsInline
-                  preload="metadata"
-                  poster={poster}
-                  aria-label="Narrated surgical case walkthrough"
-                >
-                  <source src={film} type="video/mp4" />
-                  <track default kind="captions" srcLang="en" label="English" src={captions} />
-                </video>
-              )}
-              <div className="surgical-player-links">
-                <a href={film} download="cueveris-surgical-walkthrough.mp4">
-                  Download video
-                </a>
-                <a href={transcript} download="cueveris-surgical-transcript.txt">
-                  Download transcript
-                </a>
-              </div>
+              {watching && <SurgicalWalkthrough />}
             </DialogContent>
           </Dialog>
           <p className="surgical-caption">

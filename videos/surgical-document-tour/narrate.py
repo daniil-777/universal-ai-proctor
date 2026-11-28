@@ -57,4 +57,10 @@ for i, (title, *sentences) in enumerate(json.loads((root / "narration.json").rea
     print(title, timeline[-1]["seconds"], flush=True)
 (assets / "case-walkthrough.vtt").write_text("\n".join(vtt).rstrip() + "\n")
 (assets / "case-transcript.txt").write_text("\n".join(transcript) + "\nIllustrations courtesy of the National Institute of Diabetes and Digestive and Kidney Diseases, National Institutes of Health.\n")
+elapsed = 0
+chapters = []
+for row in timeline:
+    chapters.append({"title": row["title"], "start": round(elapsed, 3)})
+    elapsed += row["seconds"]
+(assets / "case-chapters.json").write_text(json.dumps(chapters, indent=2) + "\n")
 (args.work / "timeline.json").write_text(json.dumps(timeline, indent=2))

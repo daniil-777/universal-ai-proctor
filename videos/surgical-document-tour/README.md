@@ -18,7 +18,7 @@ Both original source illustrations are courtesy of the National Institute of Dia
 
 ## Reproduce the production
 
-The finished H.264 film, English WebVTT, plain-text transcript and all three documents are in `frontend/src/assets/surgical-case/`. The film includes nine chapters, an embedded English subtitle track and locally synthesized narration. A highlighted pointer follows the actual browser controls.
+The finished H.264 film, English WebVTT, plain-text transcript and all three documents are in `frontend/src/assets/surgical-case/`. The player offers a nine-chapter menu and an English captions switch. The downloadable film includes embedded chapters, English subtitles and locally synthesized narration. A highlighted pointer follows the actual browser controls.
 
 1. From the repository root, regenerate the documents and cover with `python3 videos/surgical-document-tour/source/make_documents.py` and `python3 videos/surgical-document-tour/source/make_poster.py`. The source requires Python, ReportLab, Pillow and Poppler's `pdftoppm`. The generator also writes source checksums.
 2. Install the locked document and frontend dependencies. Build the frontend with the browser readers and start a production preview. Keep the server URL for the capture step.
