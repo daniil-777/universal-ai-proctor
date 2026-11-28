@@ -105,7 +105,7 @@ try {
     document.addEventListener('DOMContentLoaded', () => {
       const cursor = document.createElement('div');
       cursor.style.cssText =
-        'width:25px;height:25px;border:2px solid #007368;border-radius:50%;background:#a5ffeb55;box-shadow:0 0 0 2px #ffffffd9;pointer-events:none;position:fixed;z-index:2147483647;transform:translate(-50%,-50%);left:-60px;top:-60px';
+        'width:25px;height:25px;border:2px solid #3859ba;border-radius:50%;background:#afc1ff55;box-shadow:0 0 0 2px #ffffffd9;pointer-events:none;position:fixed;z-index:2147483647;transform:translate(-50%,-50%);left:-60px;top:-60px';
       document.body.appendChild(cursor);
       addEventListener('mousemove', (e) => {
         cursor.style.left = e.clientX + 'px';

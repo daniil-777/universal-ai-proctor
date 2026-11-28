@@ -158,7 +158,7 @@
   display: block;
   width: 100%;
   overflow: hidden;
-  background: #123d3f;
+  background: #17213b;
   border-radius: var(--radius-control);
 }
 .surgical-cover img {
@@ -171,7 +171,7 @@
   content: '';
   position: absolute;
   inset: 45% 0 0;
-  background: linear-gradient(transparent, rgba(6, 27, 29, 0.76));
+  background: linear-gradient(transparent, rgba(7, 17, 39, 0.8));
   pointer-events: none;
 }
 .surgical-watch {
@@ -183,7 +183,7 @@
   align-items: center;
   gap: 12px;
   color: white;
-  text-shadow: 0 1px 3px #07302f;
+  text-shadow: 0 1px 3px #101b36;
   font-weight: 630;
   font-size: clamp(0.9rem, 1.3vw, 1.2rem);
 }
@@ -194,7 +194,7 @@
   height: 45px;
   border-radius: 50%;
   background: white;
-  color: #134748;
+  color: #172b56;
 }
 .surgical-play svg {
   width: 16px;
@@ -205,12 +205,15 @@
   max-width: 980px;
   max-height: 94dvh;
   overflow-y: auto;
+  padding: clamp(16px, 2.4vw, 30px);
+  border-radius: 23px;
+  box-shadow: 0 24px 88px #0713294d;
 }
 .surgical-player video {
   width: 100%;
-  background: #143836;
+  background: #101a2b;
   aspect-ratio: 16/9;
-  border-radius: 6px;
+  border-radius: 14px;
 }
 .surgical-player-links a,
 .surgical-loading button {
@@ -221,6 +224,7 @@
 .surgical-player-links a {
   display: inline-flex;
   align-items: center;
+  gap: 7px;
   min-height: 44px;
   font-size: 0.85rem;
 }
@@ -276,7 +280,7 @@
 .surgical-playback-tools {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 16px;
+  gap: 10px 16px;
   align-items: center;
 }
 .surgical-playback-tools label {
@@ -293,8 +297,8 @@
   min-width: 0;
   max-width: 100%;
   border: 1px solid hsl(var(--border));
-  border-radius: var(--radius-control);
-  background: hsl(var(--background));
+  border-radius: 999px;
+  background: hsl(var(--muted));
   color: hsl(var(--foreground));
   font-size: 0.82rem;
   padding: 7px 10px;
@@ -307,4 +311,11 @@
 .surgical-playback-tools button[aria-pressed='true'] {
   border-color: hsl(var(--primary));
   color: hsl(var(--primary));
+}
+.surgical-playback-tools button[aria-pressed='true'] {
+  background: hsl(var(--accent));
+}
+@media (max-width: 520px) {
+  .surgical-playback-tools label { flex: 1 1 100%; }
+  .surgical-playback-tools select { flex: 1; width: 0; }
 }

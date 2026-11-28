@@ -93,7 +93,7 @@ function GuideSession({guide, inspect}: {guide:DocumentGuide; inspect:(where:Sou
       {activeSuggestion && <section className="doc-match" aria-label="Suggested stage" aria-live="polite"><div><span className="doc-match-label"><ScanEye aria-hidden="true"/>Frame suggestion · {clock(suggestion.seconds)}</span>
         <b>{activeSuggestion.title}</b><p>{suggestion.method} · {suggestion.cue}</p>{suggestion.reason && <p>{suggestion.reason}</p>}</div>
         <Button variant="outline" onClick={() => setSelected(activeSuggestion.id)}>Inspect suggestion</Button></section>}
-      <section className="doc-card doc-sources"><h2>Source library</h2>
+      <section className="doc-card doc-sources"><h2><FileText aria-hidden="true"/>Source library</h2>
         <ul>{guide.sources.map(source => <li key={source.id}><FileText aria-hidden="true"/><button onClick={() => inspect({sourceId:source.id})}><b>{source.name}</b><small>{source.pages} {sourcePart(source.name)}{source.pages === 1 ? '' : 's'} · {source.blocks.length} text blocks{source.warnings.length > 0 && ' · review notes'}</small></button>
           <button className="doc-icon-button" onClick={() => { if (guide.sources.length === 1) a.setIntroDone(false); void d.remove(source.id); }} aria-label={'Remove ' + source.name}><Trash2 size={16}/></button>
           {!!source.warnings.length && <details><summary>Reader notes</summary>{source.warnings.map((warning,i) => <p key={i}>{warning}</p>)}</details>}</li>)}</ul>

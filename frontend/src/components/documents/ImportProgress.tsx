@@ -2,7 +2,6 @@ import {
   AlertCircle,
   Check,
   CheckCheck,
-  Circle,
   FileText,
   GitBranch,
   Layers3,
@@ -58,6 +57,7 @@ export function ImportProgress({
 }) {
   const working = receipt.outcome === 'working';
   const added = receipt.files.filter((file) => file.added);
+  const read = receipt.files.filter((file) => file.blocks !== undefined).length;
   const blocks = added.reduce((sum, file) => sum + (file.blocks ?? 0), 0);
   const name = progressText(progress, receipt);
   const hasGuide = (!!added.length || working) && !!receipt.stages.length;
@@ -98,17 +98,28 @@ export function ImportProgress({
             summary +
             (added.length ? '. ' + count(receipt.stages.length, 'stage') + ' in this guide.' : '.')}
       </span>
+      {working && (
+        <div className="doc-file-meter">
+          <div>
+            <span>Files read</span>
+            <b>
+              {read} / {receipt.selected}
+            </b>
+          </div>
+          <progress aria-label="Files read" value={read} max={Math.max(1, receipt.selected)} />
+        </div>
+      )}
       <ol className="doc-pipeline" aria-label="Processing steps">
         {visiblePhases.map((phase) => {
           const observed = receipt.phases.includes(phase);
           const active = working && progress?.phase === phase;
           const status = active ? 'active' : observed ? 'done' : working ? 'pending' : 'unreached';
           const Icon = phaseInfo[phase].icon;
-          const PhaseIcon = active ? Icon : observed ? Check : Circle;
           return (
             <li key={phase} data-phase={phase} data-state={status} aria-current={active ? 'step' : undefined}>
               <span className="doc-phase-icon" aria-hidden="true">
-                <PhaseIcon />
+                <Icon />
+                {observed && !active && <Check className="doc-phase-check" />}
               </span>
               <span className="doc-phase-label" aria-hidden="true">
                 {phaseInfo[phase].label}
@@ -165,7 +176,9 @@ export function ImportProgress({
                 </li>
               ))}
             </ol>
-            {receipt.stages.length > stageLimit && <p>Review the guide to see {receipt.stages.length - stageLimit} more.</p>}
+            {receipt.stages.length > stageLimit && (
+              <p>Review the guide to see {receipt.stages.length - stageLimit} more.</p>
+            )}
           </div>
         ))}
       {!working && !!added.length && !receipt.stages.length && (

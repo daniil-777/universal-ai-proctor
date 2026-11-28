@@ -12,6 +12,8 @@ The documents describe a planned sequence and a training record. A viewer must i
 
 ## Sources and credits
 
+The homepage hero is an original AI-generated simulation-lab illustration. The walkthrough records the working browser application. The source-document illustrations are credited below.
+
 The case author used the safe cholecystectomy guidance for the anatomy review and the WHO checklist for the team pauses. The six-phase teaching sequence and all simulated entries were authored for this case. [SAGES multi-society guideline](https://www.sages.org/publications/guidelines/safe-cholecystectomy-multi-society-practice-guideline/) · [WHO surgical safety resources](https://www.who.int/teams/integrated-health-services/patient-safety/research/safe-surgery/tool-and-resources)
 
 Both original source illustrations are courtesy of the National Institute of Diabetes and Digestive and Kidney Diseases, National Institutes of Health. [Theatre illustration](https://www.niddk.nih.gov/news/media-library/17890) · [Biliary anatomy illustration](https://www.niddk.nih.gov/news/media-library/18157)

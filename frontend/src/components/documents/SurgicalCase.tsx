@@ -2,9 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import {
   ArrowDownToLine,
   ArrowRight,
-  FileText,
+  BookOpenText,
+  ClipboardList,
   FolderOpen,
-  Image as ImageIcon,
+  ScanLine,
   Play,
   ScanText,
 } from 'lucide-react';
@@ -16,6 +17,8 @@ import poster from '@/assets/surgical-case/case-poster.jpg?url&no-inline';
 import { SurgicalWalkthrough } from './SurgicalWalkthrough';
 import { ImportProgress } from './ImportProgress';
 import './surgical-case.css';
+
+const sourceIcons = { brief: BookOpenText, scan: ScanLine, form: ClipboardList };
 
 export function SurgicalCase({ onWatchChange }: { onWatchChange: (open: boolean) => void }) {
   const app = useApp();
@@ -102,10 +105,10 @@ export function SurgicalCase({ onWatchChange }: { onWatchChange: (open: boolean)
           </p>
           <h3 className="surgical-file-heading">Case documents</h3>
           <ul className="surgical-files">
-            {surgicalFiles.map((file, i) => {
-              const Icon = i === 1 ? ImageIcon : FileText;
+            {surgicalFiles.map((file) => {
+              const Icon = sourceIcons[file.kind];
               return (
-                <li key={file.name}>
+                <li key={file.name} data-kind={file.kind}>
                   <a href={file.url} download={file.name} aria-label={'Download ' + file.title}>
                     <Icon aria-hidden="true" />
                     <span>
@@ -164,7 +167,7 @@ export function SurgicalCase({ onWatchChange }: { onWatchChange: (open: boolean)
                   <span className="surgical-play">
                     <Play fill="currentColor" aria-hidden="true" />
                   </span>
-                  <span>Watch the walkthrough</span>
+                  <span>Watch the walkthrough<small>1 min 47 sec</small></span>
                 </span>
               </button>
             </DialogTrigger>

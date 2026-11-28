@@ -25,13 +25,13 @@ def probe(file):
     return float(subprocess.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",str(file)]))
 def text(draw,pos,value,size,fill,bold=False,serif=False):
     draw.text(pos,value,font=font(size,bold,serif),fill=fill,anchor="lt")
-ink="#173a39"; cream="#f6f4ea"; accent="#8ce4c9"; white="#ffffff"
+ink="#141a2a"; cream="#f3f5fa"; accent="#b6c6ff"; white="#ffffff"
 def identity(draw,x,y,dark=False):
     text(draw,(x,y),"Cueveris",31,white if dark else ink,True)
-    draw.line((x+144,y+1,x+144,y+26),fill="#6c9288",width=1)
-    text(draw,(x+161,y+7),"DOCUMENT WALKTHROUGH",15,accent if dark else "#436761",True)
+    draw.line((x+144,y+1,x+144,y+26),fill="#617796",width=1)
+    text(draw,(x+161,y+7),"DOCUMENT WALKTHROUGH",15,accent if dark else "#455c83",True)
 def editorial_card(end=False):
-    scene=Image.new("RGB",(W,H),"#153c3b")
+    scene=Image.new("RGB",(W,H),"#0c1425")
     draw=ImageDraw.Draw(scene)
     poster=Image.open(assets/"case-poster.jpg").convert("RGB")
     scene.paste(ImageOps.fit(poster,(755,720),centering=(.48,.51)),(845,90))
@@ -39,9 +39,9 @@ def editorial_card(end=False):
     identity(draw,78,73,True)
     text(draw,(78,220),"SIMULATED SURGICAL CASE",19,accent,True)
     lines=["Reviewing a surgical", "case with Cueveris"] if not end else ["From the case file", "to video review"]
-    for k,line in enumerate(lines): text(draw,(75,285+k*88),line,75,white,serif=True)
+    for k,line in enumerate(lines): text(draw,(75,285+k*88),line,70,white,bold=True)
     desc=["An illustrated operative brief, a scanned theatre card", "and a completed handover form."] if not end else ["Six documented stages with page citations.", "The recording and operator review supply the evidence", "for confirming what happened."]
-    for k,line in enumerate(desc): text(draw,(80,510+k*39),line,25,"#deebe4")
+    for k,line in enumerate(desc): text(draw,(80,510+k*39),line,25,"#d9e1f0")
     text(draw,(80,790),"Laparoscopic cholecystectomy",24,accent)
     scene.save(work/("end.png" if end else "title.png"))
 editorial_card()
@@ -69,11 +69,11 @@ for i,chapter in enumerate(timeline):
     else:
         board=Image.new("RGB",(W,H),cream)
         draw=ImageDraw.Draw(board)
-        draw.rectangle((0,0,W,5),fill="#358473")
-        text(draw,(137,30),chapter["title"],40,ink,serif=True)
-        text(draw,(1130,40),"CUEVERIS   /   CASE REVIEW",15,"#40615b",True)
+        draw.rectangle((0,0,W,5),fill="#415eca")
+        text(draw,(137,30),chapter["title"],38,ink,bold=True)
+        text(draw,(1130,40),"CUEVERIS   /   CASE REVIEW",15,"#455a78",True)
         text(draw,(1420,37),f"{i+1:02} / {len(timeline):02}",18,ink,True)
-        draw.rounded_rectangle((135,86,1465,871),radius=12,fill="#d8e1d9")
+        draw.rounded_rectangle((135,86,1465,871),radius=12,fill="#dce1ed")
         background=work/f"frame-{i}.png";board.save(background)
         src=work/f"capture-{i}.mp4"
         closing=3.7 if i==len(timeline)-1 else 0

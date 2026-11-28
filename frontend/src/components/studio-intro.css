@@ -1,0 +1,527 @@
+.intro-page .intro-header {
+  max-width: 1440px;
+  margin: auto;
+  height: 80px;
+  padding: 0 clamp(20px, 5vw, 74px);
+  gap: 32px;
+  background: hsl(var(--background));
+  border: 0;
+}
+.intro-header .brand-tagline {
+  display: none;
+}
+.intro-header .brand-wordmark {
+  font-size: 1.5rem;
+}
+.studio-nav {
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  margin-left: auto;
+}
+.studio-nav a,
+.studio-nav-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+.studio-nav a:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.studio-nav-action {
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+  padding: 0 21px;
+  border-radius: 100px;
+}
+.studio-nav-action:hover {
+  opacity: 0.88;
+}
+.intro-page .intro-header-tools {
+  gap: 8px;
+}
+.intro-page .intro-header-tools button {
+  border-radius: 50%;
+  border-color: transparent;
+  background: hsl(var(--muted));
+  width: 44px;
+  height: 44px;
+}
+.intro-page .intro-main {
+  max-width: 1440px;
+  padding: 0 clamp(14px, 2.3vw, 36px) 24px;
+}
+.studio-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(470px, 40vw, 630px);
+  overflow: hidden;
+  border-radius: 30px;
+  background: #050e20;
+  color: #fff;
+}
+.studio-hero-art,
+.studio-hero-art img,
+.studio-hero:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+}
+.studio-hero-art img {
+  object-fit: cover;
+  object-position: 56% 51%;
+  display: block;
+}
+.studio-hero:before {
+  content: '';
+  z-index: -1;
+  background: linear-gradient(
+    90deg,
+    rgba(2, 10, 26, 0.88) 0%,
+    rgba(2, 9, 23, 0.65) 34%,
+    rgba(2, 9, 23, 0.12) 60%,
+    transparent 80%
+  );
+}
+.studio-hero-copy {
+  max-width: 790px;
+  padding: clamp(44px, 5.6vw, 88px);
+  position: relative;
+}
+.intro-page .studio-hero h1 {
+  font-size: clamp(3.7rem, 6.8vw, 6.4rem);
+  line-height: 0.97;
+  font-weight: 735;
+  letter-spacing: -0.055em;
+  margin: 0;
+  color: white;
+  text-wrap: balance;
+}
+.studio-hero-copy > p {
+  color: #e2e8f2;
+  max-width: 415px;
+  margin: 22px 0 27px;
+  font-size: clamp(0.96rem, 1.27vw, 1.13rem);
+  line-height: 1.52;
+  font-weight: 440;
+}
+.studio-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.studio-hero-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  gap: 9px;
+  padding: 0 18px;
+  border-radius: 100px;
+  font-size: 0.84rem;
+  font-weight: 660;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease;
+}
+.studio-hero-actions svg {
+  width: 16px;
+  height: 16px;
+}
+.studio-start {
+  background: #fff;
+  color: #10131c;
+}
+.studio-start:hover {
+  background: #e5eafe;
+}
+.studio-case-link {
+  background: rgba(15, 24, 43, 0.86);
+  color: #fff;
+  border: 1px solid #68798d;
+}
+.studio-case-link:hover {
+  background: #283951;
+}
+.studio-hero a:focus-visible {
+  outline: 3px solid #b7c8ff;
+  outline-offset: 4px;
+}
+.intro-page .surgical-case,
+.studio-studies,
+.intro-page .intro-setup,
+.intro-page .intro-footer {
+  width: min(100% - 2 * clamp(12px, 3.5vw, 54px), 1256px);
+  margin-inline: auto;
+}
+.intro-page .surgical-case {
+  border: 0;
+  border-bottom: 1px solid hsl(var(--border));
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: clamp(48px, 6vw, 88px) 0;
+  margin-bottom: 0;
+}
+.intro-page .surgical-case-grid {
+  grid-template-columns: minmax(0, 0.83fr) minmax(0, 1.17fr);
+  gap: clamp(40px, 6vw, 88px);
+}
+.intro-page .surgical-kicker,
+.intro-page .intro-reference-eyebrow {
+  letter-spacing: 0.12em;
+  font-size: 0.68rem;
+  font-weight: 720;
+  color: hsl(var(--primary));
+}
+.intro-page .surgical-copy h2,
+.studio-studies h2,
+.intro-page .intro-section-title h2 {
+  font-size: clamp(2.35rem, 3.8vw, 4.1rem);
+  line-height: 1.01;
+  letter-spacing: -0.058em;
+  font-weight: 670;
+}
+.intro-page .surgical-dek {
+  margin: 13px 0 0;
+  font-size: 0.95rem;
+  line-height: 1.58;
+}
+.intro-page .surgical-file-heading {
+  margin-top: 19px;
+  font-size: 0.77rem;
+}
+.intro-page .surgical-files a {
+  min-height: 51px;
+  gap: 12px;
+}
+.intro-page .surgical-files a > svg:first-child {
+  box-sizing: content-box;
+  padding: 8px;
+  border-radius: 11px;
+  background: hsl(var(--accent));
+  color: hsl(var(--primary));
+  width: 16px;
+  height: 16px;
+}
+.surgical-files li[data-kind='scan'] a > svg:first-child {
+  background: #e1f3ee;
+  color: #135f51;
+}
+.surgical-files li[data-kind='form'] a > svg:first-child {
+  background: #f3ebff;
+  color: #60428a;
+}
+.dark .surgical-files li[data-kind='scan'] a > svg:first-child {
+  background: #1b3836;
+  color: #a9e9d4;
+}
+.dark .surgical-files li[data-kind='form'] a > svg:first-child {
+  background: #342846;
+  color: #d8c1ff;
+}
+.intro-page .surgical-actions button,
+.intro-page .surgical-result {
+  border-radius: 999px;
+  min-height: 46px;
+  padding-inline: 19px;
+}
+.intro-page .surgical-actions button.surgical-primary,
+.surgical-result {
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+}
+.intro-page .surgical-cover {
+  border-radius: 24px;
+  box-shadow: 0 16px 38px -21px rgba(18, 29, 63, 0.45);
+}
+.intro-page .surgical-play {
+  width: 52px;
+  height: 52px;
+  color: #172853;
+}
+.surgical-watch small {
+  display: block;
+  color: #e1e6f2;
+  font-size: 0.7rem;
+  font-weight: 530;
+  letter-spacing: 0.035em;
+  text-align: left;
+}
+.intro-page .surgical-watch {
+  align-items: center;
+}
+.intro-page .surgical-caption {
+  font-size: 0.68rem;
+}
+.studio-studies,
+.intro-page .intro-setup {
+  padding: clamp(42px, 5.5vw, 80px) 0;
+}
+.studio-studies {
+  border-bottom: 1px solid hsl(var(--border));
+}
+.studio-studies-heading,
+.intro-page .intro-section-title {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0 0 25px;
+  border: 0;
+  padding: 0;
+}
+.studio-studies-heading > div,
+.intro-section-title > div {
+  min-width: 0;
+}
+.studio-section-icon {
+  width: 39px;
+  height: 39px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: hsl(var(--accent));
+  color: hsl(var(--primary));
+  margin-bottom: 14px;
+}
+.studio-section-icon svg {
+  width: 20px;
+  height: 20px;
+}
+.studio-studies-heading .intro-library-link {
+  width: auto;
+  max-width: none;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  display: inline-flex;
+  padding: 6px 0;
+  align-self: end;
+  min-height: 44px;
+}
+.studio-studies-heading .intro-library-icon {
+  border-radius: 50%;
+  background: hsl(var(--muted));
+  color: hsl(var(--foreground));
+}
+.studio-study-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 22px;
+  align-items: start;
+}
+.studio-study-grid .intro-tour {
+  border-radius: 22px;
+  border-color: hsl(var(--border));
+  background: hsl(var(--card));
+}
+.studio-study-grid .intro-reference {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 16px;
+  margin: 0;
+  padding: clamp(25px, 3.3vw, 48px);
+  border: 0;
+  border-radius: 22px;
+  background: hsl(var(--muted));
+}
+.studio-study-grid .intro-reference-mark {
+  border-radius: 16px;
+  width: 49px;
+  height: 49px;
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+}
+.studio-study-grid .intro-reference-copy {
+  flex: auto;
+}
+.studio-study-grid .intro-reference-copy h2 {
+  font-size: clamp(1.8rem, 2.6vw, 3rem);
+  margin: 6px 0 9px;
+}
+.studio-study-grid .intro-reference-buttons {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+.studio-study-grid .intro-tour-heading {
+  gap: 8px;
+  padding: 16px 18px;
+  align-items: center;
+}
+.studio-study-grid .intro-tour-heading > span:first-child {
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+.studio-study-grid .intro-tour-screen {
+  aspect-ratio: 16/9;
+}
+.studio-study-grid .intro-tour-play {
+  border-radius: 999px;
+  background: #fff;
+  color: #141a29;
+}
+.studio-study-grid .intro-tour-actions {
+  padding: 12px 18px;
+}
+.intro-page .intro-setup {
+  scroll-margin-top: 16px;
+}
+.intro-page .intro-section-title p {
+  max-width: 31ch;
+  text-align: right;
+  color: hsl(var(--muted-foreground));
+  font-size: 0.87rem;
+}
+.intro-page .intro-step-heading {
+  margin-top: 25px;
+  font-weight: 650;
+}
+.intro-page .intro-step-heading > span:first-child {
+  border-radius: 10px;
+  background: hsl(var(--accent));
+  color: hsl(var(--primary));
+}
+.intro-page .intro-source-card,
+.intro-page .intro-goals,
+.intro-page .intro-preferences,
+.intro-page .intro-doc-card {
+  border-radius: 18px;
+}
+.intro-footer .brand-mark {
+  width: 30px;
+  height: 30px;
+}
+@media (max-width: 900px) {
+  .studio-hero {
+    min-height: 440px;
+  }
+  .studio-hero-copy {
+    padding: 40px;
+  }
+  .intro-page .surgical-case-grid {
+    gap: 32px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .intro-page .surgical-copy h2 {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+  }
+}
+@media (max-width: 720px) {
+  .intro-page .intro-header {
+    height: 65px;
+    padding: 0 18px;
+    gap: 12px;
+    justify-content: space-between;
+  }
+  .studio-nav {
+    display: none;
+  }
+  .intro-header .brand-wordmark {
+    font-size: 1.24rem;
+  }
+  .studio-nav-action {
+    padding: 0 13px;
+    min-height: 42px;
+    font-size: 0.78rem;
+  }
+  .intro-page .intro-main {
+    padding: 0 10px 20px;
+  }
+  .studio-hero {
+    align-items: flex-end;
+    min-height: 490px;
+    border-radius: 22px;
+    background: #061023;
+  }
+  .studio-hero-art {
+    height: 63%;
+    mask-image: linear-gradient(to bottom, #000 60%, transparent);
+    -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent);
+  }
+  .studio-hero-art img {
+    object-position: 70% center;
+  }
+  .studio-hero:before {
+    background: linear-gradient(
+      0deg,
+      #061023 6%,
+      rgba(6, 16, 35, 0.98) 30%,
+      rgba(6, 16, 35, 0.88) 49%,
+      rgba(6, 16, 35, 0.03) 76%
+    );
+  }
+  .studio-hero-copy {
+    max-width: 520px;
+    padding: 210px 22px 28px;
+  }
+  .intro-page .studio-hero h1 {
+    font-size: clamp(3rem, 10.5vw, 4.8rem);
+  }
+  .studio-hero-copy > p {
+    font-size: 0.94rem;
+    margin: 15px 0 20px;
+    max-width: 37ch;
+  }
+  .studio-hero-actions {
+    gap: 8px;
+  }
+  .studio-hero-actions a {
+    min-height: 44px;
+    padding: 0 13px;
+    font-size: 0.76rem;
+    gap: 6px;
+  }
+  .intro-page .surgical-case,
+  .studio-studies,
+  .intro-page .intro-setup,
+  .intro-page .intro-footer {
+    width: calc(100% - 20px);
+  }
+  .intro-page .surgical-case-grid,
+  .studio-study-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .intro-page .surgical-copy h2 {
+    font-size: clamp(2.15rem, 7.2vw, 3rem);
+  }
+  .intro-page .surgical-cover {
+    border-radius: 17px;
+  }
+  .intro-page .surgical-actions button {
+    padding-inline: 13px;
+  }
+  .studio-studies-heading,
+  .intro-page .intro-section-title {
+    align-items: start;
+    flex-direction: column;
+    gap: 13px;
+  }
+  .studio-studies-heading .intro-library-link {
+    align-self: start;
+  }
+  .intro-page .intro-section-title p {
+    text-align: left;
+  }
+}
+@media (max-width: 360px) {
+  .studio-hero-copy {
+    padding-inline: 16px;
+  }
+  .studio-hero-actions a {
+    padding: 0 11px;
+    font-size: 0.73rem;
+  }
+}

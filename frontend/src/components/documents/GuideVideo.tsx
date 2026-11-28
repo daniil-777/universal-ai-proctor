@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Camera, Film, ScanLine, Video } from 'lucide-react';
+import { Aperture, Camera, Film, ScanLine } from 'lucide-react';
 import type { DocumentGuide } from '@cueveris/document-intelligence';
 import { Button } from '@/components/ui/button';
 import { useApp } from '@/lib/store';
@@ -93,13 +93,13 @@ export function GuideVideo({guide, file, fallbackUrl, resumeAt, completedIds, se
     return () => window.clearInterval(timer);
   }, [automatic, check, playing, ready]);
   return <section className="doc-card doc-video" aria-labelledby="local-video-title">
-    <div className="doc-card-title"><h2 id="local-video-title">Video guidance</h2><span>{stream ? 'Live camera' : file?.name || (url ? app.sourceName : 'On this device')}</span></div>
+    <div className="doc-card-title"><h2 id="local-video-title"><Film aria-hidden="true"/>Video guidance</h2><span>{stream ? 'Live camera' : file?.name || (url ? app.sourceName : 'On this device')}</span></div>
     {hasVideo ? <video ref={video} playsInline controls autoPlay={!!stream} muted={!!stream} src={stream ? undefined : url || undefined}
       onLoadedMetadata={e => { if (!stream && resumeAt > 0 && Number.isFinite(e.currentTarget.duration)) e.currentTarget.currentTime = Math.min(resumeAt, e.currentTarget.duration); }}
       onLoadedData={() => setReady(true)} onError={() => {setReady(false); setMessage('This recording could not be decoded. Try an H.264 MP4 or WebM file.');}}
       onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onTimeUpdate={e => onTime(e.currentTarget.currentTime)}
       onSeeking={() => { cancel(); onSuggest(null); setMessage(''); setFrameReading(''); setRanking([]); previous.current=undefined; lastScan.current = -Infinity; }}
-    /> : <div className="doc-video-empty"><Video aria-hidden="true" size={30}/><p>Add the recording that goes with this guide.</p></div>}
+    /> : <div className="doc-video-empty"><span className="doc-video-aperture" aria-hidden="true"><Aperture size={32}/></span><p>Add the recording that goes with this guide.</p></div>}
     <div className="doc-video-tools"><div className="doc-actions">
       <Button variant="outline" onClick={() => picker.current?.click()}><Film/> {file || url ? 'Change video' : 'Choose local video'}</Button>
       <input type="file" ref={picker} accept="video/*,.m4v,.mkv" hidden aria-label="Choose local video file" onChange={e => {

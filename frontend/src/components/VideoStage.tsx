@@ -13,6 +13,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import {
+  Aperture,
   Pause,
   Play,
   SkipBack,
@@ -865,7 +866,7 @@ export function VideoStage({ editorSizing }: { editorSizing?: VideoEditorSizing 
             </p>
           </div>
         ) : (
-          <FauxVideo playing={playing || a.running} />
+          <EmptyVideo />
         )}
 
         {/* Live simulator badge */}
@@ -1112,7 +1113,7 @@ export function VideoStage({ editorSizing }: { editorSizing?: VideoEditorSizing 
 
       {/* Transport — live stream has no seeking; file playback keeps full controls */}
       {mobile && guidancePanel}
-      <div className="player-controls border-t border-border bg-card px-4 py-2 flex items-center gap-3 shrink-0">
+      <div className="video-transport player-controls border-t border-border bg-card px-4 py-2 flex items-center gap-3 shrink-0">
         {a.recap && <Button data-testid="video-recap-open" aria-label="Open video recap" variant="outline" size="sm" className="recap-player-button" onClick={a.recap.openRecap}>Video recap{a.recap.active ? ` · ${a.recap.job?.progress.completed_windows || 0}/${a.recap.job?.progress.total_windows || 0}` : ""}</Button>}
         {a.referenceFilm && !a.liveStream ? (
           <p className="text-xs text-muted-foreground">Use the official film’s YouTube controls for playback.</p>
@@ -1149,7 +1150,7 @@ export function VideoStage({ editorSizing }: { editorSizing?: VideoEditorSizing 
             <Button
               aria-label={playing ? "Pause video" : "Play video"}
               size="icon"
-              className="h-9 w-9"
+              className="transport-play h-9 w-9"
               onClick={toggle}
             >
               {playing ? (
@@ -1215,29 +1216,13 @@ export function VideoStage({ editorSizing }: { editorSizing?: VideoEditorSizing 
   );
 }
 
-function FauxVideo({ playing }: { playing: boolean }) {
+function EmptyVideo() {
   return (
-    <div className="relative w-full h-full overflow-hidden">
-      <div
-        className="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-teal-950"
-        style={{ filter: playing ? "blur(0px)" : "blur(0.5px)" }}
-      />
-      <div
-        className="absolute inset-0 opacity-30 mix-blend-overlay"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 50% 40%, rgba(20,184,166,.25), transparent 55%)",
-        }}
-      />
-      <div className="absolute inset-0 grid place-items-center text-center text-slate-300 text-sm">
-        <div>
-          <div className="text-base font-medium text-slate-100">
-            Your process, in view
-          </div>
-          <div className="text-xs mt-1">
-            Load a video or connect a camera to begin
-          </div>
-        </div>
+    <div className="studio-monitor-empty">
+      <div>
+        <span className="studio-monitor-aperture" aria-hidden="true"><Aperture /></span>
+        <h2>Your process, in view</h2>
+        <p>Load a video or connect a camera to begin</p>
       </div>
     </div>
   );

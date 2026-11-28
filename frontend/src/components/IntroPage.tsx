@@ -1,6 +1,9 @@
 import { useRef, useState } from "react";
 import {
   ArrowRight,
+  ArrowDownRight,
+  Clapperboard,
+  Layers3,
   Camera,
   Check,
   FileText,
@@ -11,6 +14,9 @@ import {
   ShieldCheck,
   SunMoon,
 } from "lucide-react";
+import studioImage from "@/assets/studio/endoscopy-studio.webp";
+import studioSmall from "@/assets/studio/endoscopy-studio-small.webp";
+import { appAsset } from "@/lib/deployment";
 import { useApp } from "@/lib/store";
 import { useAppearance } from "@/lib/useAppearance";
 import { GuidanceGoals } from "./GuidanceGoals";
@@ -23,6 +29,7 @@ import { SampleVideoSelect } from "./SampleVideoSelect";
 import { VideoLibraryLink } from "./VideoLibraryLink";
 import { BackendConnectionNotice } from "./BackendConnectionNotice";
 import "./intro.css";
+import "./studio-intro.css";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import {
@@ -71,8 +78,20 @@ export function IntroPage() {
     <div className="intro-page min-h-screen bg-background text-foreground">
       <header className="intro-header">
         <Brand />
+        <nav className="studio-nav" aria-label="Main navigation">
+          <a href="#surgical-case">Surgical case</a>
+          <a
+            href={appAsset("media/process-guide-real-scenarios/index.html")}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Video library<span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </nav>
         <div className="intro-header-tools">
-          <span className="text-muted-foreground">Video · Camera · Screen</span>
+          <a className="studio-nav-action" href="#session-setup">
+            Start session <ArrowRight size={15} aria-hidden="true" />
+          </a>
           <Button
             variant="outline"
             size="icon"
@@ -85,57 +104,58 @@ export function IntroPage() {
         </div>
       </header>
       <main className="intro-main">
-        {!a.deviceGuide.open && <BackendConnectionNotice />}
-        <div className="intro-hero">
-          <div className="intro-hero-copy">
-            <div className="intro-eyebrow">
-              <span /> VIDEO & LIVE GUIDANCE
-            </div>
-            <h1>
-              Watch the work.
+        <section className="studio-hero" aria-labelledby="studio-title">
+          <picture className="studio-hero-art" aria-hidden="true">
+            <source media="(max-width: 720px)" srcSet={studioSmall} />
+            <img src={studioImage} alt="" fetchPriority="high" width="1680" height="840" />
+          </picture>
+          <div className="studio-hero-copy">
+            <h1 id="studio-title">
+              Video review,
               <br />
-              Review the details.
+              stage by stage.
             </h1>
-            <p className="intro-description">
-              Open a recording or connect a live view. Add instructions to track
-              the process, review evidence and ask questions alongside the video.
+            <p>
+              Turn recordings, scans and instructions into a process guide. Review each stage alongside its
+              source evidence.
             </p>
-            <div className="intro-hero-actions">
-              <a className="intro-setup-link !mt-0" href="#session-setup">
-                Set up your session <ArrowRight className="h-4 w-4" />
+            <div className="studio-hero-actions">
+              <a className="studio-start" href="#session-setup">
+                Set up your session <ArrowRight aria-hidden="true" />
               </a>
-              <a className="intro-case-link" href="#surgical-case">Explore the surgical case</a>
-              <VideoLibraryLink />
-            </div>
-            <div className="intro-feature-list">
-              <span>
-                <Check /> Video or camera
-              </span>
-              <span>
-                <Check /> Optional instructions
-              </span>
-              <span>
-                <Check /> Steps & principles
-              </span>
+              <a className="studio-case-link" href="#surgical-case">
+                Explore the surgical case <ArrowDownRight aria-hidden="true" />
+              </a>
             </div>
           </div>
-          <IntroTour paused={referenceOpen} />
-          <ol className="intro-cue-rail" aria-label="How guidance works">
-            <li><span>01</span><div><b>Observe</b><p>Bring the work into view.</p></div></li>
-            <li><span>02</span><div><b>Guide</b><p>Follow the steps and evidence.</p></div></li>
-            <li><span>03</span><div><b>Review</b><p>Turn observations into a report.</p></div></li>
-          </ol>
-        </div>
+        </section>
         <SurgicalCase onWatchChange={setReferenceOpen} />
-        <ManufacturingReference onOpenChange={setReferenceOpen} />
+        <section className="studio-studies" aria-labelledby="studio-studies-title">
+          <div className="studio-studies-heading">
+            <div>
+              <span className="studio-section-icon">
+                <Clapperboard aria-hidden="true" />
+              </span>
+              <h2 id="studio-studies-title">Video studies</h2>
+            </div>
+            <VideoLibraryLink />
+          </div>
+          <div className="studio-study-grid">
+            <IntroTour paused={referenceOpen} />
+            <ManufacturingReference onOpenChange={setReferenceOpen} />
+          </div>
+        </section>
         <div className="intro-setup" id="session-setup">
           <div className="intro-section-title">
             <div>
-              <div className="intro-eyebrow">YOUR WORKSPACE STARTS HERE</div>
-              <h2>Start a guidance session.</h2>
+              <span className="studio-section-icon">
+                <Layers3 aria-hidden="true" />
+              </span>
+              <h2>Set up your session</h2>
             </div>
             <p>Choose a source, instructions and guidance preferences.</p>
           </div>
+          {!a.deviceGuide.open && <BackendConnectionNotice />}
           <div className="intro-step-heading">
             <span>1</span>
             <h3>Choose your view</h3>
@@ -370,7 +390,7 @@ export function IntroPage() {
           )}
         </div>
         <footer className="intro-footer">
-          <p>Observe carefully. Review the evidence. Stay in control.</p>
+          <Brand compact />
           <DeveloperCredit />
         </footer>
       </main>

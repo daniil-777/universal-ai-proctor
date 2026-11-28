@@ -21,36 +21,36 @@
 
 @layer base {
   :root {
-    /* Cueveris: warm working surfaces, ink structure, one petrol accent. */
-    --background: 42 30% 96%;
-    --foreground: 205 36% 14%;
-    --card: 40 33% 99%;
-    --card-foreground: 205 36% 14%;
-    --popover: 40 33% 99%;
-    --popover-foreground: 205 36% 14%;
-    --primary: 184 65% 27%;
+    /* Shared studio surfaces and action colors. Semantic states have independent tokens. */
+    --background: 0 0% 100%;
+    --foreground: 227 23% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 227 23% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 227 23% 10%;
+    --primary: 228 69% 44%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 40 18% 92%;
-    --secondary-foreground: 205 36% 14%;
-    --muted: 40 18% 93%;
-    --muted-foreground: 202 12% 39%;
-    --accent: 177 24% 91%;
-    --accent-foreground: 184 65% 23%;
+    --secondary: 228 19% 94%;
+    --secondary-foreground: 227 23% 14%;
+    --muted: 225 22% 96%;
+    --muted-foreground: 222 10% 38%;
+    --accent: 227 91% 96%;
+    --accent-foreground: 228 65% 36%;
     --destructive: 9 62% 40%;
     --destructive-foreground: 0 0% 100%;
     --success: 154 52% 29%;
     --success-foreground: 0 0% 100%;
     --warning: 34 83% 32%;
     --warning-foreground: 0 0% 100%;
-    --border: 40 12% 82%;
-    --input: 40 12% 74%;
-    --ring: 184 65% 27%;
-    --ink: 205 36% 14%;
-    --ink-foreground: 42 30% 96%;
-    --ink-muted: 194 18% 74%;
-    --radius: 0.625rem;
-    --radius-control: 0.375rem;
-    --radius-surface: 0.625rem;
+    --border: 222 16% 85%;
+    --input: 222 13% 67%;
+    --ring: 226 80% 46%;
+    --ink: 225 26% 10%;
+    --ink-foreground: 224 42% 97%;
+    --ink-muted: 219 18% 74%;
+    --radius: 0.875rem;
+    --radius-control: 0.7rem;
+    --radius-surface: 1.25rem;
     --sidebar-background: var(--card);
     --sidebar-foreground: var(--foreground);
     --sidebar-primary: var(--primary);
@@ -62,29 +62,29 @@
   }
 
   .dark {
-    --background: 205 30% 10%;
-    --foreground: 42 25% 94%;
-    --card: 205 28% 13%;
-    --card-foreground: 42 25% 94%;
-    --popover: 205 28% 13%;
-    --popover-foreground: 42 25% 94%;
-    --primary: 177 43% 64%;
-    --primary-foreground: 205 36% 10%;
-    --secondary: 205 22% 19%;
-    --secondary-foreground: 42 25% 94%;
-    --muted: 205 22% 18%;
-    --muted-foreground: 194 13% 70%;
-    --accent: 185 28% 22%;
-    --accent-foreground: 177 43% 78%;
+    --background: 228 18% 8%;
+    --foreground: 225 24% 96%;
+    --card: 226 16% 12%;
+    --card-foreground: 225 24% 96%;
+    --popover: 226 16% 13%;
+    --popover-foreground: 225 24% 96%;
+    --primary: 229 100% 80%;
+    --primary-foreground: 231 49% 16%;
+    --secondary: 225 16% 19%;
+    --secondary-foreground: 225 24% 96%;
+    --muted: 226 15% 16%;
+    --muted-foreground: 222 14% 73%;
+    --accent: 230 34% 24%;
+    --accent-foreground: 226 94% 85%;
     --destructive: 9 72% 72%;
     --destructive-foreground: 205 36% 10%;
     --success: 154 43% 66%;
     --success-foreground: 205 36% 10%;
     --warning: 36 70% 65%;
     --warning-foreground: 205 36% 10%;
-    --border: 205 17% 28%;
-    --input: 205 17% 39%;
-    --ring: 177 43% 64%;
+    --border: 226 13% 28%;
+    --input: 223 17% 44%;
+    --ring: 227 100% 78%;
   }
 
   /* The video workspace has a stable ink header in either appearance. */
@@ -97,10 +97,10 @@
     --muted-foreground: var(--ink-muted);
     --secondary: 205 26% 20%;
     --secondary-foreground: var(--ink-foreground);
-    --accent: 185 28% 25%;
+    --accent: 228 27% 25%;
     --accent-foreground: var(--ink-foreground);
-    --primary: 177 43% 64%;
-    --primary-foreground: 205 36% 10%;
+    --primary: 229 100% 80%;
+    --primary-foreground: 231 49% 16%;
     --border: 205 22% 32%;
     --input: 205 22% 40%;
     --destructive: 9 72% 72%;
@@ -109,7 +109,7 @@
     --success-foreground: 205 36% 10%;
     --warning: 36 70% 65%;
     --warning-foreground: 205 36% 10%;
-    --ring: 177 43% 64%;
+    --ring: 227 100% 78%;
   }
 }
 
@@ -725,4 +725,106 @@ body:has(.workspace-professional-dialog[data-state="open"]) [data-sonner-toaster
   .workspace-header .brand-wordmark { font-size: 16px; }
   .guidance-mobile { border-radius: 0; }
   .workspace-tabs > button { min-height: 40px; }
+}
+
+/* Icon weight and control shape are shared by the reader, player and video workbench. */
+.lucide {
+  stroke-width: 1.75;
+}
+.brand .brand-mark {
+  border-radius: 12px;
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+}
+.brand .brand-aperture {
+  width: 62%;
+  height: 62%;
+}
+.brand .brand-wordmark {
+  font-weight: 750;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+}
+.brand .brand-tagline {
+  font-size: 0.64rem;
+  letter-spacing: 0.015em;
+}
+.workspace-shell .top-bar,
+.workspace-shell header.theme-header {
+  background: hsl(var(--ink));
+}
+.workspace-shell .video-canvas {
+  border-radius: 12px;
+  margin: 4px;
+  background: #070c17;
+}
+.workspace-shell .video-transport {
+  border-color: hsl(var(--border));
+  background: hsl(var(--card));
+  padding-inline: 12px;
+}
+.workspace-shell .video-transport button {
+  border-radius: 999px;
+}
+.workspace-shell .video-timeline {
+  accent-color: hsl(var(--primary));
+}
+.workspace-shell .workspace-footer {
+  color: hsl(var(--muted-foreground));
+}
+.workspace-shell .frame-badge {
+  border-radius: 999px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .workspace-shell button,
+  .doc-workspace button {
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease,
+      border-color 0.15s ease;
+  }
+}
+
+.workspace-shell .video-transport .transport-play {
+  background: hsl(var(--foreground));
+  color: hsl(var(--background));
+}
+.workspace-shell .video-transport .transport-play:hover {
+  opacity: 0.86;
+}
+.studio-monitor-empty {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 140px;
+  padding: 18px;
+  text-align: center;
+  color: #f3f5fb;
+  background: radial-gradient(ellipse at 50% 44%, #20324c 0%, #111e31 43%, #0b1422 86%);
+}
+.studio-monitor-aperture {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 13px;
+  color: #c0ceff;
+  background: #263753;
+  border: 1px solid #455b7a;
+  border-radius: 20px;
+}
+.studio-monitor-aperture svg {
+  width: 29px;
+  height: 29px;
+}
+.studio-monitor-empty h2 {
+  font-size: clamp(1rem, 1.5vw, 1.5rem);
+  font-weight: 650;
+  letter-spacing: -0.032em;
+}
+.studio-monitor-empty p {
+  margin-top: 3px;
+  font-size: 0.76rem;
+  color: #c2cfe1;
 }

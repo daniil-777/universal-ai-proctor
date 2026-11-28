@@ -5,6 +5,7 @@ import sums from '@/assets/surgical-case/checksums.json';
 
 export const surgicalFiles = [
   {
+    kind: 'brief',
     name: 'operative-teaching-brief.pdf',
     title: 'Operative teaching brief',
     description: 'Illustrated PDF · 2 pages',
@@ -12,6 +13,7 @@ export const surgicalFiles = [
     url: brief,
   },
   {
+    kind: 'scan',
     name: 'theatre-observation-scan.jpg',
     title: 'Theatre observation card',
     description: 'Scanned JPEG · 1 page',
@@ -19,6 +21,7 @@ export const surgicalFiles = [
     url: scan,
   },
   {
+    kind: 'form',
     name: 'specimen-handover.pdf',
     title: 'Specimen and handover',
     description: 'Completed PDF form · 1 page',

@@ -11,11 +11,11 @@ bg = Image.new("RGBA", (W, H))
 draw = ImageDraw.Draw(bg)
 for y in range(H):
     f = y / H
-    draw.line((0, y, W, y), fill=(int(21-9*f), int(69-26*f), int(69-23*f), 255))
+    draw.line((0, y, W, y), fill=(int(37-20*f), int(50-27*f), int(96-49*f), 255))
 for x in range(-800, W, 80):
-    draw.line((x, H, x+H, 0), fill=(31, 80, 80), width=1)
+    draw.line((x, H, x+H, 0), fill=(45, 59, 108), width=1)
 for y in range(50, H, 80):
-    draw.line((0, y, W, y), fill=(29, 76, 75), width=1)
+    draw.line((0, y, W, y), fill=(42, 56, 100), width=1)
 
 def sheet(im, width, angle, x, y):
     height = round(im.height * width/im.width)

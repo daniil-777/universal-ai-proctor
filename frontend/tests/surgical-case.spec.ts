@@ -203,3 +203,35 @@ test('retry verifies the example bytes and preserves an existing unrelated guide
   );
   expect(writes).toEqual([]);
 });
+test('phone homepage serves its smaller artwork and both keyboard shortcuts reach their sections', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  const { section, writes } = await home(page);
+  await page.goto('/');
+  const hero = page.getByRole('region', { name: 'Video review, stage by stage.' });
+  await expect(hero.getByRole('heading', { level: 1 })).toBeVisible();
+  const image = hero.locator('picture img');
+  await image.evaluate((element: HTMLImageElement) => element.decode());
+  expect(await image.evaluate((element: HTMLImageElement) => element.currentSrc)).toMatch(
+    /endoscopy-studio-small/,
+  );
+  const geometry = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
+  expect(geometry[0]).toBe(geometry[1]);
+  for (const [link, target] of [
+    [
+      hero.getByRole('link', { name: 'Explore the surgical case' }),
+      section.getByRole('heading', { level: 2 }),
+    ],
+    [
+      hero.getByRole('link', { name: 'Set up your session' }),
+      page.getByRole('heading', { name: 'Set up your session' }),
+    ],
+  ]) {
+    await link.focus();
+    await page.keyboard.press('Enter');
+    await expect(target).toBeInViewport();
+  }
+  expect(writes).toEqual([]);
+});

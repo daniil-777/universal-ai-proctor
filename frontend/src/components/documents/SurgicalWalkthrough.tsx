@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Captions } from 'lucide-react';
+import { Captions, Clapperboard, FileText } from 'lucide-react';
 import chapters from '@/assets/surgical-case/case-chapters.json';
 import poster from '@/assets/surgical-case/case-poster.jpg?url&no-inline';
 import film from '@/assets/surgical-case/case-walkthrough.mp4?url&no-inline';
@@ -95,10 +95,10 @@ export function SurgicalWalkthrough() {
       </div>
       <div className="surgical-player-links">
         <a href={film} download="cueveris-surgical-walkthrough.mp4">
-          Download video
+          <Clapperboard aria-hidden="true" size={16} /> Download video
         </a>
         <a href={transcript} download="cueveris-surgical-transcript.txt">
-          Download transcript
+          <FileText aria-hidden="true" size={16} /> Download transcript
         </a>
       </div>
     </>

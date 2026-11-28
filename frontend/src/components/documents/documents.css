@@ -227,3 +227,247 @@
 .doc-reference-photos li small { font-size:.72rem; }
 .doc-reference-photos .doc-clear-references { color:hsl(var(--primary)); text-decoration:underline; text-underline-offset:3px; min-height:36px; font-size:.78rem; }
 .doc-reference-status:empty { display:none; }
+/* The import receipt and review workspace use the same evidence and selection colors. */
+.doc-workspace {
+  background: hsl(var(--muted));
+}
+.doc-workspace .doc-header {
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  padding-block: 14px;
+  border-bottom: 1px solid hsl(var(--border));
+}
+.doc-workspace .doc-main {
+  max-width: 1460px;
+}
+.doc-workspace .doc-heading {
+  margin-bottom: 20px;
+}
+.doc-workspace .doc-heading h1 {
+  font-size: clamp(2.15rem, 3.7vw, 3.5rem);
+  letter-spacing: -0.07em;
+  line-height: 1.02;
+  font-weight: 680;
+}
+.doc-workspace .doc-heading p {
+  margin-top: 8px;
+  color: hsl(var(--muted-foreground));
+  font-variant-numeric: tabular-nums;
+}
+.doc-card {
+  border-radius: 20px;
+  box-shadow: 0 7px 22px -18px #25325065;
+}
+.doc-card .doc-card-title {
+  padding-block: 17px;
+  align-items: center;
+}
+.doc-card-title h2,
+.doc-sources h2 {
+  font-size: 1.02rem;
+  font-weight: 680;
+  letter-spacing: -0.027em;
+}
+.doc-card-title h2 svg,
+.doc-sources h2 > svg {
+  box-sizing: content-box;
+  width: 17px;
+  height: 17px;
+  padding: 7px;
+  border-radius: 10px;
+  background: hsl(var(--accent));
+  color: hsl(var(--primary));
+}
+.doc-card .doc-video-empty {
+  background: radial-gradient(ellipse at 62% 14%, #212b4c 0%, #131a2a 46%, #080d17 88%);
+  color: #e4e9f3;
+  aspect-ratio: 16/9;
+}
+.doc-video-aperture {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 17px;
+  border: 1px solid #6a7a9d;
+  background: #222e48;
+  color: #d7e3ff;
+}
+.doc-sources > ul > li > svg {
+  color: hsl(var(--primary));
+}
+.doc-stage-list button {
+  border-radius: 12px;
+}
+.doc-stage-list button[aria-current='step'] {
+  box-shadow: inset 3px 0 0 hsl(var(--primary));
+}
+.doc-stage-list .doc-stage-number {
+  border-radius: 50%;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.doc-stage-body h3 {
+  font-size: clamp(1.4rem, 2vw, 1.9rem);
+  font-weight: 650;
+  letter-spacing: -0.055em;
+}
+.doc-card .doc-stage-picker select,
+.doc-dialog select {
+  border-radius: 10px;
+}
+.doc-evidence .doc-citation {
+  border-left: 3px solid hsl(var(--primary) / 0.52);
+}
+.doc-dialog {
+  border-radius: 20px;
+}
+.doc-dialog .doc-page-image img {
+  box-shadow: 0 8px 26px #141c3921;
+}
+.doc-audit {
+  border-radius: 17px;
+  background: hsl(var(--card));
+  padding: clamp(14px, 2vw, 24px);
+}
+.doc-audit-head h4 {
+  font-size: 1.06rem;
+  letter-spacing: -0.035em;
+}
+.doc-audit-glyph {
+  flex-basis: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: hsl(var(--accent));
+}
+.doc-audit[data-outcome='complete'] .doc-audit-glyph {
+  background: hsl(var(--success) / 0.12);
+  color: hsl(var(--success));
+}
+.doc-file-meter {
+  margin: 13px 0;
+}
+.doc-file-meter > div {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.73rem;
+  color: hsl(var(--muted-foreground));
+}
+.doc-file-meter b {
+  font-variant-numeric: tabular-nums;
+  color: hsl(var(--foreground));
+}
+.doc-file-meter progress {
+  width: 100%;
+  height: 5px;
+  appearance: none;
+  border: 0;
+  border-radius: 99px;
+  overflow: hidden;
+  background: hsl(var(--muted));
+  accent-color: hsl(var(--primary));
+}
+.doc-file-meter progress::-webkit-progress-bar {
+  background: hsl(var(--muted));
+}
+.doc-file-meter progress::-webkit-progress-value {
+  background: hsl(var(--primary));
+  border-radius: 99px;
+}
+.doc-file-meter progress::-moz-progress-bar {
+  background: hsl(var(--primary));
+}
+.doc-audit .doc-pipeline {
+  margin: 19px 0 12px;
+  gap: 4px;
+}
+.doc-audit .doc-phase-icon {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-radius: 11px;
+}
+.doc-audit .doc-phase-icon > svg {
+  width: 16px;
+  height: 16px;
+}
+.doc-audit .doc-phase-icon > .doc-phase-check {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  padding: 1px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  color: hsl(var(--primary-foreground));
+  background: hsl(var(--primary));
+  stroke-width: 3;
+}
+.doc-audit .doc-pipeline li:not(:last-child)::before {
+  top: 15px;
+  left: 37px;
+  right: 4px;
+  height: 1px;
+}
+.doc-audit .doc-pipeline [data-state='active'] .doc-phase-icon {
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.15);
+}
+.doc-receipt-stages ol {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 6px;
+}
+.doc-receipt-stages li {
+  align-items: center;
+  min-height: 39px;
+  padding: 6px 10px;
+  background: hsl(var(--muted));
+  border-radius: 12px;
+}
+.doc-receipt-stages li > span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 24px;
+  height: 24px;
+  border-radius: 50%;
+  color: hsl(var(--primary));
+  background: hsl(var(--card));
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+}
+.surgical-player {
+  border-radius: 22px;
+}
+.surgical-player video {
+  border-radius: 14px;
+}
+.surgical-player .surgical-playback-tools button,
+.surgical-player .surgical-playback-tools select {
+  border-radius: 99px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .doc-audit .doc-pipeline [data-state='active'] .doc-phase-icon {
+    animation: document-reading 1.6s ease-in-out infinite;
+  }
+  @keyframes document-reading {
+    50% {
+      box-shadow: 0 0 0 6px hsl(var(--primary) / 0.1);
+    }
+  }
+}
+@media (max-width: 520px) {
+  .doc-audit .doc-phase-icon {
+    width: 27px;
+    height: 27px;
+    border-radius: 9px;
+  }
+  .doc-audit .doc-pipeline li:not(:last-child)::before {
+    left: 32px;
+    top: 13px;
+  }
+  .doc-workspace .doc-header {
+    padding-block: 10px;
+  }
+  .doc-card {
+    border-radius: 15px;
+  }
+}
