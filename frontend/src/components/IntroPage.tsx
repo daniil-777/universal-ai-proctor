@@ -1,7 +1,6 @@
 import { useRef, useState } from "react";
 import {
   ArrowRight,
-  ArrowDownRight,
   Clapperboard,
   Layers3,
   Camera,
@@ -14,8 +13,7 @@ import {
   ShieldCheck,
   SunMoon,
 } from "lucide-react";
-import studioImage from "@/assets/studio/endoscopy-studio.webp";
-import studioSmall from "@/assets/studio/endoscopy-studio-small.webp";
+import { WorkflowHero } from "./WorkflowHero";
 import { appAsset } from "@/lib/deployment";
 import { useApp } from "@/lib/store";
 import { useAppearance } from "@/lib/useAppearance";
@@ -104,31 +102,7 @@ export function IntroPage() {
         </div>
       </header>
       <main className="intro-main">
-        <section className="studio-hero" aria-labelledby="studio-title">
-          <picture className="studio-hero-art" aria-hidden="true">
-            <source media="(max-width: 720px)" srcSet={studioSmall} />
-            <img src={studioImage} alt="" fetchPriority="high" width="1680" height="840" />
-          </picture>
-          <div className="studio-hero-copy">
-            <h1 id="studio-title">
-              Video review,
-              <br />
-              stage by stage.
-            </h1>
-            <p>
-              Turn recordings, scans and instructions into a process guide. Review each stage alongside its
-              source evidence.
-            </p>
-            <div className="studio-hero-actions">
-              <a className="studio-start" href="#session-setup">
-                Set up your session <ArrowRight aria-hidden="true" />
-              </a>
-              <a className="studio-case-link" href="#surgical-case">
-                Explore the surgical case <ArrowDownRight aria-hidden="true" />
-              </a>
-            </div>
-          </div>
-        </section>
+        <WorkflowHero covered={referenceOpen} />
         <SurgicalCase onWatchChange={setReferenceOpen} />
         <section className="studio-studies" aria-labelledby="studio-studies-title">
           <div className="studio-studies-heading">

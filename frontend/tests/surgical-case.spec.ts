@@ -210,18 +210,18 @@ test('phone homepage serves its smaller artwork and both keyboard shortcuts reac
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const { section, writes } = await home(page);
   await page.goto('/');
-  const hero = page.getByRole('region', { name: 'Video review, stage by stage.' });
+  const hero = page.getByRole('region', { name: 'From documents to live guidance.' });
   await expect(hero.getByRole('heading', { level: 1 })).toBeVisible();
   const image = hero.locator('picture img');
   await image.evaluate((element: HTMLImageElement) => element.decode());
   expect(await image.evaluate((element: HTMLImageElement) => element.currentSrc)).toMatch(
-    /endoscopy-studio-small/,
+    /documents-small/,
   );
   const geometry = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);
   expect(geometry[0]).toBe(geometry[1]);
   for (const [link, target] of [
     [
-      hero.getByRole('link', { name: 'Explore the surgical case' }),
+      hero.getByRole('link', { name: 'Try an example' }),
       section.getByRole('heading', { level: 2 }),
     ],
     [

@@ -66,7 +66,7 @@ test("failed Leica guidance keeps the homepage usable and offers an explicit ret
   await page.goto("/");
   await page.getByRole("button", { name: "Use Leica guidance" }).click();
   await expect(page.getByRole("alert")).toContainText("The Leica guide could not load");
-  await expect(page.getByRole("heading", { name: "Watch the work. Review the details." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "From documents to live guidance." })).toBeVisible();
   unavailable = false;
   await page.getByRole("button", { name: "Retry Leica guidance" }).click();
   await expect(page.getByRole("heading", { name: "Leica M10 assembly", exact: true })).toBeVisible();

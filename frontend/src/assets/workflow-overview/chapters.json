@@ -1,0 +1,7 @@
+[
+  { "id": "documents", "label": "Documents", "title": "Start with the source.", "description": "Bring together instructions, diagrams, scans and checklists.", "start": 0 },
+  { "id": "extractor", "label": "Extractor", "title": "Turn information into stages.", "description": "The document extractor reads the content, orders the steps and links each one to its source.", "start": 4.5 },
+  { "id": "video-ai", "label": "Video AI", "title": "Give the video a reference.", "description": "Video AI compares sampled frames with the stages in the guide.", "start": 9 },
+  { "id": "guidance", "label": "Live guidance", "title": "Guide the work as it happens.", "description": "The player brings the current stage, a visual cue and its reference into the same view.", "start": 13.5 },
+  { "id": "report", "label": "Report", "title": "Review the evidence.", "description": "The report brings the stage timeline, supporting frames and reviewer notes together.", "start": 19 }
+]

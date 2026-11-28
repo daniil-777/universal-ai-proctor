@@ -17,7 +17,7 @@ test("tour downloads only on request, plays and seeks without becoming the analy
   expect(poster.headers()["content-type"]).toContain("image/jpeg");
   expect((await poster.body()).length).toBeLessThan(200_000);
   await expect(
-    page.getByRole("heading", { name: "Watch the work. Review the details." }),
+    page.getByRole("heading", { name: "From documents to live guidance." }),
   ).toBeVisible();
   expect(requests.some(url => /\/assets\/Workspace-[^/]+\.js$/.test(new URL(url).pathname))).toBe(false);
   const video = page.getByTestId("intro-tour-video");
