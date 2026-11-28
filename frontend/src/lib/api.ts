@@ -1,5 +1,6 @@
+import { randomUuid } from "./uuid";
 const KEY = "process-guide-session";
-const fallback = crypto.randomUUID();
+const fallback = randomUuid();
 export function sessionId(): string {
   const path = window.location.hash.startsWith("#/")
     ? window.location.hash.slice(1)
@@ -9,7 +10,7 @@ export function sessionId(): string {
   try {
     let id = sessionStorage.getItem(KEY);
     if (!id) {
-      id = crypto.randomUUID();
+      id = randomUuid();
       sessionStorage.setItem(KEY, id);
     }
     return id;

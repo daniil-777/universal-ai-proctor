@@ -81,6 +81,7 @@ export async function artifactSize(directory) {
 }
 
 async function main() {
+  await runNode(path.join(root, "packages/document-intelligence/scripts/prepare-assets.mjs"), [path.join(publicRoot, "document-readers")]);
   if (!process.argv.includes("--skip-download"))
     await runNode(path.join(root, "scripts/download-assets.mjs"), ["--group", "public", "--omit-archives"]);
   const manifest = JSON.parse(await readFile(manifestPath, "utf8"));

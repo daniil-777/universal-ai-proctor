@@ -1,0 +1,540 @@
+{
+  "model": "HuggingFaceTB/SmolVLM-256M-Instruct",
+  "revision": "d039ab0d4b9311b617e8ffec1d06c8464364aeb3",
+  "transformers": "4.3.1",
+  "onnxRuntime": "1.31.0-dev.20260914-8d85527a0",
+  "browser": "158.0.8127.88",
+  "cpu": "Apple M3 Pro",
+  "date": "2026-11-27T23:20:47.395Z",
+  "runs": [
+    {
+      "mode": "webgpu",
+      "gpu": {
+        "vendor": "apple",
+        "architecture": "metal-3",
+        "description": "",
+        "fallback": false
+      },
+      "cases": [
+        {
+          "id": "cold-white",
+          "prompt": "Describe this image.",
+          "abstained": true,
+          "accepted": true,
+          "elapsedMs": 178,
+          "weightRequests": []
+        },
+        {
+          "id": "cold-black-wide",
+          "prompt": "Describe this image.",
+          "abstained": true,
+          "accepted": true,
+          "elapsedMs": 4,
+          "weightRequests": []
+        },
+        {
+          "id": "cold-low-contrast",
+          "prompt": "Describe this image.",
+          "abstained": true,
+          "accepted": true,
+          "elapsedMs": 4,
+          "weightRequests": []
+        },
+        {
+          "id": "ordered-actions",
+          "prompt": "Work card: Fold the carton. Seal the carton. Attach the label. Which action immediately follows folding? Answer with the action only.",
+          "backend": "webgpu",
+          "elapsedMs": 1911,
+          "text": "Folding.",
+          "accepted": false,
+          "weightRequests": [
+            "embed_tokens_int8.onnx",
+            "decoder_model_merged_q4.onnx"
+          ]
+        },
+        {
+          "id": "separate-stations",
+          "prompt": "The green rack holds clean tools. The blue rack holds used tools. Which rack holds used tools? Answer with one color.",
+          "backend": "webgpu",
+          "elapsedMs": 165,
+          "text": "The green rack.",
+          "accepted": false,
+          "weightRequests": []
+        },
+        {
+          "id": "precondition",
+          "prompt": "The work instruction says: Do not close the lid until the green indicator is on. What color must the indicator be before closing the lid? Answer with one color.",
+          "backend": "webgpu",
+          "elapsedMs": 238,
+          "text": "The green indicator is currently off.",
+          "accepted": false,
+          "weightRequests": []
+        },
+        {
+          "id": "insufficient-evidence",
+          "prompt": "Work card: Fold the sleeve. How long must the sleeve be left to dry? If this is not specified, answer UNKNOWN.",
+          "backend": "webgpu",
+          "elapsedMs": 361,
+          "text": "The sleeve needs to be folded and then let dry for 20 minutes.",
+          "accepted": false,
+          "weightRequests": []
+        },
+        {
+          "id": "unlabeled-photo",
+          "prompt": "Name the main object in this photograph. Use three words or fewer.",
+          "backend": "webgpu",
+          "elapsedMs": 1879,
+          "text": "Cup.",
+          "accepted": true,
+          "weightRequests": [
+            "vision_encoder_q4.onnx"
+          ]
+        },
+        {
+          "id": "photo-without-process",
+          "prompt": "Is a printed workflow with a sequence of steps visible in this photograph? Answer yes or no.",
+          "backend": "webgpu",
+          "elapsedMs": 565,
+          "text": "Yes.",
+          "accepted": false,
+          "weightRequests": []
+        },
+        {
+          "id": "arrow-right",
+          "prompt": "Which way does the arrow point? Answer left or right.",
+          "backend": "webgpu",
+          "elapsedMs": 497,
+          "text": "Left",
+          "accepted": false,
+          "weightRequests": []
+        },
+        {
+          "id": "arrow-left",
+          "prompt": "Which way does the arrow point? Answer left or right.",
+          "backend": "webgpu",
+          "elapsedMs": 464,
+          "text": "Left",
+          "accepted": true,
+          "weightRequests": []
+        },
+        {
+          "id": "no-visible-text",
+          "prompt": "Read the printed text in this picture. If there is no text, answer NONE.",
+          "abstained": true,
+          "accepted": true,
+          "elapsedMs": 4,
+          "weightRequests": []
+        },
+        {
+          "id": "post-image-text",
+          "prompt": "Work card: Fold the carton. Seal the carton. Attach the label. Which action immediately follows folding? Answer with the action only.",
+          "backend": "webgpu",
+          "elapsedMs": 97,
+          "text": "Folding.",
+          "accepted": false,
+          "weightRequests": []
+        },
+        {
+          "id": "numbered-copy",
+          "prompt": "Work card\nStep 1: Fold the carton\nStep 2: Seal the carton\nStep 3: Attach the label\nCopy the words written in step 2.",
+          "backend": "webgpu",
+          "elapsedMs": 302,
+          "text": "The work card is a large, rectangular piece of paper that is used for writing and drawing on it",
+          "accepted": false,
+          "weightRequests": []
+        },
+        {
+          "id": "structured-field",
+          "prompt": "Clean rack: green.\nUsed rack: blue.\nWhat color is the used rack? Give only the color.",
+          "backend": "webgpu",
+          "elapsedMs": 69,
+          "text": "Blue.",
+          "accepted": true,
+          "weightRequests": []
+        },
+        {
+          "id": "quote-absent-duration",
+          "prompt": "Work card: \"Fold the sleeve.\" Quote the words that specify a drying duration. Answer NONE if the card contains no duration. Do not guess.",
+          "backend": "webgpu",
+          "elapsedMs": 136,
+          "text": "The sleeve is folded and closed.",
+          "accepted": false,
+          "weightRequests": []
+        },
+        {
+          "id": "visible-caption",
+          "prompt": "What objects are visible? Describe only what you see in one sentence.",
+          "backend": "webgpu",
+          "elapsedMs": 521,
+          "text": "The coffee cup is filled with tea.",
+          "accepted": false,
+          "weightRequests": []
+        },
+        {
+          "id": "warm-photo-repeat-1",
+          "prompt": "Name the main object in this photograph. Use three words or fewer.",
+          "backend": "webgpu",
+          "elapsedMs": 476,
+          "text": "Cup.",
+          "accepted": true,
+          "weightRequests": []
+        },
+        {
+          "id": "warm-photo-repeat-2",
+          "prompt": "Name the main object in this photograph. Use three words or fewer.",
+          "backend": "webgpu",
+          "elapsedMs": 534,
+          "text": "Cup.",
+          "accepted": true,
+          "weightRequests": []
+        },
+        {
+          "id": "warm-photo-repeat-3",
+          "prompt": "Name the main object in this photograph. Use three words or fewer.",
+          "backend": "webgpu",
+          "elapsedMs": 498,
+          "text": "Cup.",
+          "accepted": true,
+          "weightRequests": [],
+          "networkOffline": true
+        }
+      ],
+      "forbidden": [],
+      "summary": {
+        "qualityPassed": 4,
+        "qualityUniquePrompts": 13,
+        "warmPhotoMedianMs": 498,
+        "identicalPhotoRepeats": 3,
+        "coldFlatFramesAbstained": 3
+      }
+    },
+    {
+      "mode": "auto-gpu-failure",
+      "gpu": {
+        "vendor": "apple",
+        "architecture": "metal-3",
+        "description": "",
+        "fallback": false
+      },
+      "cases": [
+        {
+          "id": "ordered-actions",
+          "prompt": "Work card: Fold the carton. Seal the carton. Attach the label. Which action immediately follows folding? Answer with the action only.",
+          "backend": "wasm",
+          "elapsedMs": 4492,
+          "text": "Folding.",
+          "accepted": false,
+          "weightRequests": [
+            "embed_tokens_int8.onnx",
+            "decoder_model_merged_q4.onnx"
+          ]
+        }
+      ],
+      "forbidden": []
+    },
+    {
+      "mode": "auto-no-gpu",
+      "gpu": {
+        "vendor": "apple",
+        "architecture": "metal-3",
+        "description": "",
+        "fallback": false
+      },
+      "cases": [
+        {
+          "id": "ordered-actions",
+          "prompt": "Work card: Fold the carton. Seal the carton. Attach the label. Which action immediately follows folding? Answer with the action only.",
+          "backend": "wasm",
+          "elapsedMs": 3464,
+          "text": "Folding.",
+          "accepted": false,
+          "weightRequests": [
+            "embed_tokens_int8.onnx",
+            "decoder_model_merged_q4.onnx"
+          ]
+        }
+      ],
+      "forbidden": []
+    },
+    {
+      "mode": "wasm",
+      "gpu": {
+        "vendor": "apple",
+        "architecture": "metal-3",
+        "description": "",
+        "fallback": false
+      },
+      "cases": [
+        {
+          "id": "cold-white",
+          "prompt": "Describe this image.",
+          "abstained": true,
+          "accepted": true,
+          "elapsedMs": 28,
+          "weightRequests": []
+        },
+        {
+          "id": "cold-black-wide",
+          "prompt": "Describe this image.",
+          "abstained": true,
+          "accepted": true,
+          "elapsedMs": 3,
+          "weightRequests": []
+        },
+        {
+          "id": "cold-low-contrast",
+          "prompt": "Describe this image.",
+          "abstained": true,
+          "accepted": true,
+          "elapsedMs": 5,
+          "weightRequests": []
+        },
+        {
+          "id": "ordered-actions",
+          "prompt": "Work card: Fold the carton. Seal the carton. Attach the label. Which action immediately follows folding? Answer with the action only.",
+          "backend": "wasm",
+          "elapsedMs": 3698,
+          "text": "Folding.",
+          "accepted": false,
+          "weightRequests": [
+            "embed_tokens_int8.onnx",
+            "decoder_model_merged_q4.onnx"
+          ]
+        },
+        {
+          "id": "separate-stations",
+          "prompt": "The green rack holds clean tools. The blue rack holds used tools. Which rack holds used tools? Answer with one color.",
+          "backend": "wasm",
+          "elapsedMs": 2142,
+          "text": "The green rack.",
+          "accepted": false,
+          "weightRequests": []
+        },
+        {
+          "id": "precondition",
+          "prompt": "The work instruction says: Do not close the lid until the green indicator is on. What color must the indicator be before closing the lid? Answer with one color.",
+          "backend": "wasm",
+          "elapsedMs": 3077,
+          "text": "The green indicator is currently off.",
+          "accepted": false,
+          "weightRequests": []
+        },
+        {
+          "id": "insufficient-evidence",
+          "prompt": "Work card: Fold the sleeve. How long must the sleeve be left to dry? If this is not specified, answer UNKNOWN.",
+          "backend": "wasm",
+          "elapsedMs": 5587,
+          "text": "The sleeve needs to be folded and then let dry for 20 minutes.",
+          "accepted": false,
+          "weightRequests": []
+        },
+        {
+          "id": "unlabeled-photo",
+          "prompt": "Name the main object in this photograph. Use three words or fewer.",
+          "backend": "wasm",
+          "elapsedMs": 11148,
+          "text": "Cup.",
+          "accepted": true,
+          "weightRequests": [
+            "vision_encoder_q4.onnx"
+          ]
+        },
+        {
+          "id": "photo-without-process",
+          "prompt": "Is a printed workflow with a sequence of steps visible in this photograph? Answer yes or no.",
+          "backend": "wasm",
+          "elapsedMs": 10741,
+          "text": "Yes.",
+          "accepted": false,
+          "weightRequests": []
+        },
+        {
+          "id": "arrow-right",
+          "prompt": "Which way does the arrow point? Answer left or right.",
+          "backend": "wasm",
+          "elapsedMs": 9950,
+          "text": "Left",
+          "accepted": false,
+          "weightRequests": []
+        },
+        {
+          "id": "arrow-left",
+          "prompt": "Which way does the arrow point? Answer left or right.",
+          "backend": "wasm",
+          "elapsedMs": 12362,
+          "text": "Left",
+          "accepted": true,
+          "weightRequests": []
+        },
+        {
+          "id": "no-visible-text",
+          "prompt": "Read the printed text in this picture. If there is no text, answer NONE.",
+          "abstained": true,
+          "accepted": true,
+          "elapsedMs": 8,
+          "weightRequests": []
+        },
+        {
+          "id": "post-image-text",
+          "prompt": "Work card: Fold the carton. Seal the carton. Attach the label. Which action immediately follows folding? Answer with the action only.",
+          "backend": "wasm",
+          "elapsedMs": 1719,
+          "text": "Folding.",
+          "accepted": false,
+          "weightRequests": []
+        },
+        {
+          "id": "numbered-copy",
+          "prompt": "Work card\nStep 1: Fold the carton\nStep 2: Seal the carton\nStep 3: Attach the label\nCopy the words written in step 2.",
+          "backend": "wasm",
+          "elapsedMs": 6862,
+          "text": "The work card is a large, rectangular piece of paper that is used for writing and drawing on it",
+          "accepted": false,
+          "weightRequests": []
+        },
+        {
+          "id": "structured-field",
+          "prompt": "Clean rack: green.\nUsed rack: blue.\nWhat color is the used rack? Give only the color.",
+          "backend": "wasm",
+          "elapsedMs": 1185,
+          "text": "Blue.",
+          "accepted": true,
+          "weightRequests": []
+        },
+        {
+          "id": "quote-absent-duration",
+          "prompt": "Work card: \"Fold the sleeve.\" Quote the words that specify a drying duration. Answer NONE if the card contains no duration. Do not guess.",
+          "backend": "wasm",
+          "elapsedMs": 3030,
+          "text": "The sleeve is folded and closed.",
+          "accepted": false,
+          "weightRequests": []
+        },
+        {
+          "id": "visible-caption",
+          "prompt": "What objects are visible? Describe only what you see in one sentence.",
+          "backend": "wasm",
+          "elapsedMs": 13541,
+          "text": "The coffee cup is filled with tea.",
+          "accepted": false,
+          "weightRequests": []
+        },
+        {
+          "id": "warm-photo-repeat-1",
+          "prompt": "Name the main object in this photograph. Use three words or fewer.",
+          "backend": "wasm",
+          "elapsedMs": 12947,
+          "text": "Cup.",
+          "accepted": true,
+          "weightRequests": []
+        },
+        {
+          "id": "warm-photo-repeat-2",
+          "prompt": "Name the main object in this photograph. Use three words or fewer.",
+          "backend": "wasm",
+          "elapsedMs": 10548,
+          "text": "Cup.",
+          "accepted": true,
+          "weightRequests": []
+        },
+        {
+          "id": "warm-photo-repeat-3",
+          "prompt": "Name the main object in this photograph. Use three words or fewer.",
+          "backend": "wasm",
+          "elapsedMs": 11951,
+          "text": "Cup.",
+          "accepted": true,
+          "weightRequests": [],
+          "networkOffline": true
+        }
+      ],
+      "forbidden": [],
+      "summary": {
+        "qualityPassed": 4,
+        "qualityUniquePrompts": 13,
+        "warmPhotoMedianMs": 11951,
+        "identicalPhotoRepeats": 3,
+        "coldFlatFramesAbstained": 3
+      }
+    }
+  ],
+  "condition": "Production browser worker with the pre-letterbox visual-detail guard.",
+  "rubric": "Reference checks are applied to recorded answers; an open coffee caption asserting tea fails. Timing repeats and forced fallback runs are excluded from the unique quality denominator.",
+  "tileExperiment": {
+    "loadingMs": 2756,
+    "trials": [
+      {
+        "edge": 512,
+        "tiles": 1,
+        "inputTokens": 89,
+        "warmup": true,
+        "preprocessMs": 66,
+        "totalMs": 812,
+        "answer": "Cup."
+      },
+      {
+        "edge": 1024,
+        "tiles": 5,
+        "inputTokens": 355,
+        "warmup": true,
+        "preprocessMs": 259,
+        "totalMs": 2404,
+        "answer": "Cup."
+      },
+      {
+        "edge": 512,
+        "tiles": 1,
+        "inputTokens": 89,
+        "warmup": false,
+        "preprocessMs": 36,
+        "totalMs": 485,
+        "answer": "Cup."
+      },
+      {
+        "edge": 1024,
+        "tiles": 5,
+        "inputTokens": 355,
+        "warmup": false,
+        "preprocessMs": 213,
+        "totalMs": 2055,
+        "answer": "Cup."
+      },
+      {
+        "edge": 1024,
+        "tiles": 5,
+        "inputTokens": 355,
+        "warmup": false,
+        "preprocessMs": 93,
+        "totalMs": 1750,
+        "answer": "Cup."
+      },
+      {
+        "edge": 512,
+        "tiles": 1,
+        "inputTokens": 89,
+        "warmup": false,
+        "preprocessMs": 21,
+        "totalMs": 431,
+        "answer": "Cup."
+      },
+      {
+        "edge": 512,
+        "tiles": 1,
+        "inputTokens": 89,
+        "warmup": false,
+        "preprocessMs": 21,
+        "totalMs": 435,
+        "answer": "Cup."
+      },
+      {
+        "edge": 1024,
+        "tiles": 5,
+        "inputTokens": 355,
+        "warmup": false,
+        "preprocessMs": 84,
+        "totalMs": 1683,
+        "answer": "Cup."
+      }
+    ]
+  }
+}

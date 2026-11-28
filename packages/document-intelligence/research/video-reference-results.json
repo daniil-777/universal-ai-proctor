@@ -1,0 +1,1954 @@
+{
+  "method": "one operator-labeled sample per observed stage",
+  "dimensions": 370,
+  "imageConditions": "Same source camera for natural positives. Foreign-source negatives rotate to a different video gallery.",
+  "registeredFar": 26,
+  "registeredNear": 30,
+  "exactDuplicates": 0,
+  "frameSeparations": [
+    {
+      "id": "real-house-construction-stage-1",
+      "seconds": 7.960000000000001
+    },
+    {
+      "id": "real-house-construction-stage-2",
+      "seconds": 5
+    },
+    {
+      "id": "real-house-construction-stage-3",
+      "seconds": 7.960000000000008
+    },
+    {
+      "id": "real-house-construction-stage-4",
+      "seconds": 7.960000000000008
+    },
+    {
+      "id": "real-house-construction-stage-5",
+      "seconds": 3.3200000000000074
+    },
+    {
+      "id": "real-house-construction-stage-6",
+      "seconds": 7.960000000000008
+    },
+    {
+      "id": "real-manufacturing-stage-1",
+      "seconds": 7.960000000000001
+    },
+    {
+      "id": "real-manufacturing-stage-2",
+      "seconds": 3.3200000000000003
+    },
+    {
+      "id": "real-manufacturing-stage-3",
+      "seconds": 7.960000000000001
+    },
+    {
+      "id": "real-manufacturing-stage-4",
+      "seconds": 7.960000000000008
+    },
+    {
+      "id": "real-manufacturing-stage-5",
+      "seconds": 7.960000000000008
+    },
+    {
+      "id": "real-manufacturing-stage-6",
+      "seconds": 7.960000000000008
+    },
+    {
+      "id": "real-surgery-stage-1",
+      "seconds": 7.960000000000001
+    },
+    {
+      "id": "real-surgery-stage-2",
+      "seconds": 6
+    },
+    {
+      "id": "real-surgery-stage-3",
+      "seconds": 7.960000000000008
+    },
+    {
+      "id": "real-surgery-stage-4",
+      "seconds": null
+    },
+    {
+      "id": "real-surgery-stage-5",
+      "seconds": null
+    },
+    {
+      "id": "real-surgery-stage-6",
+      "seconds": 4
+    },
+    {
+      "id": "real-surgery-stage-7",
+      "seconds": null
+    },
+    {
+      "id": "real-dancing-stage-1",
+      "seconds": 6.973633
+    },
+    {
+      "id": "real-dancing-stage-2",
+      "seconds": 2.3023000000000007
+    },
+    {
+      "id": "real-dancing-stage-3",
+      "seconds": 6.339666000000001
+    },
+    {
+      "id": "real-dancing-stage-4",
+      "seconds": 4.971633000000004
+    },
+    {
+      "id": "real-dancing-stage-5",
+      "seconds": 7.974633000000004
+    },
+    {
+      "id": "real-dancing-stage-6",
+      "seconds": 7.974632999999997
+    },
+    {
+      "id": "real-dancing-stage-7",
+      "seconds": null
+    },
+    {
+      "id": "real-dancing-stage-8",
+      "seconds": 5.0049999999999955
+    },
+    {
+      "id": "real-sport-stage-1",
+      "seconds": null
+    },
+    {
+      "id": "real-sport-stage-2",
+      "seconds": null
+    },
+    {
+      "id": "real-sport-stage-3",
+      "seconds": 5.672333000000002
+    },
+    {
+      "id": "real-sport-stage-4",
+      "seconds": 3.336666000000008
+    },
+    {
+      "id": "real-sport-stage-5",
+      "seconds": 7.974632999999997
+    }
+  ],
+  "summary": {
+    "natural-near": {
+      "colorNearest": {
+        "n": 32,
+        "correct": 23,
+        "wrong": 9,
+        "missed": 0,
+        "correctlyRejected": 0
+      },
+      "colorGuarded": {
+        "n": 32,
+        "correct": 20,
+        "wrong": 2,
+        "missed": 10,
+        "correctlyRejected": 0
+      },
+      "spatialNearest": {
+        "n": 32,
+        "correct": 26,
+        "wrong": 6,
+        "missed": 0,
+        "correctlyRejected": 0
+      },
+      "reference": {
+        "n": 32,
+        "correct": 19,
+        "wrong": 0,
+        "missed": 13,
+        "correctlyRejected": 0
+      }
+    },
+    "natural-far": {
+      "colorNearest": {
+        "n": 32,
+        "correct": 9,
+        "wrong": 23,
+        "missed": 0,
+        "correctlyRejected": 0
+      },
+      "colorGuarded": {
+        "n": 32,
+        "correct": 5,
+        "wrong": 5,
+        "missed": 22,
+        "correctlyRejected": 0
+      },
+      "spatialNearest": {
+        "n": 32,
+        "correct": 14,
+        "wrong": 18,
+        "missed": 0,
+        "correctlyRejected": 0
+      },
+      "reference": {
+        "n": 32,
+        "correct": 6,
+        "wrong": 1,
+        "missed": 25,
+        "correctlyRejected": 0
+      }
+    },
+    "foreign-source": {
+      "colorNearest": {
+        "n": 32,
+        "correct": 0,
+        "wrong": 32,
+        "missed": 0,
+        "correctlyRejected": 0
+      },
+      "colorGuarded": {
+        "n": 32,
+        "correct": 0,
+        "wrong": 4,
+        "missed": 0,
+        "correctlyRejected": 28
+      },
+      "spatialNearest": {
+        "n": 32,
+        "correct": 0,
+        "wrong": 32,
+        "missed": 0,
+        "correctlyRejected": 0
+      },
+      "reference": {
+        "n": 32,
+        "correct": 0,
+        "wrong": 0,
+        "missed": 0,
+        "correctlyRejected": 32
+      }
+    },
+    "separate-rendered-viewport": {
+      "colorNearest": {
+        "n": 14,
+        "correct": 10,
+        "wrong": 0,
+        "missed": 2,
+        "correctlyRejected": 2
+      },
+      "colorGuarded": {
+        "n": 14,
+        "correct": 0,
+        "wrong": 0,
+        "missed": 12,
+        "correctlyRejected": 2
+      },
+      "spatialNearest": {
+        "n": 14,
+        "correct": 12,
+        "wrong": 0,
+        "missed": 0,
+        "correctlyRejected": 2
+      },
+      "reference": {
+        "n": 14,
+        "correct": 0,
+        "wrong": 0,
+        "missed": 12,
+        "correctlyRejected": 2
+      }
+    },
+    "natural-far-distinct-bytes": {
+      "colorNearest": {
+        "n": 32,
+        "correct": 9,
+        "wrong": 23,
+        "missed": 0,
+        "correctlyRejected": 0
+      },
+      "colorGuarded": {
+        "n": 32,
+        "correct": 5,
+        "wrong": 5,
+        "missed": 22,
+        "correctlyRejected": 0
+      },
+      "spatialNearest": {
+        "n": 32,
+        "correct": 14,
+        "wrong": 18,
+        "missed": 0,
+        "correctlyRejected": 0
+      },
+      "reference": {
+        "n": 32,
+        "correct": 6,
+        "wrong": 1,
+        "missed": 25,
+        "correctlyRejected": 0
+      }
+    }
+  },
+  "timingMs": {
+    "descriptor": {
+      "n": 102,
+      "median": 0.895,
+      "p95": 2.497
+    },
+    "matcher": {
+      "n": 110,
+      "median": 0.011,
+      "p95": 0.108
+    }
+  },
+  "cases": [
+    {
+      "group": "natural-near",
+      "id": "real-house-construction-stage-1",
+      "source": "real-house-construction",
+      "expected": "S1",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S1",
+        "colorGuarded": "S1",
+        "spatialNearest": "S1",
+        "reference": "S1"
+      },
+      "winningSimilarity": 0.8787191069562326,
+      "runnerUp": 0.6360269426845185
+    },
+    {
+      "group": "natural-near",
+      "id": "real-house-construction-stage-2",
+      "source": "real-house-construction",
+      "expected": "S2",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S2",
+        "colorGuarded": "S2",
+        "spatialNearest": "S2",
+        "reference": "S2"
+      },
+      "winningSimilarity": 0.8173860293483597,
+      "runnerUp": 0.6868567460197552
+    },
+    {
+      "group": "natural-near",
+      "id": "real-house-construction-stage-3",
+      "source": "real-house-construction",
+      "expected": "S3",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S5",
+        "colorGuarded": null,
+        "spatialNearest": "S4",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-near",
+      "id": "real-house-construction-stage-4",
+      "source": "real-house-construction",
+      "expected": "S4",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S4",
+        "colorGuarded": null,
+        "spatialNearest": "S4",
+        "reference": "S4"
+      },
+      "winningSimilarity": 0.8608215728984693,
+      "runnerUp": 0.7690231504903386
+    },
+    {
+      "group": "natural-near",
+      "id": "real-house-construction-stage-5",
+      "source": "real-house-construction",
+      "expected": "S5",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S5",
+        "colorGuarded": "S5",
+        "spatialNearest": "S5",
+        "reference": "S5"
+      },
+      "winningSimilarity": 0.9377368583460486,
+      "runnerUp": 0.6548434547722387
+    },
+    {
+      "group": "natural-near",
+      "id": "real-house-construction-stage-6",
+      "source": "real-house-construction",
+      "expected": "S6",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S6",
+        "colorGuarded": "S6",
+        "spatialNearest": "S6",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-near",
+      "id": "real-manufacturing-stage-1",
+      "source": "real-manufacturing",
+      "expected": "S1",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S1",
+        "colorGuarded": "S1",
+        "spatialNearest": "S1",
+        "reference": "S1"
+      },
+      "winningSimilarity": 0.8708115080804848,
+      "runnerUp": 0.623897485290675
+    },
+    {
+      "group": "natural-near",
+      "id": "real-manufacturing-stage-2",
+      "source": "real-manufacturing",
+      "expected": "S2",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S5",
+        "colorGuarded": null,
+        "spatialNearest": "S2",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-near",
+      "id": "real-manufacturing-stage-3",
+      "source": "real-manufacturing",
+      "expected": "S3",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S3",
+        "colorGuarded": "S3",
+        "spatialNearest": "S3",
+        "reference": "S3"
+      },
+      "winningSimilarity": 0.9606241267455045,
+      "runnerUp": 0.6847143697067046
+    },
+    {
+      "group": "natural-near",
+      "id": "real-manufacturing-stage-4",
+      "source": "real-manufacturing",
+      "expected": "S4",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S4",
+        "colorGuarded": "S4",
+        "spatialNearest": "S4",
+        "reference": "S4"
+      },
+      "winningSimilarity": 0.9556802641853422,
+      "runnerUp": 0.693497322399032
+    },
+    {
+      "group": "natural-near",
+      "id": "real-manufacturing-stage-5",
+      "source": "real-manufacturing",
+      "expected": "S5",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S2",
+        "colorGuarded": null,
+        "spatialNearest": "S2",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-near",
+      "id": "real-manufacturing-stage-6",
+      "source": "real-manufacturing",
+      "expected": "S6",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S1",
+        "colorGuarded": null,
+        "spatialNearest": "S6",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-near",
+      "id": "real-surgery-stage-1",
+      "source": "real-surgery",
+      "expected": "S1",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S1",
+        "colorGuarded": "S1",
+        "spatialNearest": "S1",
+        "reference": "S1"
+      },
+      "winningSimilarity": 0.9907296835948951,
+      "runnerUp": 0.5764461885776484
+    },
+    {
+      "group": "natural-near",
+      "id": "real-surgery-stage-2",
+      "source": "real-surgery",
+      "expected": "S2",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S2",
+        "colorGuarded": null,
+        "spatialNearest": "S2",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-near",
+      "id": "real-surgery-stage-3",
+      "source": "real-surgery",
+      "expected": "S3",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S6",
+        "colorGuarded": "S6",
+        "spatialNearest": "S3",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-near",
+      "id": "real-surgery-stage-4",
+      "source": "real-surgery",
+      "expected": "S4",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S4",
+        "colorGuarded": "S4",
+        "spatialNearest": "S4",
+        "reference": "S4"
+      },
+      "winningSimilarity": 0.9313161735242731,
+      "runnerUp": 0.6992833450874554
+    },
+    {
+      "group": "natural-near",
+      "id": "real-surgery-stage-5",
+      "source": "real-surgery",
+      "expected": "S5",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S5",
+        "colorGuarded": "S5",
+        "spatialNearest": "S5",
+        "reference": "S5"
+      },
+      "winningSimilarity": 0.9057825037486487,
+      "runnerUp": 0.7190519309953618
+    },
+    {
+      "group": "natural-near",
+      "id": "real-surgery-stage-6",
+      "source": "real-surgery",
+      "expected": "S6",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S6",
+        "colorGuarded": "S6",
+        "spatialNearest": "S6",
+        "reference": "S6"
+      },
+      "winningSimilarity": 0.8613737116440412,
+      "runnerUp": 0.7380671962368556
+    },
+    {
+      "group": "natural-near",
+      "id": "real-surgery-stage-7",
+      "source": "real-surgery",
+      "expected": "S7",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S7",
+        "colorGuarded": null,
+        "spatialNearest": "S1",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-near",
+      "id": "real-dancing-stage-1",
+      "source": "real-dancing",
+      "expected": "S1",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S1",
+        "colorGuarded": "S1",
+        "spatialNearest": "S1",
+        "reference": "S1"
+      },
+      "winningSimilarity": 0.945322916927788,
+      "runnerUp": 0.7128896403067848
+    },
+    {
+      "group": "natural-near",
+      "id": "real-dancing-stage-2",
+      "source": "real-dancing",
+      "expected": "S2",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S2",
+        "colorGuarded": "S2",
+        "spatialNearest": "S2",
+        "reference": "S2"
+      },
+      "winningSimilarity": 0.9145820311254886,
+      "runnerUp": 0.6702733799835962
+    },
+    {
+      "group": "natural-near",
+      "id": "real-dancing-stage-3",
+      "source": "real-dancing",
+      "expected": "S3",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S3",
+        "colorGuarded": "S3",
+        "spatialNearest": "S3",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-near",
+      "id": "real-dancing-stage-4",
+      "source": "real-dancing",
+      "expected": "S4",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S5",
+        "colorGuarded": null,
+        "spatialNearest": "S4",
+        "reference": "S4"
+      },
+      "winningSimilarity": 0.8840999853832219,
+      "runnerUp": 0.8067132698542328
+    },
+    {
+      "group": "natural-near",
+      "id": "real-dancing-stage-5",
+      "source": "real-dancing",
+      "expected": "S5",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S5",
+        "colorGuarded": "S5",
+        "spatialNearest": "S5",
+        "reference": "S5"
+      },
+      "winningSimilarity": 0.9090801387720046,
+      "runnerUp": 0.8536988040601788
+    },
+    {
+      "group": "natural-near",
+      "id": "real-dancing-stage-6",
+      "source": "real-dancing",
+      "expected": "S6",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S6",
+        "colorGuarded": "S6",
+        "spatialNearest": "S6",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-near",
+      "id": "real-dancing-stage-7",
+      "source": "real-dancing",
+      "expected": "S7",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S4",
+        "colorGuarded": null,
+        "spatialNearest": "S8",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-near",
+      "id": "real-dancing-stage-8",
+      "source": "real-dancing",
+      "expected": "S8",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S8",
+        "colorGuarded": "S8",
+        "spatialNearest": "S8",
+        "reference": "S8"
+      },
+      "winningSimilarity": 0.8296805848763241,
+      "runnerUp": 0.7300452715724657
+    },
+    {
+      "group": "natural-near",
+      "id": "real-sport-stage-1",
+      "source": "real-sport",
+      "expected": "S1",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S2",
+        "colorGuarded": null,
+        "spatialNearest": "S2",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-near",
+      "id": "real-sport-stage-2",
+      "source": "real-sport",
+      "expected": "S2",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S2",
+        "colorGuarded": "S2",
+        "spatialNearest": "S2",
+        "reference": "S2"
+      },
+      "winningSimilarity": 0.8350233705587398,
+      "runnerUp": 0.7609329914514473
+    },
+    {
+      "group": "natural-near",
+      "id": "real-sport-stage-3",
+      "source": "real-sport",
+      "expected": "S3",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S2",
+        "colorGuarded": "S2",
+        "spatialNearest": "S2",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-near",
+      "id": "real-sport-stage-4",
+      "source": "real-sport",
+      "expected": "S4",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S4",
+        "colorGuarded": "S4",
+        "spatialNearest": "S4",
+        "reference": "S4"
+      },
+      "winningSimilarity": 0.9157203342224589,
+      "runnerUp": 0.8576812313959932
+    },
+    {
+      "group": "natural-near",
+      "id": "real-sport-stage-5",
+      "source": "real-sport",
+      "expected": "S5",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S5",
+        "colorGuarded": "S5",
+        "spatialNearest": "S5",
+        "reference": "S5"
+      },
+      "winningSimilarity": 0.914298862945746,
+      "runnerUp": 0.848469455108509
+    },
+    {
+      "group": "natural-far",
+      "id": "real-house-construction-stage-1",
+      "source": "real-house-construction",
+      "expected": "S1",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S2",
+        "colorGuarded": null,
+        "spatialNearest": "S2",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-house-construction-stage-1",
+      "source": "real-house-construction",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S5",
+        "colorGuarded": null,
+        "spatialNearest": "S5",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-house-construction-stage-2",
+      "source": "real-house-construction",
+      "expected": "S2",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S2",
+        "colorGuarded": null,
+        "spatialNearest": "S2",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-house-construction-stage-2",
+      "source": "real-house-construction",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S5",
+        "colorGuarded": null,
+        "spatialNearest": "S5",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-house-construction-stage-3",
+      "source": "real-house-construction",
+      "expected": "S3",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S3",
+        "colorGuarded": null,
+        "spatialNearest": "S3",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-house-construction-stage-3",
+      "source": "real-house-construction",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S2",
+        "colorGuarded": null,
+        "spatialNearest": "S5",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-house-construction-stage-4",
+      "source": "real-house-construction",
+      "expected": "S4",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S2",
+        "colorGuarded": null,
+        "spatialNearest": "S4",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-house-construction-stage-4",
+      "source": "real-house-construction",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S5",
+        "colorGuarded": null,
+        "spatialNearest": "S5",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-house-construction-stage-5",
+      "source": "real-house-construction",
+      "expected": "S5",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S3",
+        "colorGuarded": null,
+        "spatialNearest": "S4",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-house-construction-stage-5",
+      "source": "real-house-construction",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S5",
+        "colorGuarded": "S5",
+        "spatialNearest": "S5",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-house-construction-stage-6",
+      "source": "real-house-construction",
+      "expected": "S6",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S1",
+        "colorGuarded": null,
+        "spatialNearest": "S3",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-house-construction-stage-6",
+      "source": "real-house-construction",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S1",
+        "colorGuarded": null,
+        "spatialNearest": "S3",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-manufacturing-stage-1",
+      "source": "real-manufacturing",
+      "expected": "S1",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S1",
+        "colorGuarded": null,
+        "spatialNearest": "S1",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-manufacturing-stage-1",
+      "source": "real-manufacturing",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S1",
+        "colorGuarded": null,
+        "spatialNearest": "S1",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-manufacturing-stage-2",
+      "source": "real-manufacturing",
+      "expected": "S2",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S3",
+        "colorGuarded": null,
+        "spatialNearest": "S3",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-manufacturing-stage-2",
+      "source": "real-manufacturing",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S1",
+        "colorGuarded": null,
+        "spatialNearest": "S1",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-manufacturing-stage-3",
+      "source": "real-manufacturing",
+      "expected": "S3",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S5",
+        "colorGuarded": null,
+        "spatialNearest": "S5",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-manufacturing-stage-3",
+      "source": "real-manufacturing",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S3",
+        "colorGuarded": null,
+        "spatialNearest": "S3",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-manufacturing-stage-4",
+      "source": "real-manufacturing",
+      "expected": "S4",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S2",
+        "colorGuarded": null,
+        "spatialNearest": "S1",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-manufacturing-stage-4",
+      "source": "real-manufacturing",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S3",
+        "colorGuarded": null,
+        "spatialNearest": "S3",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-manufacturing-stage-5",
+      "source": "real-manufacturing",
+      "expected": "S5",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S1",
+        "colorGuarded": "S1",
+        "spatialNearest": "S6",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-manufacturing-stage-5",
+      "source": "real-manufacturing",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S1",
+        "colorGuarded": "S1",
+        "spatialNearest": "S1",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-manufacturing-stage-6",
+      "source": "real-manufacturing",
+      "expected": "S6",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S1",
+        "colorGuarded": "S1",
+        "spatialNearest": "S6",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-manufacturing-stage-6",
+      "source": "real-manufacturing",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S1",
+        "colorGuarded": null,
+        "spatialNearest": "S1",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-surgery-stage-1",
+      "source": "real-surgery",
+      "expected": "S1",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S1",
+        "colorGuarded": "S1",
+        "spatialNearest": "S1",
+        "reference": "S1"
+      },
+      "winningSimilarity": 0.8262247260673274,
+      "runnerUp": 0.5511227349775585
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-surgery-stage-1",
+      "source": "real-surgery",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S8",
+        "colorGuarded": null,
+        "spatialNearest": "S8",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-surgery-stage-2",
+      "source": "real-surgery",
+      "expected": "S2",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S3",
+        "colorGuarded": null,
+        "spatialNearest": "S2",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-surgery-stage-2",
+      "source": "real-surgery",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S2",
+        "colorGuarded": null,
+        "spatialNearest": "S6",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-surgery-stage-3",
+      "source": "real-surgery",
+      "expected": "S3",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S3",
+        "colorGuarded": "S3",
+        "spatialNearest": "S3",
+        "reference": "S3"
+      },
+      "winningSimilarity": 0.8597336768729714,
+      "runnerUp": 0.7685442998731737
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-surgery-stage-3",
+      "source": "real-surgery",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S8",
+        "colorGuarded": null,
+        "spatialNearest": "S6",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-surgery-stage-4",
+      "source": "real-surgery",
+      "expected": "S4",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S1",
+        "colorGuarded": null,
+        "spatialNearest": "S2",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-surgery-stage-4",
+      "source": "real-surgery",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S6",
+        "colorGuarded": null,
+        "spatialNearest": "S6",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-surgery-stage-5",
+      "source": "real-surgery",
+      "expected": "S5",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S3",
+        "colorGuarded": null,
+        "spatialNearest": "S2",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-surgery-stage-5",
+      "source": "real-surgery",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S8",
+        "colorGuarded": null,
+        "spatialNearest": "S6",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-surgery-stage-6",
+      "source": "real-surgery",
+      "expected": "S6",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S3",
+        "colorGuarded": "S3",
+        "spatialNearest": "S2",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-surgery-stage-6",
+      "source": "real-surgery",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S2",
+        "colorGuarded": null,
+        "spatialNearest": "S6",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-surgery-stage-7",
+      "source": "real-surgery",
+      "expected": "S7",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S1",
+        "colorGuarded": null,
+        "spatialNearest": "S1",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-surgery-stage-7",
+      "source": "real-surgery",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S6",
+        "colorGuarded": null,
+        "spatialNearest": "S8",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-dancing-stage-1",
+      "source": "real-dancing",
+      "expected": "S1",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S1",
+        "colorGuarded": "S1",
+        "spatialNearest": "S1",
+        "reference": "S1"
+      },
+      "winningSimilarity": 0.9413201119708359,
+      "runnerUp": 0.7320051801748793
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-dancing-stage-1",
+      "source": "real-dancing",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S5",
+        "colorGuarded": null,
+        "spatialNearest": "S5",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-dancing-stage-2",
+      "source": "real-dancing",
+      "expected": "S2",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S2",
+        "colorGuarded": "S2",
+        "spatialNearest": "S2",
+        "reference": "S2"
+      },
+      "winningSimilarity": 0.8834408079159473,
+      "runnerUp": 0.6577147477972409
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-dancing-stage-2",
+      "source": "real-dancing",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S5",
+        "colorGuarded": null,
+        "spatialNearest": "S3",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-dancing-stage-3",
+      "source": "real-dancing",
+      "expected": "S3",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S8",
+        "colorGuarded": null,
+        "spatialNearest": "S5",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-dancing-stage-3",
+      "source": "real-dancing",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S5",
+        "colorGuarded": null,
+        "spatialNearest": "S5",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-dancing-stage-4",
+      "source": "real-dancing",
+      "expected": "S4",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S5",
+        "colorGuarded": null,
+        "spatialNearest": "S4",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-dancing-stage-4",
+      "source": "real-dancing",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S5",
+        "colorGuarded": null,
+        "spatialNearest": "S5",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-dancing-stage-5",
+      "source": "real-dancing",
+      "expected": "S5",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S6",
+        "colorGuarded": null,
+        "spatialNearest": "S5",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-dancing-stage-5",
+      "source": "real-dancing",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S5",
+        "colorGuarded": null,
+        "spatialNearest": "S5",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-dancing-stage-6",
+      "source": "real-dancing",
+      "expected": "S6",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S8",
+        "colorGuarded": null,
+        "spatialNearest": "S4",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-dancing-stage-6",
+      "source": "real-dancing",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S5",
+        "colorGuarded": null,
+        "spatialNearest": "S5",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-dancing-stage-7",
+      "source": "real-dancing",
+      "expected": "S7",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S8",
+        "colorGuarded": null,
+        "spatialNearest": "S8",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-dancing-stage-7",
+      "source": "real-dancing",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S5",
+        "colorGuarded": null,
+        "spatialNearest": "S5",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-dancing-stage-8",
+      "source": "real-dancing",
+      "expected": "S8",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S8",
+        "colorGuarded": null,
+        "spatialNearest": "S8",
+        "reference": "S8"
+      },
+      "winningSimilarity": 0.8678452539982804,
+      "runnerUp": 0.7073099884677925
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-dancing-stage-8",
+      "source": "real-dancing",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S5",
+        "colorGuarded": null,
+        "spatialNearest": "S5",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-sport-stage-1",
+      "source": "real-sport",
+      "expected": "S1",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S3",
+        "colorGuarded": null,
+        "spatialNearest": "S3",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-sport-stage-1",
+      "source": "real-sport",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S6",
+        "colorGuarded": null,
+        "spatialNearest": "S6",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-sport-stage-2",
+      "source": "real-sport",
+      "expected": "S2",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S3",
+        "colorGuarded": "S3",
+        "spatialNearest": "S3",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-sport-stage-2",
+      "source": "real-sport",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S6",
+        "colorGuarded": "S6",
+        "spatialNearest": "S6",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-sport-stage-3",
+      "source": "real-sport",
+      "expected": "S3",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S4",
+        "colorGuarded": null,
+        "spatialNearest": "S4",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-sport-stage-3",
+      "source": "real-sport",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S6",
+        "colorGuarded": "S6",
+        "spatialNearest": "S6",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-sport-stage-4",
+      "source": "real-sport",
+      "expected": "S4",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S5",
+        "colorGuarded": "S5",
+        "spatialNearest": "S5",
+        "reference": "S5"
+      },
+      "winningSimilarity": 0.8965327086823088,
+      "runnerUp": 0.7983356868763045
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-sport-stage-4",
+      "source": "real-sport",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S4",
+        "colorGuarded": null,
+        "spatialNearest": "S4",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "natural-far",
+      "id": "real-sport-stage-5",
+      "source": "real-sport",
+      "expected": "S5",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S5",
+        "colorGuarded": "S5",
+        "spatialNearest": "S5",
+        "reference": "S5"
+      },
+      "winningSimilarity": 0.8885398430293628,
+      "runnerUp": 0.7999319843506508
+    },
+    {
+      "group": "foreign-source",
+      "id": "real-sport-stage-5",
+      "source": "real-sport",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S6",
+        "colorGuarded": null,
+        "spatialNearest": "S4",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "separate-rendered-viewport",
+      "id": "landscape-to-portrait-1",
+      "source": "portrait",
+      "expected": "S1",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S1",
+        "colorGuarded": null,
+        "spatialNearest": "S1",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "separate-rendered-viewport",
+      "id": "landscape-to-portrait-2",
+      "source": "portrait",
+      "expected": "S1",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S1",
+        "colorGuarded": null,
+        "spatialNearest": "S1",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "separate-rendered-viewport",
+      "id": "landscape-to-portrait-5",
+      "source": "portrait",
+      "expected": "S2",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S2",
+        "colorGuarded": null,
+        "spatialNearest": "S2",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "separate-rendered-viewport",
+      "id": "landscape-to-portrait-6",
+      "source": "portrait",
+      "expected": "S2",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S2",
+        "colorGuarded": null,
+        "spatialNearest": "S2",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "separate-rendered-viewport",
+      "id": "landscape-to-portrait-9",
+      "source": "portrait",
+      "expected": "S3",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S3",
+        "colorGuarded": null,
+        "spatialNearest": "S3",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "separate-rendered-viewport",
+      "id": "landscape-to-portrait-10",
+      "source": "portrait",
+      "expected": "S3",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S3",
+        "colorGuarded": null,
+        "spatialNearest": "S3",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "separate-rendered-viewport",
+      "id": "landscape-to-portrait-13",
+      "source": "portrait",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": null,
+        "colorGuarded": null,
+        "spatialNearest": null,
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "separate-rendered-viewport",
+      "id": "portrait-to-landscape-1",
+      "source": "landscape",
+      "expected": "S1",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S1",
+        "colorGuarded": null,
+        "spatialNearest": "S1",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "separate-rendered-viewport",
+      "id": "portrait-to-landscape-2",
+      "source": "landscape",
+      "expected": "S1",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S1",
+        "colorGuarded": null,
+        "spatialNearest": "S1",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "separate-rendered-viewport",
+      "id": "portrait-to-landscape-5",
+      "source": "landscape",
+      "expected": "S2",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": null,
+        "colorGuarded": null,
+        "spatialNearest": "S2",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "separate-rendered-viewport",
+      "id": "portrait-to-landscape-6",
+      "source": "landscape",
+      "expected": "S2",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": null,
+        "colorGuarded": null,
+        "spatialNearest": "S2",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "separate-rendered-viewport",
+      "id": "portrait-to-landscape-9",
+      "source": "landscape",
+      "expected": "S3",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S3",
+        "colorGuarded": null,
+        "spatialNearest": "S3",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "separate-rendered-viewport",
+      "id": "portrait-to-landscape-10",
+      "source": "landscape",
+      "expected": "S3",
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": "S3",
+        "colorGuarded": null,
+        "spatialNearest": "S3",
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    },
+    {
+      "group": "separate-rendered-viewport",
+      "id": "portrait-to-landscape-13",
+      "source": "landscape",
+      "expected": null,
+      "identicalReference": false,
+      "predicted": {
+        "colorNearest": null,
+        "colorGuarded": null,
+        "spatialNearest": null,
+        "reference": null
+      },
+      "winningSimilarity": null,
+      "runnerUp": null
+    }
+  ]
+}

@@ -40,12 +40,15 @@ jobs:
         with:
           node-version: "24"
           package-manager-cache: false
+      - name: Check browser release activation and rollback
+        run: python3 deployment/oracle/test_document_browser.py
       - name: Check downloader against local HTTP fixtures
         run: node --test scripts/download-assets.test.mjs
       - name: Install native tools and locked dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-dejavu-core
+          npm ci --include=dev --prefix packages/document-intelligence
           npm ci --include=dev --prefix backend
           npm ci --include=dev --prefix frontend
       - name: Fetch verified runtime test media

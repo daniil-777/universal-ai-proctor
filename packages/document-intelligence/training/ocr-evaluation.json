@@ -1,0 +1,62 @@
+{
+  "generalProcedures": {
+    "trainingLines": 32,
+    "validationLines": 8,
+    "groups": [
+      "parcel-slip",
+      "display-card",
+      "binder-card",
+      "desk-audit",
+      "station-card"
+    ],
+    "model": "en_PP-OCRv5_mobile_rec",
+    "selectedEpoch": 0,
+    "parameters": 438,
+    "base": {
+      "lines": 16,
+      "characters": 221,
+      "errors": 3,
+      "exact": 13,
+      "cer": 0.0136,
+      "meanCTCLoss": 0.5048
+    },
+    "tuned": {
+      "lines": 16,
+      "characters": 221,
+      "errors": 3,
+      "exact": 13,
+      "cer": 0.0136,
+      "meanCTCLoss": 0.5048
+    }
+  },
+  "inventoryTags": {
+    "trainingLines": 36,
+    "validationLines": 8,
+    "groups": [
+      "outbound-tags",
+      "inbound-tags",
+      "sorting-tags",
+      "cabinet-tags",
+      "dispatch-tags"
+    ],
+    "model": "en_PP-OCRv5_mobile_rec",
+    "selectedEpoch": 25,
+    "parameters": 438,
+    "base": {
+      "lines": 16,
+      "characters": 136,
+      "errors": 0,
+      "exact": 16,
+      "cer": 0,
+      "meanCTCLoss": 0.1577
+    },
+    "tuned": {
+      "lines": 16,
+      "characters": 136,
+      "errors": 0,
+      "exact": 16,
+      "cer": 0,
+      "meanCTCLoss": 0.0358
+    }
+  }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>Cueveris document reader test</title>
+  <script type="module">
+    import { extractDocument, previewDocumentPage } from '../../src/formats/index.ts';
+    window.readLocalDocument = async (name, base64, action = 'read', page = 1) => {
+      const file = new File([Uint8Array.from(atob(base64), (c) => c.charCodeAt(0))], name);
+      const options = { assetBase: '/document-readers/' };
+      if (action === 'worker') {
+        const worker = new Worker('/assets/browserWorker.js', { type: 'module' });
+        try {
+          return await new Promise((resolve, reject) => {
+            const timeout = setTimeout(() => reject(new Error('Dedicated reader timed out.')), 30000);
+            worker.onmessage = (e) => {
+              clearTimeout(timeout);
+              e.data.failure ? reject(new Error(e.data.failure)) : resolve(e.data);
+            };
+            worker.onerror = (e) => {
+              clearTimeout(timeout);
+              reject(new Error(e.message));
+            };
+            worker.postMessage(file);
+          });
+        } finally {
+          worker.terminate();
+        }
+      }
+      if (action === 'cancel') {
+        const controller = new AbortController();
+        setTimeout(() => controller.abort(), 10);
+        return extractDocument(file, { ...options, signal: controller.signal }).then(
+          () => false,
+          (e) => e.name === 'AbortError',
+        );
+      }
+      if (action === 'preview') {
+        const blob = await previewDocumentPage(file, page, options);
+        if (!blob) return null;
+        const bitmap = await createImageBitmap(blob);
+        try {
+          return { width: bitmap.width, height: bitmap.height, type: blob.type };
+        } finally {
+          bitmap.close();
+        }
+      }
+      return extractDocument(file, options);
+    };
+  </script>
+</html>

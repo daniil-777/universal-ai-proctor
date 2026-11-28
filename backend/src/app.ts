@@ -1183,7 +1183,7 @@ export async function createApp(
   if (fs.existsSync(path.join(webDist, "index.html"))) {
     app.register(fastifyStatic, { root: webDist });
     app.setNotFoundHandler((req, reply) =>
-      req.url.startsWith("/api/") || req.url.startsWith("/media/")
+      req.url.startsWith("/api/") || req.url.startsWith("/media/") || req.url.startsWith("/document-readers/")
         ? reply.code(404).send({ ok: false, error: "Unknown endpoint" })
         : reply.sendFile("index.html"),
     );

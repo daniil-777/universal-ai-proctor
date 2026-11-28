@@ -1,0 +1,1 @@
+With reference frames from the same recording at least half a second away, the classifier returned 19 correct, zero wrong and 13 abstentions. At a two-second separation it returned 6 correct, 1 wrong and 25 abstentions. It rejected all 32 unrelated views. This measures similarity within these recordings.

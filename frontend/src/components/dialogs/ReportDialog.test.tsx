@@ -97,6 +97,44 @@ describe("report snapshot ownership", () => {
       preferences_revision: "2",
     });
   });
+  it("retries PDF preparation against the latest server snapshot when an in-flight observation causes a 409", async () => {
+    harness.fetch
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            error: "Progress or guidance goals changed. Prepare a fresh report.",
+          }),
+          { status: 409, headers: { "Content-Type": "application/json" } },
+        ),
+      )
+      .mockResolvedValueOnce(pdfResponse());
+    view();
+    fireEvent.click(screen.getByRole("button", { name: "Prepare PDF" }));
+    await screen.findByRole("button", { name: "Download PDF" });
+    expect(harness.fetch).toHaveBeenCalledTimes(2);
+    expect(harness.fetch.mock.calls[1][0]).toBe("/api/review/report.pdf");
+  });
+  it("places Assistant first in the report section navigation bar and at the top of the report body", () => {
+    view();
+    const scrollTo = vi.fn();
+    Object.defineProperty(document.querySelector(".report-body"), "scrollTo", {
+      value: scrollTo,
+    });
+    const nav = screen.getByRole("navigation", { name: "Report sections" });
+    const assistantBtn = screen.getByRole("button", { name: "Assistant" });
+    expect(nav).toContainElement(assistantBtn);
+    expect(nav.querySelector("button")).toBe(assistantBtn);
+    const assistantSection = document.querySelector('[data-report-section="assistant"]')!;
+    const overviewSection = document.querySelector('[data-report-section="overview"]')!;
+    expect(
+      assistantSection.compareDocumentPosition(overviewSection) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).not.toBe(0);
+    fireEvent.click(assistantBtn);
+    expect(assistantBtn).toHaveAttribute("aria-current", "location");
+    expect(scrollTo).toHaveBeenCalledOnce();
+    expect(assistantSection).toHaveFocus();
+  });
   it("discards a delayed PDF when a different source replaces the current video", async () => {
     let resolve!: (value: Response) => void;
     harness.fetch.mockReturnValue(

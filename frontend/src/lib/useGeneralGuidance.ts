@@ -1,3 +1,4 @@
+import { randomUuid } from "./uuid";
 import { useEffect, useRef } from "react";
 import { useApp } from "./store";
 import { apiFetch } from "./api";
@@ -10,6 +11,23 @@ import {
 } from "./frameBus";
 import type { AnalysisResponse } from "./guidanceState";
 import { speak } from "./speech";
+
+/**
+ * Strict single-flight across effect re-runs: a context change (play/pause, seek,
+ * settings) aborts the running request, but the next one is only sent after the
+ * aborted one has settled. The server additionally answers a still-unwinding
+ * observation with a 202 busy skip, so overlaps never surface as errors.
+ */
+let inflight: Promise<void> | null = null;
+/** Exposed for tests: true while an analyze request is outstanding in this tab. */
+export const guardianInflight = () => inflight !== null;
+/** Test isolation only: module state must not leak between fake-timer test cases. */
+export const resetGuardianSlotForTests = () => {
+  inflight = null;
+};
+const GAP_MS = 250;
+const ABORT_SETTLE_MS = 250;
+
 export function useGeneralGuidance() {
   const a = useApp();
   const latest = useRef(a);
@@ -54,7 +72,10 @@ export function useGeneralGuidance() {
       lastTime = -1,
       latestCapturedTime = -1,
       failures = 0,
+      rateLimited = 0,
       forcePending = false;
+    // Set by a busy skip or an upstream rate limit: the next tick waits this long.
+    let holdMs = 0;
     let timer: ReturnType<typeof setTimeout> | undefined;
     let controller: AbortController | undefined;
     let lastAlert = "";
@@ -78,6 +99,12 @@ export function useGeneralGuidance() {
       if (stopped) return;
       if (busy) {
         forcePending ||= force;
+        return;
+      }
+      if (inflight) {
+        // An earlier (aborted) request from a previous context is still settling.
+        forcePending ||= force;
+        void inflight.then(() => schedule(0));
         return;
       }
       force ||= forcePending;
@@ -112,9 +139,23 @@ export function useGeneralGuidance() {
       }
       const started = Date.now();
       busy = true;
+      holdMs = 0;
+      let release!: () => void;
+      const slot = new Promise<void>((resolve) => (release = resolve));
+      inflight = slot;
       now.setGuardianBusy(true);
       const requestController = new AbortController();
       controller = requestController;
+      // A cancelled request frees the slot once its fetch has settled (normally
+      // within milliseconds), or after ABORT_SETTLE_MS if the transport ignores
+      // the abort. The server reports any still-unwinding upstream call as a
+      // 202 busy skip, so the next view never surfaces as an error.
+      const freeSlot = () => {
+        if (inflight === slot) inflight = null;
+        release();
+      };
+      const onAbort = () => setTimeout(freeSlot, ABORT_SETTLE_MS);
+      requestController.signal.addEventListener("abort", onAbort, { once: true });
       let timedOut = false;
       const deadline = setTimeout(() => {
         timedOut = true;
@@ -213,6 +254,50 @@ export function useGeneralGuidance() {
           }),
         });
         const j = await response.json();
+        const legacyBusy =
+          response.status === 429 && /already running/i.test(String(j?.error));
+        if ((response.status === 202 && j?.busy) || legacyBusy) {
+          // Another observation for this session is still running: skip this
+          // tick silently and re-sample after the server's hint.
+          holdMs = Math.min(5000, Math.max(GAP_MS, Number(j?.retry_after_ms) || 1000));
+          return;
+        }
+        if (j?.code === "upstream_rate_limited") {
+          rateLimited++;
+          holdMs = Math.min(
+            60000,
+            Math.max(Number(j.retry_after_ms) || 15000, 15000 * 2 ** (rateLimited - 1)),
+          );
+          if (valid())
+            latest.current.setAnalysisError(
+              `Guardian paused briefly — the AI service is busy. Resuming in ${Math.round(holdMs / 1000)} s.`,
+            );
+          if (rateLimited === 1)
+            latest.current.addLog({
+              ts: Date.now(),
+              level: "info",
+              source: "System",
+              msg: "Guardian paused briefly (provider rate limit); backing off.",
+            });
+          return;
+        }
+        if (j?.code === "upstream_error") {
+          failures++;
+          holdMs = Math.min(
+            15000,
+            Math.max(Number(j.retry_after_ms) || 3000, 3000 * Math.min(4, failures)),
+          );
+          if (valid())
+            latest.current.setAnalysisError("AI service hiccup, retrying");
+          if (failures === 1)
+            latest.current.addLog({
+              ts: Date.now(),
+              level: "info",
+              source: "System",
+              msg: "AI service hiccup, retrying.",
+            });
+          return;
+        }
         if (!response.ok || !j.ok)
           throw Object.assign(
             new Error(j.error || `Analysis failed (${response.status})`),
@@ -224,6 +309,7 @@ export function useGeneralGuidance() {
         latest.current.applyAnalysis(result);
         lastTime = frame.currentS;
         failures = 0;
+        rateLimited = 0;
         const observed = result.observation;
         const viewAge = now.liveStream
           ? Math.max(0, latestCapturedTime - (result.observed_at_s ?? frame.currentS))
@@ -234,7 +320,7 @@ export function useGeneralGuidance() {
           sourceKind: now.sourceKind,
           sourceName: now.sourceName,
           referenceName: now.referenceName,
-          id: crypto.randomUUID(),
+          id: randomUuid(),
           ts: Date.now(),
           status: observed.status,
           text: observed.summary,
@@ -279,11 +365,12 @@ export function useGeneralGuidance() {
       } catch (error) {
         if (!stopped && (timedOut || !requestController.signal.aborted)) {
           failures++;
+          const rawMsg = error instanceof Error ? error.message : String(error);
           const message = timedOut
             ? "Guardian request timed out. Retrying…"
-            : error instanceof Error
-              ? error.message
-              : String(error);
+            : /\b5\d\d\b.*server had an error/i.test(rawMsg)
+              ? "AI service hiccup, retrying"
+              : rawMsg;
           latest.current.setAnalysisError(message);
           if (message.includes("Guidance goals changed"))
             void latest.current.refreshPreferences();
@@ -299,9 +386,11 @@ export function useGeneralGuidance() {
         clearTimeout(deadline);
         if (controller === requestController) controller = undefined;
         busy = false;
+        requestController.signal.removeEventListener("abort", onAbort);
+        freeSlot();
         if (!stopped) {
           latest.current.setGuardianBusy(false);
-          if (forcePending && !document.hidden) {
+          if (forcePending && !document.hidden && !holdMs) {
             // Collapse repeated clicks into one fresh observation after this one.
             timer = setTimeout(() => void tick(true), 0);
           } else {
@@ -309,9 +398,13 @@ export function useGeneralGuidance() {
               1000,
               latest.current.monitor.intervalSecs * 1000,
             );
-            const delay = failures
-              ? Math.min(15000, interval * 2 ** Math.min(4, failures - 1))
-              : Math.max(250, interval - (Date.now() - started));
+            // Adaptive start-to-start cadence: max(interval, latency + gap), so
+            // a slow model never gets a second request stacked on top of it.
+            const delay = holdMs
+              ? holdMs
+              : failures
+                ? Math.min(15000, interval * 2 ** Math.min(4, failures - 1))
+                : Math.max(GAP_MS, interval - (Date.now() - started));
             schedule(delay);
           }
         }

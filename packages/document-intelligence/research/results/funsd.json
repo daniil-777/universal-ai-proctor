@@ -1,0 +1,44 @@
+{
+  "dataset": "FUNSD official test split, original 2019 labels",
+  "sha256": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+  "task": "Directed question to answer entity linking. Gold text and grouping supplied. No images or source values retained.",
+  "results": {
+    "dictionary": {
+      "pages": 50,
+      "pagesWithCorrectLink": 21,
+      "goldQuestionAnswerLinks": 837,
+      "linksWithRecognizedHeader": 47,
+      "correctLinks": 25,
+      "incorrectLinks": 9,
+      "precision": 0.7352941176470589,
+      "recallAll": 0.02986857825567503,
+      "recallRecognizedHeaders": 0.5319148936170213
+    },
+    "hybrid": {
+      "pages": 50,
+      "pagesWithCorrectLink": 25,
+      "goldQuestionAnswerLinks": 837,
+      "linksWithRecognizedHeader": 72,
+      "correctLinks": 40,
+      "incorrectLinks": 18,
+      "precision": 0.6896551724137931,
+      "recallAll": 0.04778972520908005,
+      "recallRecognizedHeaders": 0.5555555555555556
+    },
+    "printed": {
+      "pages": 50,
+      "pagesWithCorrectLink": 42,
+      "goldQuestionAnswerLinks": 837,
+      "linksWithRecognizedHeader": 72,
+      "correctLinks": 219,
+      "incorrectLinks": 50,
+      "precision": 0.8141263940520446,
+      "recallAll": 0.2616487455197133
+    }
+  },
+  "elapsedMs": {
+    "dictionary": 33,
+    "hybrid": 47,
+    "printed": 46
+  }
+}

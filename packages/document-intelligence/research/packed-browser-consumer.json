@@ -1,0 +1,41 @@
+{
+  "package": "@cueveris/document-intelligence",
+  "version": "0.2.0",
+  "entry": "./dist/browser/index.js",
+  "browser": "158.0.8127.88",
+  "workerOutput": "Vite default",
+  "native": {
+    "stages": [
+      "Fold the carton",
+      "Apply the label"
+    ],
+    "sources": [
+      "packing.md"
+    ]
+  },
+  "mixedPdf": {
+    "pages": 3,
+    "nativeBlocks": 3,
+    "ocrBlocks": 4,
+    "warnings": []
+  },
+  "figure": {
+    "backend": "wasm",
+    "proposal": "Cup filled with coffee.",
+    "elapsedMs": 17467
+  },
+  "weights": [
+    "embed_tokens_int8.onnx",
+    "decoder_model_merged_q4.onnx",
+    "vision_encoder_q4.onnx"
+  ],
+  "violations": [],
+  "assets": 4,
+  "runtime": [
+    "/readers/semantic/runtime-4.3.1-1.31.0-dev.20260914-8d85527a0/transformers.min.js",
+    "/readers/semantic/runtime-4.3.1-1.31.0-dev.20260914-8d85527a0/ort-wasm-simd-threaded.asyncify.mjs",
+    "/readers/semantic/runtime-4.3.1-1.31.0-dev.20260914-8d85527a0/ort-wasm-simd-threaded.asyncify.wasm"
+  ],
+  "tarballBytes": 8397754,
+  "tarballSha256": "2c2e96d05551db53b0e9b16784f650531dba791c1d508025473151bc9318f97e"
+}

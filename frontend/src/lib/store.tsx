@@ -21,6 +21,7 @@ import type {
   TaskType,
 } from "./types";
 import { MODELS } from "./mockData";
+import { useDeviceGuide, type DeviceGuideState } from "./deviceGuide/useDeviceGuide";
 import { useGuidanceState } from "./guidanceState";
 import { useGuidancePreferences, type GuidancePreferences } from "./useGuidancePreferences";
 import type { GuidanceState } from "./guidanceState";
@@ -75,6 +76,7 @@ function pickRecMime(): string {
 }
 
 export interface AppState extends GuidanceState, GuidancePreferences, SessionReview {
+  deviceGuide: DeviceGuideState;
   recap: VideoRecapState;
   caseName: string;
   setCaseName: (s: string) => void;
@@ -720,6 +722,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     },
     [],
   );
+  const deviceGuide = useDeviceGuide();
   const general = useGuidanceState({
     apiBase,
     model,
@@ -748,6 +751,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const value = useMemo<AppState>(
     () => ({
       ...general,
+      deviceGuide,
       ...preferences,
       ...review,
       recap,
@@ -827,6 +831,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     }),
     [
       general,
+      deviceGuide,
       review,
       recap,
       preferences,

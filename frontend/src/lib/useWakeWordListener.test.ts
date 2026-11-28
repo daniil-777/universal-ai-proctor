@@ -70,7 +70,7 @@ it("allows a short pause after a bare wake word", async () => {
   expect(h.answer).toHaveBeenCalledExactlyOnceWith("explain this step");
 });
 it("expires a bare wake word so later background does not become a question", async () => {
-  const h = listen(); emit([["Hey", true]]); await advance(3500);
+  const h = listen(); emit([["Hey", true]]); await advance(6500);
   emit([["Hey", true], ["ordinary conversation", true]], 1); await advance(500);
   expect(h.answer).not.toHaveBeenCalled(); expect(h.result.current.question).toBe("");
 });
@@ -128,4 +128,86 @@ it("bounds long continuous sessions at a finalized boundary", async () => {
   for (let i = 0; i < 48; i++) { segments.push([`Hey question ${i}`, true]); emit(segments, i); await advance(450); }
   await advance(150);
   expect(h.answer).toHaveBeenCalledTimes(48); expect(Recognition.all).toHaveLength(2);
+});
+
+// ── Robust wake word (release 20261007k) ──────────────────────────────────────
+const emitAlts = (segments: [string[], boolean][], resultIndex = 0) =>
+  act(() =>
+    rec().onresult?.({
+      resultIndex,
+      results: segments.map(([alts, isFinal]) => ({
+        ...Object.fromEntries(alts.map((transcript, i) => [i, { transcript, confidence: 1 - i / 10 }])),
+        length: alts.length,
+        isFinal,
+      })) as never,
+    }),
+  );
+it("asks for three alternatives and accepts the one that carries the wake word", async () => {
+  const h = listen();
+  expect(rec().maxAlternatives).toBe(3);
+  expect(rec().lang).toBe("en-US");
+  emitAlts([[["high what is the next step", "hi what is the next step"], true]]);
+  await advance(450);
+  expect(h.answer).toHaveBeenCalledExactlyOnceWith("what is the next step");
+});
+it.each([
+  ["Heu what is next", "what is next"],
+  ["uh hey what is next", "what is next"],
+  ["okay hi which tool", "which tool"],
+  ["hay show me the step", "show me the step"],
+])("submits the recogniser variant %j", async (heard, question) => {
+  const h = listen();
+  emit([[heard, true]]);
+  await advance(450);
+  expect(h.answer).toHaveBeenCalledExactlyOnceWith(question);
+});
+it.each(["high pressure in the line", "he is moving the tool", "they said hey to me"])(
+  "drops non-greeting speech %j but shows it as heard",
+  async (heard) => {
+    const h = listen();
+    emit([[heard, true]]);
+    await advance(7000);
+    expect(h.answer).not.toHaveBeenCalled();
+    expect(h.result.current.heard).toBe(heard);
+    expect(h.result.current.armed).toBe(false);
+  },
+);
+it("keeps a bare wake word armed for ~6 s, even across a recogniser restart", async () => {
+  const h = listen();
+  emit([["Hey", true]]);
+  expect(h.result.current.armed).toBe(true);
+  expect(h.result.current.phase).toBe("armed");
+  expect(h.result.current.heard).toBe("Hey");
+  await advance(450);
+  act(() => rec().onend?.());
+  await advance(150);
+  expect(Recognition.all).toHaveLength(2);
+  expect(h.result.current.phase).toBe("armed");
+  await advance(2000);
+  emit([["what is the next step", true]]);
+  await advance(450);
+  expect(h.answer).toHaveBeenCalledExactlyOnceWith("what is the next step");
+  expect(h.result.current.armed).toBe(false);
+  // The window is consumed: later speech without a wake word is background again.
+  emit([["what is the next step", true], ["ordinary conversation", true]], 1);
+  await advance(450);
+  expect(h.answer).toHaveBeenCalledTimes(1);
+});
+it("lets the armed window lapse after ~6 s", async () => {
+  const h = listen();
+  emit([["hi", true]]);
+  await advance(450);
+  act(() => rec().onend?.());
+  await advance(6000);
+  expect(h.result.current.armed).toBe(false);
+  emit([["ordinary conversation", true]]);
+  await advance(450);
+  expect(h.answer).not.toHaveBeenCalled();
+});
+it("clears the heard snippet when listening stops", async () => {
+  const h = listen();
+  emit([["something in the room", false]]);
+  expect(h.result.current.heard).toBe("something in the room");
+  act(() => h.result.current.stop());
+  expect(h.result.current.heard).toBe("");
 });

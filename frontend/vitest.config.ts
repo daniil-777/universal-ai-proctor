@@ -11,6 +11,6 @@ export default defineConfig({
     include: ["src/**/*.{test,spec}.{ts,tsx}"],
   },
   resolve: {
-    alias: { "@": path.resolve(__dirname, "./src") },
+    alias: { "@cueveris/document-intelligence": path.resolve(__dirname, "../packages/document-intelligence/src"), "@": path.resolve(__dirname, "./src") },
   },
 });

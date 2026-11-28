@@ -1,0 +1,18 @@
+{
+  "firefox": {
+    "version": "155.0",
+    "nativeStages": 2,
+    "prerequisiteBlocked": true,
+    "scanText": true,
+    "foreignRequests": 0,
+    "errors": []
+  },
+  "webkit": {
+    "version": "26.5",
+    "nativeStages": 2,
+    "prerequisiteBlocked": true,
+    "scanText": true,
+    "foreignRequests": 0,
+    "errors": []
+  }
+}

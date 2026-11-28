@@ -1,0 +1,187 @@
+[
+  {
+    "id": "normal",
+    "observations": [
+      {
+        "id": "first",
+        "text": "Scan blue barcode",
+        "seconds": 0.5,
+        "stage": 1,
+        "tag": "clear"
+      },
+      {
+        "id": "repeated",
+        "text": "Scan blue barcode",
+        "seconds": 1,
+        "stage": 1,
+        "tag": "continued"
+      },
+      {
+        "id": "blank",
+        "text": "",
+        "seconds": 1.5,
+        "stage": null,
+        "tag": "empty"
+      },
+      {
+        "id": "next",
+        "text": "Attach green label to the carton",
+        "completed": [
+          1
+        ],
+        "seconds": 2.3,
+        "stage": 2,
+        "tag": "switch"
+      },
+      {
+        "id": "common-object",
+        "caption": "The carton fills the image.",
+        "seconds": 3.2,
+        "stage": null,
+        "tag": "shared"
+      },
+      {
+        "id": "end",
+        "caption": "The green label is visible on the carton.",
+        "seconds": 3.8,
+        "stage": 2,
+        "tag": "clear"
+      }
+    ]
+  },
+  {
+    "id": "seeks",
+    "observations": [
+      {
+        "id": "unconfirmed",
+        "text": "Attach green label",
+        "seconds": 10,
+        "stage": 2,
+        "tag": "out-of-order"
+      },
+      {
+        "id": "rewind-vague",
+        "text": "right side",
+        "seconds": 0.4,
+        "stage": null,
+        "tag": "backward"
+      },
+      {
+        "id": "rewind-first",
+        "caption": "The blue barcode appears on the receiving display.",
+        "seconds": 0.6,
+        "stage": 1,
+        "tag": "clear"
+      },
+      {
+        "id": "long-forward",
+        "text": "carton",
+        "seconds": 30,
+        "stage": null,
+        "tag": "forward"
+      },
+      {
+        "id": "fresh-green",
+        "text": "GREEN LABEL",
+        "seconds": 2.8,
+        "stage": 2,
+        "tag": "out-of-order"
+      },
+      {
+        "id": "same-time-denial",
+        "text": "green label not visible",
+        "seconds": 2.8,
+        "stage": null,
+        "tag": "negation"
+      }
+    ]
+  },
+  {
+    "id": "overlap",
+    "observations": [
+      {
+        "id": "strong",
+        "text": "Scan blue barcode",
+        "seconds": 1,
+        "stage": 1,
+        "tag": "clear"
+      },
+      {
+        "id": "two-views",
+        "text": "SCAN BLUE BARCODE",
+        "caption": "The green label is being attached.",
+        "seconds": 2,
+        "stage": null,
+        "tag": "simultaneous"
+      },
+      {
+        "id": "same-word",
+        "text": "barcode barcode barcode",
+        "seconds": 2.5,
+        "stage": null,
+        "tag": "duplicate"
+      },
+      {
+        "id": "next-frame",
+        "text": "Next: Attach green label",
+        "seconds": 3,
+        "stage": null,
+        "tag": "planned"
+      }
+    ]
+  },
+  {
+    "id": "hysteresis",
+    "observations": [
+      {
+        "id": "initial",
+        "text": "Scan blue barcode",
+        "seconds": 8,
+        "stage": 1,
+        "tag": "clear"
+      },
+      {
+        "id": "partial",
+        "caption": "A barcode carton near plastic pens with a wooden lid",
+        "seconds": 9,
+        "stage": 1,
+        "tag": "partial-current"
+      },
+      {
+        "id": "repeat-time",
+        "caption": "A barcode carton near plastic pens with a wooden lid",
+        "seconds": 9,
+        "stage": null,
+        "tag": "same-time"
+      },
+      {
+        "id": "reset",
+        "text": "Scan blue barcode",
+        "seconds": 15,
+        "stage": 1,
+        "tag": "clear"
+      },
+      {
+        "id": "backward-partial",
+        "caption": "A barcode carton near plastic pens with a wooden lid",
+        "seconds": 7,
+        "stage": null,
+        "tag": "backward"
+      },
+      {
+        "id": "new-start",
+        "text": "Scan blue barcode",
+        "seconds": 5,
+        "stage": 1,
+        "tag": "clear"
+      },
+      {
+        "id": "far-partial",
+        "caption": "A barcode carton near plastic pens with a wooden lid",
+        "seconds": 44,
+        "stage": null,
+        "tag": "forward"
+      }
+    ]
+  }
+]

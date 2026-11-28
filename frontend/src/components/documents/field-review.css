@@ -1,0 +1,8 @@
+.doc-field-review { margin-block: .85rem; border: 1px solid var(--border, #778a9d); border-radius: .7rem; padding: .65rem .85rem; }
+.doc-field-review summary { cursor: pointer; font-weight: 600; }
+.doc-field-review dl { margin: .65rem 0 0; }
+.doc-field-review dl > div { display: grid; grid-template-columns: minmax(5rem, 2fr) minmax(6rem, 3fr); gap: .6rem; align-items: baseline; padding-block: .3rem; }
+.doc-field-review dt { font-size: .875rem; }
+.doc-field-review dd { margin: 0; min-width: 0; }
+.doc-field-review dd small { display: block; font-size: .75rem; }
+.doc-field-review button { text-align: start; text-decoration: underline; text-underline-offset: .2em; overflow-wrap: anywhere; }

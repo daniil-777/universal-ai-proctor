@@ -1,0 +1,764 @@
+{
+  "model": "HuggingFaceTB/SmolVLM-256M-Instruct",
+  "revision": "d039ab0d4b9311b617e8ffec1d06c8464364aeb3",
+  "transformers": "4.3.1",
+  "ort": "1.31.0-dev.20260914-8d85527a0",
+  "browser": "158.0.8127.88",
+  "cpu": "Apple M3 Pro",
+  "gpu": {
+    "vendor": "apple",
+    "architecture": "metal-3",
+    "fallback": false
+  },
+  "prompt": "Describe the visible action and distinctive objects in this video frame in one short sentence.",
+  "maxTokens": 24,
+  "frameCount": 32,
+  "firstMs": 3644,
+  "warmMedianMs": 552,
+  "warmP95Ms": 699,
+  "weightGetCount": 3,
+  "forbidden": [],
+  "nativeOcrEngine": "tesseract 5.5.3",
+  "metrics": {
+    "captionOnly": {
+      "cases": 32,
+      "correct": 1,
+      "wrong": 1,
+      "abstained": 30
+    },
+    "captionAndNativeOCR": {
+      "cases": 32,
+      "correct": 0,
+      "wrong": 1,
+      "abstained": 31
+    },
+    "legacyCaption": {
+      "cases": 32,
+      "correct": 1,
+      "wrong": 0,
+      "abstained": 31
+    },
+    "legacyCombined": {
+      "cases": 32,
+      "correct": 2,
+      "wrong": 0,
+      "abstained": 30
+    }
+  },
+  "observations": [
+    {
+      "id": "real-house-construction-stage-1",
+      "scenario": "real-house-construction",
+      "expected": 1,
+      "title": "Observe panel-edge preparation and hardware presentation",
+      "sha256": "d5dad33a7b0ddb102a40e9b4059e72ef795f9fe22d3d33a8d32caa30d42d8ba3",
+      "seconds": 9.96,
+      "caption": "The hand is holding a bunch of gold coins.",
+      "backend": "webgpu",
+      "elapsedMs": 3644,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": 1,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": []
+    },
+    {
+      "id": "real-house-construction-stage-2",
+      "scenario": "real-house-construction",
+      "expected": 2,
+      "title": "Observe the ground-floor wall enclosure",
+      "sha256": "480e9c9efc2630bbc99d2fb24e0fdf1cfe78805252cd209091182513741867c6",
+      "seconds": 39.96,
+      "caption": "The building is being constructed.",
+      "backend": "webgpu",
+      "elapsedMs": 596,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": [
+        {
+          "stageId": "stage-2",
+          "score": 0.397
+        },
+        {
+          "stageId": "stage-6",
+          "score": 0.397
+        },
+        {
+          "stageId": "stage-3",
+          "score": 0.235
+        }
+      ]
+    },
+    {
+      "id": "real-house-construction-stage-3",
+      "scenario": "real-house-construction",
+      "expected": 3,
+      "title": "Observe upper-floor framing and the next wall level",
+      "sha256": "177366f365bac055d28a0bf9e3582977bf022e96b224f6020bbe9764381b9ef0",
+      "seconds": 89.96000000000001,
+      "caption": "Building.",
+      "backend": "webgpu",
+      "elapsedMs": 499,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": [
+        {
+          "stageId": "stage-2",
+          "score": 0.59
+        },
+        {
+          "stageId": "stage-6",
+          "score": 0.59
+        },
+        {
+          "stageId": "stage-3",
+          "score": 0.347
+        }
+      ]
+    },
+    {
+      "id": "real-house-construction-stage-4",
+      "scenario": "real-house-construction",
+      "expected": 4,
+      "title": "Observe upper-wall edge work and roof-outline growth",
+      "sha256": "4b337174948be7b0071ad7705c86bddbfa305703dec055b2e68f5a4152fcf6cb",
+      "seconds": 114.96000000000001,
+      "caption": "The building is being built.",
+      "backend": "webgpu",
+      "elapsedMs": 556,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": [
+        {
+          "stageId": "stage-2",
+          "score": 0.397
+        },
+        {
+          "stageId": "stage-6",
+          "score": 0.397
+        },
+        {
+          "stageId": "stage-3",
+          "score": 0.235
+        }
+      ]
+    },
+    {
+      "id": "real-house-construction-stage-5",
+      "scenario": "real-house-construction",
+      "expected": 5,
+      "title": "Observe roof support and connection details",
+      "sha256": "4be2f273d6aa769eee82a8d8c23d04e5eb3163bcecc69a202ebe62010a0822b7",
+      "seconds": 129.96,
+      "caption": "It's a video of a bar being used for a supporting bar.",
+      "backend": "webgpu",
+      "elapsedMs": 698,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": []
+    },
+    {
+      "id": "real-house-construction-stage-6",
+      "scenario": "real-house-construction",
+      "expected": 6,
+      "title": "Observe external sheet and roof-covering work",
+      "sha256": "3182b31df94d8adff3dfdd82ec4b41adb992bce35a1623d16156fe57c74bfa52",
+      "seconds": 169.96,
+      "caption": "The man is cleaning.",
+      "backend": "webgpu",
+      "elapsedMs": 524,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": []
+    },
+    {
+      "id": "real-manufacturing-stage-1",
+      "scenario": "real-manufacturing",
+      "expected": 1,
+      "title": "Observe machining context and controller interaction",
+      "sha256": "95c98c5dfae4b47aa77454e8b7e6f8f5ec847d075c48c739692342909ef7273c",
+      "seconds": 26.96,
+      "caption": "I'm looking at the screen.",
+      "backend": "webgpu",
+      "elapsedMs": 552,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": []
+    },
+    {
+      "id": "real-manufacturing-stage-2",
+      "scenario": "real-manufacturing",
+      "expected": 2,
+      "title": "Observe machine-tool activity",
+      "sha256": "5ea04d9d19971d114d19bbeb37e3edf22c368adaf28e85adc8364be325376312",
+      "seconds": 34.96,
+      "caption": "The camera is looking at a machine with a few things on it like a lid, some wires, and a black object",
+      "backend": "webgpu",
+      "elapsedMs": 752,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": [
+        {
+          "stageId": "stage-2",
+          "score": 0.157
+        },
+        {
+          "stageId": "stage-6",
+          "score": 0.157
+        },
+        {
+          "stageId": "stage-1",
+          "score": 0.145
+        },
+        {
+          "stageId": "stage-4",
+          "score": 0.145
+        }
+      ]
+    },
+    {
+      "id": "real-manufacturing-stage-3",
+      "scenario": "real-manufacturing",
+      "expected": 3,
+      "title": "Observe tool presentation and manual tooling work",
+      "sha256": "49b3321bad22e76289617e68b72cdd3705fd69e815c715fb5a765cad9404e7ba",
+      "seconds": 59.96,
+      "caption": "The camera is showing a blood pressure reading of 2.35.",
+      "backend": "webgpu",
+      "elapsedMs": 619,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": []
+    },
+    {
+      "id": "real-manufacturing-stage-4",
+      "scenario": "real-manufacturing",
+      "expected": 4,
+      "title": "Observe product presentation and further tooling operations",
+      "sha256": "bc2ddc31a84aa5559bfeab3f5bbb0b4632c203e58931d657042aa577c355bcb0",
+      "seconds": 89.96000000000001,
+      "caption": "The camera is zoomed in on a wooden block with a blue and gold stripe along its top.",
+      "backend": "webgpu",
+      "elapsedMs": 674,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": [
+        {
+          "stageId": "stage-3",
+          "score": 0.305
+        },
+        {
+          "stageId": "stage-4",
+          "score": 0.305
+        }
+      ]
+    },
+    {
+      "id": "real-manufacturing-stage-5",
+      "scenario": "real-manufacturing",
+      "expected": 5,
+      "title": "Observe sample parts and collaborative drawing review",
+      "sha256": "bd18852a1a57f5ccd704109422f40d3a4ebbe09aeb318b2360cb11ab420e4a86",
+      "seconds": 134.96,
+      "caption": "The people are looking at a sketch on a board.",
+      "backend": "webgpu",
+      "elapsedMs": 549,
+      "captionOnly": 5,
+      "captionAndNativeOCR": null,
+      "legacyCaption": 5,
+      "legacyCombined": 5,
+      "reason": "Current evidence matches “Observe sample parts and collaborative drawing review”.",
+      "candidates": [
+        {
+          "stageId": "stage-5",
+          "score": 0.693
+        }
+      ]
+    },
+    {
+      "id": "real-manufacturing-stage-6",
+      "scenario": "real-manufacturing",
+      "expected": 6,
+      "title": "Observe final machine and mould-detail views",
+      "sha256": "f6dc2543e9d34fbdd03b556332840181e9ee2d6557a06e688fb7d34b5569e271",
+      "seconds": 159.96,
+      "caption": "The white box is open to a white wall, and there are some white and black checkered patterns on the white",
+      "backend": "webgpu",
+      "elapsedMs": 699,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": [
+        {
+          "stageId": "stage-6",
+          "score": 0.237
+        }
+      ]
+    },
+    {
+      "id": "real-surgery-stage-1",
+      "scenario": "real-surgery",
+      "expected": 1,
+      "title": "Recognize the introduction and pre-procedure images",
+      "sha256": "dbb0c2b794f86c5e65d738328034fc942c0d4a3eb85e581166bf9e253d22bc35",
+      "seconds": 10.96,
+      "caption": "The image is a histological section of the abdomen, showing various tissues such as liver, gallbladder, and intestines.",
+      "backend": "webgpu",
+      "elapsedMs": 694,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": [
+        {
+          "stageId": "stage-2",
+          "score": 0.392
+        }
+      ]
+    },
+    {
+      "id": "real-surgery-stage-2",
+      "scenario": "real-surgery",
+      "expected": 2,
+      "title": "Observe the first endoscopic instrument scene",
+      "sha256": "69dbc059e49d813fab906b89d53ee8afce6e2454a4e6af1e9db7631ae8b56411",
+      "seconds": 26.96,
+      "caption": "The video is a close-up shot of a human eye, with what appears to be a dark background.",
+      "backend": "webgpu",
+      "elapsedMs": 668,
+      "captionOnly": 3,
+      "captionAndNativeOCR": 3,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "Current evidence matches “Follow the visible thread and instrument sequence”.",
+      "candidates": [
+        {
+          "stageId": "stage-3",
+          "score": 0.619
+        }
+      ]
+    },
+    {
+      "id": "real-surgery-stage-3",
+      "scenario": "real-surgery",
+      "expected": 3,
+      "title": "Follow the visible thread and instrument sequence",
+      "sha256": "a4686d9887402cde2e6c60aaecaf6153edecda28d4b9b9270e1593d5983f3a08",
+      "seconds": 81.96000000000001,
+      "caption": "The person is holding a hot object in their hand.",
+      "backend": "webgpu",
+      "elapsedMs": 524,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": []
+    },
+    {
+      "id": "real-surgery-stage-4",
+      "scenario": "real-surgery",
+      "expected": 4,
+      "title": "Recognize the intervening change of imaging view",
+      "sha256": "26725a81f6b39689933e12d719d37bb7f5701ec0e9a5b39cb516633b3d9c7678",
+      "seconds": 117.56,
+      "caption": "The x-ray appears to be normal.",
+      "backend": "webgpu",
+      "elapsedMs": 518,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": []
+    },
+    {
+      "id": "real-surgery-stage-5",
+      "scenario": "real-surgery",
+      "expected": 5,
+      "title": "Observe the visible woven-material sequence",
+      "sha256": "85e690f93a303533a23f8946e779bbea9a47a41f328c0a3a11a458256a7149be",
+      "seconds": 132.96,
+      "caption": "The lights are on.",
+      "backend": "webgpu",
+      "elapsedMs": 475,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": []
+    },
+    {
+      "id": "real-surgery-stage-6",
+      "scenario": "real-surgery",
+      "expected": 6,
+      "title": "Observe the later tube and instrument views",
+      "sha256": "bbda91460b29e9654bf7c551dae91a61caa86c1a04d29ebef4e8cdc9b8ef5e9a",
+      "seconds": 161.96,
+      "caption": "The person is eating a food item.",
+      "backend": "webgpu",
+      "elapsedMs": 528,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": []
+    },
+    {
+      "id": "real-surgery-stage-7",
+      "scenario": "real-surgery",
+      "expected": 7,
+      "title": "Recognize the final displayed image",
+      "sha256": "cbc3716b5104e5251108598386e6eb6f7b4dfe4c33e80834a7d77446c1b7a196",
+      "seconds": 177.96,
+      "caption": "The visible action and distinctive objects are positive for a posterior-posterior view of the colon.",
+      "backend": "webgpu",
+      "elapsedMs": 661,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": []
+    },
+    {
+      "id": "real-dancing-stage-1",
+      "scenario": "real-dancing",
+      "expected": 1,
+      "title": "Observe the opening shoe contact and lift",
+      "sha256": "964b01c6db3023b9cba007f2d1fbe7f8c8f98fe88a5266b6f275c239cd1c5a8f",
+      "seconds": 6.973633,
+      "caption": "The person is standing on the floor.",
+      "backend": "webgpu",
+      "elapsedMs": 502,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": [
+        {
+          "stageId": "stage-4",
+          "score": 0.063
+        },
+        {
+          "stageId": "stage-1",
+          "score": 0.058
+        },
+        {
+          "stageId": "stage-2",
+          "score": 0.058
+        },
+        {
+          "stageId": "stage-3",
+          "score": 0.058
+        },
+        {
+          "stageId": "stage-5",
+          "score": 0.058
+        }
+      ]
+    },
+    {
+      "id": "real-dancing-stage-2",
+      "scenario": "real-dancing",
+      "expected": 2,
+      "title": "Observe the lifted shoe in the oblique view",
+      "sha256": "3211e34c8e68e7b5713a37bfcf0d3932ef829067b2dc842a3495e430bdaec2b9",
+      "seconds": 17.3033,
+      "caption": "The person is standing on a pale surface, with their legs crossed, wearing black shorts and white socks.",
+      "backend": "webgpu",
+      "elapsedMs": 667,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": [
+        {
+          "stageId": "stage-8",
+          "score": 0.384
+        },
+        {
+          "stageId": "stage-7",
+          "score": 0.333
+        }
+      ]
+    },
+    {
+      "id": "real-dancing-stage-3",
+      "scenario": "real-dancing",
+      "expected": 3,
+      "title": "Observe the forward and backward shoe movement",
+      "sha256": "86dd05db589e93ec5eb6c4186edf95c2096927cc854ea7b11d5d282a84ea70ce",
+      "seconds": 34.975633,
+      "caption": "Person is walking on yellow carpet.",
+      "backend": "webgpu",
+      "elapsedMs": 472,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": []
+    },
+    {
+      "id": "real-dancing-stage-4",
+      "scenario": "real-dancing",
+      "expected": 4,
+      "title": "Observe changing shoe orientation near the floor",
+      "sha256": "9db306bf4b867eee8b949234d2c1da30facd883e80a5601d87ff298e9293ca61",
+      "seconds": 49.972633,
+      "caption": "The person is standing on the floor and there are some shoes on her feet.",
+      "backend": "webgpu",
+      "elapsedMs": 659,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": [
+        {
+          "stageId": "stage-4",
+          "score": 0.059
+        },
+        {
+          "stageId": "stage-1",
+          "score": 0.057
+        },
+        {
+          "stageId": "stage-2",
+          "score": 0.057
+        },
+        {
+          "stageId": "stage-3",
+          "score": 0.057
+        },
+        {
+          "stageId": "stage-5",
+          "score": 0.057
+        }
+      ]
+    },
+    {
+      "id": "real-dancing-stage-5",
+      "scenario": "real-dancing",
+      "expected": 5,
+      "title": "Observe the later forward shoe lifts and returns",
+      "sha256": "5f551bfb1c064a54fb82c016634f97999c5c9cf285dfea7f18da0a4207759db2",
+      "seconds": 69.975633,
+      "caption": "I'm walking.",
+      "backend": "webgpu",
+      "elapsedMs": 506,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": []
+    },
+    {
+      "id": "real-dancing-stage-6",
+      "scenario": "real-dancing",
+      "expected": 6,
+      "title": "Observe the faster and lower-camera footwork examples",
+      "sha256": "d0ae2d0efc4eec0e82966e2dc331543bd66156909dc757f867d84c2834c6a186",
+      "seconds": 95.975633,
+      "caption": "I'm walking.",
+      "backend": "webgpu",
+      "elapsedMs": 498,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": []
+    },
+    {
+      "id": "real-dancing-stage-7",
+      "scenario": "real-dancing",
+      "expected": 7,
+      "title": "Observe the wider rear-foot lift",
+      "sha256": "3a60cd1e7d81dacb06ec18856b85dc5857b85f32b235f466b399fc2bcdf1e945",
+      "seconds": 100.970633,
+      "caption": "The person is standing in a mirrored image of a room.",
+      "backend": "webgpu",
+      "elapsedMs": 581,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": []
+    },
+    {
+      "id": "real-dancing-stage-8",
+      "scenario": "real-dancing",
+      "expected": 8,
+      "title": "Observe the final travelling and crossed-foot sequence",
+      "sha256": "164dbea4afba5c4f132bed45ff3f5a58564dfc9848981888852b94605768eca2",
+      "seconds": 114.975633,
+      "caption": "A woman is walking in a room.",
+      "backend": "webgpu",
+      "elapsedMs": 491,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": []
+    },
+    {
+      "id": "real-sport-stage-1",
+      "scenario": "real-sport",
+      "expected": 1,
+      "title": "Identify the EZ bar and visible starting grip",
+      "sha256": "f6bd442e18034e0928a718c49fa263c0dedd757bd3ceee703bed9e0b5711bfed",
+      "seconds": 34.975633,
+      "caption": "The man is upside down, with his head above the bar.",
+      "backend": "webgpu",
+      "elapsedMs": 561,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": [
+        {
+          "stageId": "stage-1",
+          "score": 0.347
+        },
+        {
+          "stageId": "stage-4",
+          "score": 0.347
+        },
+        {
+          "stageId": "stage-2",
+          "score": 0.042
+        },
+        {
+          "stageId": "stage-3",
+          "score": 0.042
+        },
+        {
+          "stageId": "stage-5",
+          "score": 0.042
+        }
+      ]
+    },
+    {
+      "id": "real-sport-stage-2",
+      "scenario": "real-sport",
+      "expected": 2,
+      "title": "Observe an EZ-bar raise and lowering in the close view",
+      "sha256": "713eb405fdc18fc786a10a6f59e52633ba335ea18e35a4c0f9f3864c7b211128",
+      "seconds": 40.975633,
+      "caption": "We see a man lifting a barbell.",
+      "backend": "webgpu",
+      "elapsedMs": 528,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": []
+    },
+    {
+      "id": "real-sport-stage-3",
+      "scenario": "real-sport",
+      "expected": 3,
+      "title": "Observe the later EZ-bar demonstration views",
+      "sha256": "48ca989301377f48ccd3bbc95c456777c0bdb5fae928a59e5d562869f1467825",
+      "seconds": 49.975633,
+      "caption": "The man is lifting a barbell.",
+      "backend": "webgpu",
+      "elapsedMs": 512,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": []
+    },
+    {
+      "id": "real-sport-stage-4",
+      "scenario": "real-sport",
+      "expected": 4,
+      "title": "Identify the straight bar and visible starting position",
+      "sha256": "45a80cddd0de706e231372a428d2dede9bc897769f98cba4a03ae9c23543b6ae",
+      "seconds": 92.975633,
+      "caption": "The man is standing in front of a rack of weights, and he seems to be doing some kind of exercise or stretching",
+      "backend": "webgpu",
+      "elapsedMs": 692,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": [
+        {
+          "stageId": "stage-4",
+          "score": 0.324
+        },
+        {
+          "stageId": "stage-1",
+          "score": 0.153
+        },
+        {
+          "stageId": "stage-5",
+          "score": 0.082
+        }
+      ]
+    },
+    {
+      "id": "real-sport-stage-5",
+      "scenario": "real-sport",
+      "expected": 5,
+      "title": "Observe the straight-bar raise and lowering",
+      "sha256": "f0ada9d0acd0306aa42d0ab76296a3121b4c717fcfca30ca9aab26cc6a867c00",
+      "seconds": 106.975633,
+      "caption": "The man is lifting a barbell.",
+      "backend": "webgpu",
+      "elapsedMs": 498,
+      "captionOnly": null,
+      "captionAndNativeOCR": null,
+      "legacyCaption": null,
+      "legacyCombined": null,
+      "reason": "The frame lacks enough distinctive evidence for one stage.",
+      "candidates": []
+    }
+  ]
+}

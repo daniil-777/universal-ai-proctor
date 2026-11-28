@@ -1,0 +1,91 @@
+{
+  "data": {
+    "vector": 640,
+    "scans": 960,
+    "calibration": 1440,
+    "heldout": 800,
+    "audit": 960,
+    "finalAudit": 1040
+  },
+  "widestEnd": {
+    "examples": 800,
+    "positive": 200,
+    "accepted": 597,
+    "correct": 197,
+    "wrongDirection": 0,
+    "spurious": 400,
+    "precision": 0.33,
+    "recall": 0.985
+  },
+  "clean": {
+    "examples": 800,
+    "positive": 200,
+    "accepted": 214,
+    "correct": 178,
+    "wrongDirection": 0,
+    "spurious": 36,
+    "precision": 0.8318,
+    "recall": 0.89
+  },
+  "adapted": {
+    "examples": 800,
+    "positive": 200,
+    "accepted": 217,
+    "correct": 185,
+    "wrongDirection": 0,
+    "spurious": 32,
+    "precision": 0.8525,
+    "recall": 0.925
+  },
+  "enclosedSymbolCheck": {
+    "examples": 800,
+    "positive": 200,
+    "accepted": 185,
+    "correct": 185,
+    "wrongDirection": 0,
+    "spurious": 0,
+    "precision": 1,
+    "recall": 0.925
+  },
+  "calibration": {
+    "threshold": 0.8,
+    "examples": 1440,
+    "positive": 360,
+    "accepted": 333,
+    "correct": 332,
+    "wrongDirection": 0,
+    "spurious": 1,
+    "precision": 0.997,
+    "recall": 0.9222
+  },
+  "shipped": {
+    "examples": 800,
+    "positive": 200,
+    "accepted": 192,
+    "correct": 191,
+    "wrongDirection": 0,
+    "spurious": 1,
+    "precision": 0.9948,
+    "recall": 0.955
+  },
+  "additionalAudit": {
+    "examples": 960,
+    "positive": 240,
+    "accepted": 218,
+    "correct": 218,
+    "wrongDirection": 0,
+    "spurious": 0,
+    "precision": 1,
+    "recall": 0.9083
+  },
+  "finalAudit": {
+    "examples": 1040,
+    "positive": 260,
+    "accepted": 227,
+    "correct": 227,
+    "wrongDirection": 0,
+    "spurious": 0,
+    "precision": 1,
+    "recall": 0.8731
+  }
+}

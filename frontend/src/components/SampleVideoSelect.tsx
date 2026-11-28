@@ -42,7 +42,7 @@ export function SampleVideoSelect() {
         value=""
         onValueChange={(id) => {
           const sample = catalog.data?.find((item) => item.id === id);
-          if (sample) void a.loadSampleVideo(id, sample.name);
+          if (sample) { a.deviceGuide?.setVideo(null); void a.loadSampleVideo(id, sample.name); }
         }}
         disabled={
           catalog.isPending ||

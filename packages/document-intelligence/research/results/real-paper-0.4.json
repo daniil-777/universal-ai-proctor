@@ -1,0 +1,1373 @@
+{
+  "version": "0.4.0",
+  "date": "2026-11-28",
+  "datasetLicense": "CC BY 4.0",
+  "notes": "Photo bytes only were uploaded locally. Each stage, field and word benchmark has separate denominators. No new weights trained on evaluation photos. Rates apply only to the named splits.",
+  "baseline": {
+    "developmentPages": {
+      "split": "hand-dev",
+      "mode": "pages",
+      "handwriting": true,
+      "browser": "158.0.8127.88",
+      "elapsedMs": 89649,
+      "source": "https://huggingface.co/datasets/radhakrishnadeshpande/gnhk-pagelevel/resolve/0189a76ad06a7df77f21b1fb6fb1fd12414b00f3/data/train-00000-of-00002.parquet",
+      "results": [
+        {
+          "file": "hand-dev-000.jpg",
+          "sha256": "75429a76dc1804c4b23546abda7a367da8d22171fccbadfa7ad7b9ac224ea797",
+          "imported": true,
+          "gold": 14,
+          "proposed": 69,
+          "correct": 0
+        },
+        {
+          "file": "hand-dev-031.jpg",
+          "sha256": "11dc961e2020ceadd2a53b8e6db0be785d3375c4a526f785f1c923597d26dcbc",
+          "imported": true,
+          "gold": 42,
+          "proposed": 42,
+          "correct": 31
+        },
+        {
+          "file": "hand-dev-062.jpg",
+          "sha256": "6a0b5c53fac93963b556bc0006a2c57bd3e24d4c5ad1d37dfbd4fde9b1b8045d",
+          "imported": true,
+          "gold": 36,
+          "proposed": 77,
+          "correct": 20
+        },
+        {
+          "file": "hand-dev-093.png",
+          "sha256": "94b855573d8ed27c41853809045bd06a5199452cd6d59ec582458c17ef1a2dbb",
+          "imported": true,
+          "gold": 14,
+          "proposed": 15,
+          "correct": 14
+        },
+        {
+          "file": "hand-dev-124.jpg",
+          "sha256": "478c7eb358383f7dd1cfce176733e7d5a9cd34f4c2702d5320ebd977a92c1ca2",
+          "imported": true,
+          "gold": 77,
+          "proposed": 90,
+          "correct": 22
+        },
+        {
+          "file": "hand-dev-155.jpg",
+          "sha256": "736dc9251097e8fad016ae503b448dfb57e229c7638e258c22f16d96496354c4",
+          "imported": true,
+          "gold": 64,
+          "proposed": 56,
+          "correct": 30
+        }
+      ],
+      "total": {
+        "gold": 247,
+        "proposed": 349,
+        "correct": 117
+      }
+    },
+    "developmentLines": {
+      "split": "hand-dev",
+      "mode": "lines",
+      "handwriting": true,
+      "browser": "158.0.8127.88",
+      "elapsedMs": 41473,
+      "source": "https://huggingface.co/datasets/radhakrishnadeshpande/gnhk-pagelevel/resolve/0189a76ad06a7df77f21b1fb6fb1fd12414b00f3/data/train-00000-of-00002.parquet",
+      "results": [
+        {
+          "file": "hand-dev-031-line-1.png",
+          "sha256": "679cce1547dd88f7c32ee52cfcdf00e3d6c30f2feb0148078542ac0b1d2e9237",
+          "imported": true,
+          "characters": 32,
+          "characterErrors": 1,
+          "words": 4,
+          "wordErrors": 1,
+          "lines": 1,
+          "exact": 0
+        },
+        {
+          "file": "hand-dev-031-line-5.png",
+          "sha256": "dace327e5ca125c6fb51914ee884cbbb6b1e6deca826cb195431deef630fbc9c",
+          "imported": true,
+          "characters": 43,
+          "characterErrors": 1,
+          "words": 9,
+          "wordErrors": 1,
+          "lines": 1,
+          "exact": 0
+        },
+        {
+          "file": "hand-dev-062-line-3.png",
+          "sha256": "63b23c8a06572202e254f20580a48ab663fd8789e094138d98d1ab7837b8548b",
+          "imported": true,
+          "characters": 19,
+          "characterErrors": 0,
+          "words": 3,
+          "wordErrors": 0,
+          "lines": 1,
+          "exact": 1
+        },
+        {
+          "file": "hand-dev-062-line-9.png",
+          "sha256": "60f49f5db9cbec70c7b6c843de1559cc3277d67131ba43893c6e9bd500e5ba84",
+          "imported": true,
+          "characters": 21,
+          "characterErrors": 1,
+          "words": 4,
+          "wordErrors": 1,
+          "lines": 1,
+          "exact": 0
+        },
+        {
+          "file": "hand-dev-093-line-0.png",
+          "sha256": "e241b35d46e55152e518b62cb1603295dece70ecaa2ff2508f481db6121df01d",
+          "imported": true,
+          "characters": 15,
+          "characterErrors": 0,
+          "words": 4,
+          "wordErrors": 0,
+          "lines": 1,
+          "exact": 1
+        },
+        {
+          "file": "hand-dev-093-line-2.png",
+          "sha256": "9a0cfdc12b9dd640f6fc2837159e807a5d35bbe1f8b7e7292a46971661876458",
+          "imported": true,
+          "characters": 17,
+          "characterErrors": 1,
+          "words": 3,
+          "wordErrors": 1,
+          "lines": 1,
+          "exact": 0
+        },
+        {
+          "file": "hand-dev-124-line-0.png",
+          "sha256": "672264204f2b740dbb61c27d56a84d60ac92a9e3bc6340fe23a9da3031ffd8df",
+          "imported": true,
+          "characters": 21,
+          "characterErrors": 1,
+          "words": 3,
+          "wordErrors": 1,
+          "lines": 1,
+          "exact": 0
+        },
+        {
+          "file": "hand-dev-124-line-21.png",
+          "sha256": "856e14dc42b703ff8452fda1be9d43598c739cfb68419dd413f1722c850fa733",
+          "imported": true,
+          "characters": 11,
+          "characterErrors": 3,
+          "words": 2,
+          "wordErrors": 2,
+          "lines": 1,
+          "exact": 0
+        },
+        {
+          "file": "hand-dev-155-line-1.png",
+          "sha256": "a7fb80306b9ab151ff399e878f70b6b7e8c60930f7edf6f3b3fed712d585451a",
+          "imported": true,
+          "characters": 21,
+          "characterErrors": 0,
+          "words": 4,
+          "wordErrors": 0,
+          "lines": 1,
+          "exact": 1
+        },
+        {
+          "file": "hand-dev-155-line-13.png",
+          "sha256": "8412e521a2b6b7d80f9f5e35460ab1e6a556906fa5535e73af2980e74df6625b",
+          "imported": true,
+          "characters": 15,
+          "characterErrors": 1,
+          "words": 2,
+          "wordErrors": 1,
+          "lines": 1,
+          "exact": 0
+        }
+      ],
+      "total": {
+        "characters": 215,
+        "characterErrors": 9,
+        "words": 38,
+        "wordErrors": 8,
+        "lines": 10,
+        "exact": 3
+      }
+    },
+    "developmentReceipts": {
+      "split": "receipt-dev",
+      "mode": "pages",
+      "handwriting": false,
+      "browser": "158.0.8127.88",
+      "elapsedMs": 23647,
+      "source": "https://huggingface.co/datasets/naver-clova-ix/cord-v2/resolve/7f0115a4b758a71d6473b8d085751692da2fef98/data/validation-00000-of-00001-cc3c5779fe22e8ca.parquet",
+      "results": [
+        {
+          "file": "receipt-dev-000.png",
+          "sha256": "2423ea6be07e0d8a8c0d041c70f6880e68b424f5efb02b0568a517074af04db7",
+          "imported": true,
+          "gold": 3,
+          "proposed": 0,
+          "correct": 0
+        },
+        {
+          "file": "receipt-dev-013.png",
+          "sha256": "ea239a07e2d5e7afe77c15d7854ce32e340be3c50561ec0d4c4bb504a99a965e",
+          "imported": true,
+          "gold": 5,
+          "proposed": 0,
+          "correct": 0
+        },
+        {
+          "file": "receipt-dev-026.png",
+          "sha256": "a03502f2366af2a6ec2800c6fd762a92866481de9e126139a47a92ec2017d748",
+          "imported": true,
+          "gold": 1,
+          "proposed": 0,
+          "correct": 0
+        },
+        {
+          "file": "receipt-dev-039.png",
+          "sha256": "af47c003b84ca25dba4d5344ca56bd4bbdef8de3767ad0e14a0d0c221f97917e",
+          "imported": true,
+          "gold": 6,
+          "proposed": 0,
+          "correct": 0
+        },
+        {
+          "file": "receipt-dev-052.png",
+          "sha256": "1b467bd5670e3f6d4892bc0d73c68cf431b4885d7c0e989899a1edc26328a323",
+          "imported": true,
+          "gold": 4,
+          "proposed": 0,
+          "correct": 0
+        },
+        {
+          "file": "receipt-dev-065.png",
+          "sha256": "e0ef2b0dc26b9d28b64851be51594bb10ffdbedcbb4543a65908ebfc3e634a16",
+          "imported": true,
+          "gold": 5,
+          "proposed": 0,
+          "correct": 0
+        },
+        {
+          "file": "receipt-dev-078.png",
+          "sha256": "410912647d9e4d4c56bc7701e357632092cf96822fd7ff10ca15103b5254f7ff",
+          "imported": true,
+          "gold": 4,
+          "proposed": 0,
+          "correct": 0
+        },
+        {
+          "file": "receipt-dev-091.png",
+          "sha256": "d00a1fafe68c09e7cb9fd6d1c017e51287dca71752b059b75b0e6df221b6df4e",
+          "imported": true,
+          "gold": 5,
+          "proposed": 0,
+          "correct": 0
+        }
+      ],
+      "total": {
+        "gold": 33,
+        "proposed": 0,
+        "correct": 0
+      }
+    },
+    "testPages": {
+      "split": "hand-test",
+      "mode": "pages",
+      "handwriting": true,
+      "browser": "158.0.8127.88",
+      "elapsedMs": 62505,
+      "source": "https://huggingface.co/datasets/radhakrishnadeshpande/gnhk-pagelevel/resolve/0189a76ad06a7df77f21b1fb6fb1fd12414b00f3/data/test-00000-of-00001.parquet",
+      "results": [
+        {
+          "file": "hand-test-005.jpg",
+          "sha256": "c5679bd8f20f3a32b59a9b31bdb6d3706c3a4b16b3be812e50fe7ce0af79204b",
+          "imported": true,
+          "gold": 57,
+          "proposed": 31,
+          "correct": 7
+        },
+        {
+          "file": "hand-test-032.jpg",
+          "sha256": "5818b53748647a23fc30884dc569391fbdde7ceae0e02e4c1168b98a586ed19b",
+          "imported": true,
+          "gold": 48,
+          "proposed": 50,
+          "correct": 15
+        },
+        {
+          "file": "hand-test-059.jpg",
+          "sha256": "06e2111b099be54063fbc85b30ba3f64a6cf8f43db524e21e25715feacf15690",
+          "imported": true,
+          "gold": 86,
+          "proposed": 81,
+          "correct": 15
+        },
+        {
+          "file": "hand-test-086.jpg",
+          "sha256": "713433b57aff739e4b17b996f1267679246e5ca20384113c1a83ccf9a8f6a88e",
+          "imported": true,
+          "gold": 18,
+          "proposed": 20,
+          "correct": 7
+        },
+        {
+          "file": "hand-test-113.jpg",
+          "sha256": "b0ec0457c46b3515714a8f74b9dd4e99820a2ac21d04a5fc6d5ae7ddd265cf18",
+          "imported": true,
+          "gold": 44,
+          "proposed": 45,
+          "correct": 26
+        },
+        {
+          "file": "hand-test-140.jpg",
+          "sha256": "a5d9f8ccabb64faf4145b2a7552ac89cccb83275a7a9134e8cdca3a4c6156cba",
+          "imported": true,
+          "gold": 65,
+          "proposed": 85,
+          "correct": 12
+        }
+      ],
+      "total": {
+        "gold": 318,
+        "proposed": 312,
+        "correct": 82
+      }
+    },
+    "testLines": {
+      "split": "hand-test",
+      "mode": "lines",
+      "handwriting": true,
+      "browser": "158.0.8127.88",
+      "elapsedMs": 41811,
+      "source": "https://huggingface.co/datasets/radhakrishnadeshpande/gnhk-pagelevel/resolve/0189a76ad06a7df77f21b1fb6fb1fd12414b00f3/data/test-00000-of-00001.parquet",
+      "results": [
+        {
+          "file": "hand-test-005-line-0.png",
+          "sha256": "7dba3a8b7e1625a4f199454a1bdccf785ca141e515862edcb1cff02445c27d1d",
+          "imported": true,
+          "characters": 33,
+          "characterErrors": 10,
+          "words": 5,
+          "wordErrors": 4,
+          "lines": 1,
+          "exact": 0
+        },
+        {
+          "file": "hand-test-005-line-6.png",
+          "sha256": "9322d995b9894bfb407e6b2ca9b7c0701f09b332c09cde9d2f3cf63273c32b8e",
+          "imported": true,
+          "characters": 29,
+          "characterErrors": 12,
+          "words": 6,
+          "wordErrors": 4,
+          "lines": 1,
+          "exact": 0
+        },
+        {
+          "file": "hand-test-032-line-3.png",
+          "sha256": "2c2a25f59309f1556948ef8edb2687361981bc6cc868df9b64a26eb8776d2bdd",
+          "imported": true,
+          "characters": 16,
+          "characterErrors": 17,
+          "words": 2,
+          "wordErrors": 7,
+          "lines": 1,
+          "exact": 0
+        },
+        {
+          "file": "hand-test-032-line-13.png",
+          "sha256": "eb924cb82bf88ebc90a9670e33875bf41b23078eeba93ee9de9f8f4121fe5396",
+          "imported": true,
+          "characters": 8,
+          "characterErrors": 2,
+          "words": 2,
+          "wordErrors": 1,
+          "lines": 1,
+          "exact": 0
+        },
+        {
+          "file": "hand-test-059-line-0.png",
+          "sha256": "94eef24cc36c26e09b94cab624711070acfab1b39fb2509c6bc99163855135f1",
+          "imported": true,
+          "characters": 17,
+          "characterErrors": 5,
+          "words": 3,
+          "wordErrors": 3,
+          "lines": 1,
+          "exact": 0
+        },
+        {
+          "file": "hand-test-059-line-1.png",
+          "sha256": "6f508140548d90b5cd92837238366ad4db195df23110e564a1f5b9c9e90fbdc9",
+          "imported": true,
+          "characters": 30,
+          "characterErrors": 13,
+          "words": 5,
+          "wordErrors": 7,
+          "lines": 1,
+          "exact": 0
+        },
+        {
+          "file": "hand-test-086-line-4.png",
+          "sha256": "d7b8120f32588063b16b6a02aba45195be9fa71b1dc85a37f09446206aa9464e",
+          "imported": true,
+          "characters": 5,
+          "characterErrors": 2,
+          "words": 2,
+          "wordErrors": 1,
+          "lines": 1,
+          "exact": 0
+        },
+        {
+          "file": "hand-test-113-line-1.png",
+          "sha256": "43ecc63594e039e190e667e6cd13bcd31e5dd005f30836ce0db70582958afed3",
+          "imported": true,
+          "characters": 19,
+          "characterErrors": 14,
+          "words": 4,
+          "wordErrors": 4,
+          "lines": 1,
+          "exact": 0
+        },
+        {
+          "file": "hand-test-113-line-6.png",
+          "sha256": "03df901066aa26a525ba4e727296fae9a77ae899dad21f346975bce1941e76e3",
+          "imported": true,
+          "characters": 19,
+          "characterErrors": 5,
+          "words": 4,
+          "wordErrors": 1,
+          "lines": 1,
+          "exact": 0
+        },
+        {
+          "file": "hand-test-140-line-0.png",
+          "sha256": "04bc9acc9d44e92d835648daeedf437e587d91469a87637fdf88aaa6d7a278ff",
+          "imported": true,
+          "characters": 10,
+          "characterErrors": 1,
+          "words": 3,
+          "wordErrors": 2,
+          "lines": 1,
+          "exact": 0
+        },
+        {
+          "file": "hand-test-140-line-10.png",
+          "sha256": "8ac3ce4a512072b3a6bd1647a9500199a8f26f28f39a88c05a8fef75ecc069ac",
+          "imported": true,
+          "characters": 9,
+          "characterErrors": 5,
+          "words": 2,
+          "wordErrors": 3,
+          "lines": 1,
+          "exact": 0
+        }
+      ],
+      "total": {
+        "characters": 195,
+        "characterErrors": 86,
+        "words": 38,
+        "wordErrors": 37,
+        "lines": 11,
+        "exact": 0
+      }
+    },
+    "testReceipts": {
+      "split": "receipt-test",
+      "mode": "pages",
+      "handwriting": false,
+      "browser": "158.0.8127.88",
+      "elapsedMs": 14554,
+      "source": "https://huggingface.co/datasets/naver-clova-ix/cord-v2/resolve/7f0115a4b758a71d6473b8d085751692da2fef98/data/test-00000-of-00001-9c204eb3f4e11791.parquet",
+      "results": [
+        {
+          "file": "receipt-test-005.png",
+          "sha256": "0b63b666b54ea615d1d05733ee2c6fc24f20e1a6c77b333872fa80fff28b2c48",
+          "imported": true,
+          "gold": 5,
+          "proposed": 0,
+          "correct": 0
+        },
+        {
+          "file": "receipt-test-018.png",
+          "sha256": "88c35bbd2e2a634e89f2c5bfd30f7b530b1082c1f4e6e7cb3cb913f0b46c3868",
+          "imported": true,
+          "gold": 1,
+          "proposed": 0,
+          "correct": 0
+        },
+        {
+          "file": "receipt-test-031.png",
+          "sha256": "0052502fe9b8b69cb503076cce7b866101b6047ddbf9074660fb49954f90882c",
+          "imported": true,
+          "gold": 4,
+          "proposed": 0,
+          "correct": 0
+        },
+        {
+          "file": "receipt-test-044.png",
+          "sha256": "a5063e010cce24d1b1b91592706533c9741f44391c016b7f4c06f8552328f437",
+          "imported": true,
+          "gold": 3,
+          "proposed": 0,
+          "correct": 0
+        },
+        {
+          "file": "receipt-test-057.png",
+          "sha256": "5247f1a4f69149e499d849654335da75cb4a534539cd375b8606f96d2c8a983d",
+          "imported": true,
+          "gold": 1,
+          "proposed": 0,
+          "correct": 0
+        },
+        {
+          "file": "receipt-test-070.png",
+          "sha256": "ca0698c4e0e39499e2b5f2ac1ecac60498fc7554a03f5f298d2eeace5af34fe2",
+          "imported": true,
+          "gold": 7,
+          "proposed": 0,
+          "correct": 0
+        },
+        {
+          "file": "receipt-test-083.png",
+          "sha256": "28a8c9e154f9971aaae01212e395618460e610da9eca8f82d05b9b5277eb8c7c",
+          "imported": true,
+          "gold": 5,
+          "proposed": 0,
+          "correct": 0
+        },
+        {
+          "file": "receipt-test-096.png",
+          "sha256": "ecf08ab2350db2a2861495846cb761ee07307591b708c8042cf8967763e81dc7",
+          "imported": true,
+          "gold": 3,
+          "proposed": 0,
+          "correct": 0
+        }
+      ],
+      "total": {
+        "gold": 29,
+        "proposed": 0,
+        "correct": 0
+      }
+    }
+  },
+  "release": {
+    "developmentPages": {
+      "split": "hand-dev",
+      "mode": "pages",
+      "handwriting": true,
+      "browser": "158.0.8127.88",
+      "elapsedMs": 57583,
+      "source": "https://huggingface.co/datasets/radhakrishnadeshpande/gnhk-pagelevel/resolve/0189a76ad06a7df77f21b1fb6fb1fd12414b00f3/data/train-00000-of-00002.parquet",
+      "results": [
+        {
+          "file": "hand-dev-000.jpg",
+          "sha256": "75429a76dc1804c4b23546abda7a367da8d22171fccbadfa7ad7b9ac224ea797",
+          "imported": true,
+          "gold": 14,
+          "proposed": 66,
+          "correct": 8
+        },
+        {
+          "file": "hand-dev-031.jpg",
+          "sha256": "11dc961e2020ceadd2a53b8e6db0be785d3375c4a526f785f1c923597d26dcbc",
+          "imported": true,
+          "gold": 42,
+          "proposed": 42,
+          "correct": 38
+        },
+        {
+          "file": "hand-dev-062.jpg",
+          "sha256": "6a0b5c53fac93963b556bc0006a2c57bd3e24d4c5ad1d37dfbd4fde9b1b8045d",
+          "imported": true,
+          "gold": 36,
+          "proposed": 57,
+          "correct": 17
+        },
+        {
+          "file": "hand-dev-093.png",
+          "sha256": "94b855573d8ed27c41853809045bd06a5199452cd6d59ec582458c17ef1a2dbb",
+          "imported": true,
+          "gold": 14,
+          "proposed": 15,
+          "correct": 14
+        },
+        {
+          "file": "hand-dev-124.jpg",
+          "sha256": "478c7eb358383f7dd1cfce176733e7d5a9cd34f4c2702d5320ebd977a92c1ca2",
+          "imported": true,
+          "gold": 77,
+          "proposed": 86,
+          "correct": 26
+        },
+        {
+          "file": "hand-dev-155.jpg",
+          "sha256": "736dc9251097e8fad016ae503b448dfb57e229c7638e258c22f16d96496354c4",
+          "imported": true,
+          "gold": 64,
+          "proposed": 58,
+          "correct": 40
+        }
+      ],
+      "total": {
+        "gold": 247,
+        "proposed": 324,
+        "correct": 143
+      }
+    },
+    "developmentLines": {
+      "split": "hand-dev",
+      "mode": "lines",
+      "handwriting": true,
+      "browser": "158.0.8127.88",
+      "elapsedMs": 30726,
+      "source": "https://huggingface.co/datasets/radhakrishnadeshpande/gnhk-pagelevel/resolve/0189a76ad06a7df77f21b1fb6fb1fd12414b00f3/data/train-00000-of-00002.parquet",
+      "results": [
+        {
+          "file": "hand-dev-031-line-1.png",
+          "sha256": "679cce1547dd88f7c32ee52cfcdf00e3d6c30f2feb0148078542ac0b1d2e9237",
+          "imported": true,
+          "characters": 32,
+          "characterErrors": 1,
+          "words": 4,
+          "wordErrors": 1,
+          "lines": 1,
+          "exact": 0
+        },
+        {
+          "file": "hand-dev-031-line-5.png",
+          "sha256": "dace327e5ca125c6fb51914ee884cbbb6b1e6deca826cb195431deef630fbc9c",
+          "imported": true,
+          "characters": 43,
+          "characterErrors": 0,
+          "words": 9,
+          "wordErrors": 0,
+          "lines": 1,
+          "exact": 1
+        },
+        {
+          "file": "hand-dev-062-line-3.png",
+          "sha256": "63b23c8a06572202e254f20580a48ab663fd8789e094138d98d1ab7837b8548b",
+          "imported": true,
+          "characters": 19,
+          "characterErrors": 0,
+          "words": 3,
+          "wordErrors": 0,
+          "lines": 1,
+          "exact": 1
+        },
+        {
+          "file": "hand-dev-062-line-9.png",
+          "sha256": "60f49f5db9cbec70c7b6c843de1559cc3277d67131ba43893c6e9bd500e5ba84",
+          "imported": true,
+          "characters": 21,
+          "characterErrors": 1,
+          "words": 4,
+          "wordErrors": 1,
+          "lines": 1,
+          "exact": 0
+        },
+        {
+          "file": "hand-dev-093-line-0.png",
+          "sha256": "e241b35d46e55152e518b62cb1603295dece70ecaa2ff2508f481db6121df01d",
+          "imported": true,
+          "characters": 15,
+          "characterErrors": 0,
+          "words": 4,
+          "wordErrors": 0,
+          "lines": 1,
+          "exact": 1
+        },
+        {
+          "file": "hand-dev-093-line-2.png",
+          "sha256": "9a0cfdc12b9dd640f6fc2837159e807a5d35bbe1f8b7e7292a46971661876458",
+          "imported": true,
+          "characters": 17,
+          "characterErrors": 0,
+          "words": 3,
+          "wordErrors": 0,
+          "lines": 1,
+          "exact": 1
+        },
+        {
+          "file": "hand-dev-124-line-0.png",
+          "sha256": "672264204f2b740dbb61c27d56a84d60ac92a9e3bc6340fe23a9da3031ffd8df",
+          "imported": true,
+          "characters": 21,
+          "characterErrors": 0,
+          "words": 3,
+          "wordErrors": 0,
+          "lines": 1,
+          "exact": 1
+        },
+        {
+          "file": "hand-dev-124-line-21.png",
+          "sha256": "856e14dc42b703ff8452fda1be9d43598c739cfb68419dd413f1722c850fa733",
+          "imported": true,
+          "characters": 11,
+          "characterErrors": 2,
+          "words": 2,
+          "wordErrors": 1,
+          "lines": 1,
+          "exact": 0
+        },
+        {
+          "file": "hand-dev-155-line-1.png",
+          "sha256": "a7fb80306b9ab151ff399e878f70b6b7e8c60930f7edf6f3b3fed712d585451a",
+          "imported": true,
+          "characters": 21,
+          "characterErrors": 0,
+          "words": 4,
+          "wordErrors": 0,
+          "lines": 1,
+          "exact": 1
+        },
+        {
+          "file": "hand-dev-155-line-13.png",
+          "sha256": "8412e521a2b6b7d80f9f5e35460ab1e6a556906fa5535e73af2980e74df6625b",
+          "imported": true,
+          "characters": 15,
+          "characterErrors": 1,
+          "words": 2,
+          "wordErrors": 1,
+          "lines": 1,
+          "exact": 0
+        }
+      ],
+      "total": {
+        "characters": 215,
+        "characterErrors": 5,
+        "words": 38,
+        "wordErrors": 4,
+        "lines": 10,
+        "exact": 6
+      }
+    },
+    "developmentReceipts": {
+      "split": "receipt-dev",
+      "mode": "pages",
+      "handwriting": false,
+      "browser": "158.0.8127.88",
+      "elapsedMs": 38431,
+      "source": "https://huggingface.co/datasets/naver-clova-ix/cord-v2/resolve/7f0115a4b758a71d6473b8d085751692da2fef98/data/validation-00000-of-00001-cc3c5779fe22e8ca.parquet",
+      "results": [
+        {
+          "file": "receipt-dev-000.png",
+          "sha256": "2423ea6be07e0d8a8c0d041c70f6880e68b424f5efb02b0568a517074af04db7",
+          "imported": true,
+          "gold": 3,
+          "proposed": 3,
+          "correct": 3
+        },
+        {
+          "file": "receipt-dev-013.png",
+          "sha256": "ea239a07e2d5e7afe77c15d7854ce32e340be3c50561ec0d4c4bb504a99a965e",
+          "imported": true,
+          "gold": 5,
+          "proposed": 5,
+          "correct": 5
+        },
+        {
+          "file": "receipt-dev-026.png",
+          "sha256": "a03502f2366af2a6ec2800c6fd762a92866481de9e126139a47a92ec2017d748",
+          "imported": true,
+          "gold": 1,
+          "proposed": 1,
+          "correct": 1
+        },
+        {
+          "file": "receipt-dev-039.png",
+          "sha256": "af47c003b84ca25dba4d5344ca56bd4bbdef8de3767ad0e14a0d0c221f97917e",
+          "imported": true,
+          "gold": 6,
+          "proposed": 4,
+          "correct": 4
+        },
+        {
+          "file": "receipt-dev-052.png",
+          "sha256": "1b467bd5670e3f6d4892bc0d73c68cf431b4885d7c0e989899a1edc26328a323",
+          "imported": true,
+          "gold": 4,
+          "proposed": 4,
+          "correct": 4
+        },
+        {
+          "file": "receipt-dev-065.png",
+          "sha256": "e0ef2b0dc26b9d28b64851be51594bb10ffdbedcbb4543a65908ebfc3e634a16",
+          "imported": true,
+          "gold": 5,
+          "proposed": 3,
+          "correct": 2
+        },
+        {
+          "file": "receipt-dev-078.png",
+          "sha256": "410912647d9e4d4c56bc7701e357632092cf96822fd7ff10ca15103b5254f7ff",
+          "imported": true,
+          "gold": 4,
+          "proposed": 2,
+          "correct": 1
+        },
+        {
+          "file": "receipt-dev-091.png",
+          "sha256": "d00a1fafe68c09e7cb9fd6d1c017e51287dca71752b059b75b0e6df221b6df4e",
+          "imported": true,
+          "gold": 5,
+          "proposed": 4,
+          "correct": 2
+        }
+      ],
+      "total": {
+        "gold": 33,
+        "proposed": 26,
+        "correct": 22
+      }
+    },
+    "testPages": {
+      "split": "hand-test",
+      "mode": "pages",
+      "handwriting": true,
+      "browser": "158.0.8127.88",
+      "elapsedMs": 74985,
+      "source": "https://huggingface.co/datasets/radhakrishnadeshpande/gnhk-pagelevel/resolve/0189a76ad06a7df77f21b1fb6fb1fd12414b00f3/data/test-00000-of-00001.parquet",
+      "results": [
+        {
+          "file": "hand-test-005.jpg",
+          "sha256": "c5679bd8f20f3a32b59a9b31bdb6d3706c3a4b16b3be812e50fe7ce0af79204b",
+          "imported": true,
+          "gold": 57,
+          "proposed": 53,
+          "correct": 34
+        },
+        {
+          "file": "hand-test-032.jpg",
+          "sha256": "5818b53748647a23fc30884dc569391fbdde7ceae0e02e4c1168b98a586ed19b",
+          "imported": true,
+          "gold": 48,
+          "proposed": 56,
+          "correct": 25
+        },
+        {
+          "file": "hand-test-059.jpg",
+          "sha256": "06e2111b099be54063fbc85b30ba3f64a6cf8f43db524e21e25715feacf15690",
+          "imported": true,
+          "gold": 86,
+          "proposed": 88,
+          "correct": 26
+        },
+        {
+          "file": "hand-test-086.jpg",
+          "sha256": "713433b57aff739e4b17b996f1267679246e5ca20384113c1a83ccf9a8f6a88e",
+          "imported": true,
+          "gold": 18,
+          "proposed": 20,
+          "correct": 11
+        },
+        {
+          "file": "hand-test-113.jpg",
+          "sha256": "b0ec0457c46b3515714a8f74b9dd4e99820a2ac21d04a5fc6d5ae7ddd265cf18",
+          "imported": true,
+          "gold": 44,
+          "proposed": 62,
+          "correct": 38
+        },
+        {
+          "file": "hand-test-140.jpg",
+          "sha256": "a5d9f8ccabb64faf4145b2a7552ac89cccb83275a7a9134e8cdca3a4c6156cba",
+          "imported": true,
+          "gold": 65,
+          "proposed": 78,
+          "correct": 15
+        }
+      ],
+      "total": {
+        "gold": 318,
+        "proposed": 357,
+        "correct": 149
+      }
+    },
+    "testLines": {
+      "split": "hand-test",
+      "mode": "lines",
+      "handwriting": true,
+      "browser": "158.0.8127.88",
+      "elapsedMs": 44916,
+      "source": "https://huggingface.co/datasets/radhakrishnadeshpande/gnhk-pagelevel/resolve/0189a76ad06a7df77f21b1fb6fb1fd12414b00f3/data/test-00000-of-00001.parquet",
+      "results": [
+        {
+          "file": "hand-test-005-line-0.png",
+          "sha256": "7dba3a8b7e1625a4f199454a1bdccf785ca141e515862edcb1cff02445c27d1d",
+          "imported": true,
+          "characters": 33,
+          "characterErrors": 1,
+          "words": 5,
+          "wordErrors": 1,
+          "lines": 1,
+          "exact": 0
+        },
+        {
+          "file": "hand-test-005-line-6.png",
+          "sha256": "9322d995b9894bfb407e6b2ca9b7c0701f09b332c09cde9d2f3cf63273c32b8e",
+          "imported": true,
+          "characters": 29,
+          "characterErrors": 12,
+          "words": 6,
+          "wordErrors": 4,
+          "lines": 1,
+          "exact": 0
+        },
+        {
+          "file": "hand-test-032-line-3.png",
+          "sha256": "2c2a25f59309f1556948ef8edb2687361981bc6cc868df9b64a26eb8776d2bdd",
+          "imported": true,
+          "characters": 16,
+          "characterErrors": 17,
+          "words": 2,
+          "wordErrors": 7,
+          "lines": 1,
+          "exact": 0
+        },
+        {
+          "file": "hand-test-032-line-13.png",
+          "sha256": "eb924cb82bf88ebc90a9670e33875bf41b23078eeba93ee9de9f8f4121fe5396",
+          "imported": true,
+          "characters": 8,
+          "characterErrors": 2,
+          "words": 2,
+          "wordErrors": 1,
+          "lines": 1,
+          "exact": 0
+        },
+        {
+          "file": "hand-test-059-line-0.png",
+          "sha256": "94eef24cc36c26e09b94cab624711070acfab1b39fb2509c6bc99163855135f1",
+          "imported": true,
+          "characters": 17,
+          "characterErrors": 5,
+          "words": 3,
+          "wordErrors": 3,
+          "lines": 1,
+          "exact": 0
+        },
+        {
+          "file": "hand-test-059-line-1.png",
+          "sha256": "6f508140548d90b5cd92837238366ad4db195df23110e564a1f5b9c9e90fbdc9",
+          "imported": true,
+          "characters": 30,
+          "characterErrors": 13,
+          "words": 5,
+          "wordErrors": 7,
+          "lines": 1,
+          "exact": 0
+        },
+        {
+          "file": "hand-test-086-line-4.png",
+          "sha256": "d7b8120f32588063b16b6a02aba45195be9fa71b1dc85a37f09446206aa9464e",
+          "imported": true,
+          "characters": 5,
+          "characterErrors": 1,
+          "words": 2,
+          "wordErrors": 2,
+          "lines": 1,
+          "exact": 0
+        },
+        {
+          "file": "hand-test-113-line-1.png",
+          "sha256": "43ecc63594e039e190e667e6cd13bcd31e5dd005f30836ce0db70582958afed3",
+          "imported": true,
+          "characters": 19,
+          "characterErrors": 14,
+          "words": 4,
+          "wordErrors": 4,
+          "lines": 1,
+          "exact": 0
+        },
+        {
+          "file": "hand-test-113-line-6.png",
+          "sha256": "03df901066aa26a525ba4e727296fae9a77ae899dad21f346975bce1941e76e3",
+          "imported": true,
+          "characters": 19,
+          "characterErrors": 0,
+          "words": 4,
+          "wordErrors": 0,
+          "lines": 1,
+          "exact": 1
+        },
+        {
+          "file": "hand-test-140-line-0.png",
+          "sha256": "04bc9acc9d44e92d835648daeedf437e587d91469a87637fdf88aaa6d7a278ff",
+          "imported": true,
+          "characters": 10,
+          "characterErrors": 1,
+          "words": 3,
+          "wordErrors": 2,
+          "lines": 1,
+          "exact": 0
+        },
+        {
+          "file": "hand-test-140-line-10.png",
+          "sha256": "8ac3ce4a512072b3a6bd1647a9500199a8f26f28f39a88c05a8fef75ecc069ac",
+          "imported": true,
+          "characters": 9,
+          "characterErrors": 5,
+          "words": 2,
+          "wordErrors": 3,
+          "lines": 1,
+          "exact": 0
+        }
+      ],
+      "total": {
+        "characters": 195,
+        "characterErrors": 71,
+        "words": 38,
+        "wordErrors": 34,
+        "lines": 11,
+        "exact": 1
+      }
+    },
+    "testReceipts": {
+      "split": "receipt-test",
+      "mode": "pages",
+      "handwriting": false,
+      "browser": "158.0.8127.88",
+      "elapsedMs": 32978,
+      "source": "https://huggingface.co/datasets/naver-clova-ix/cord-v2/resolve/7f0115a4b758a71d6473b8d085751692da2fef98/data/test-00000-of-00001-9c204eb3f4e11791.parquet",
+      "results": [
+        {
+          "file": "receipt-test-005.png",
+          "sha256": "0b63b666b54ea615d1d05733ee2c6fc24f20e1a6c77b333872fa80fff28b2c48",
+          "imported": true,
+          "gold": 5,
+          "proposed": 2,
+          "correct": 2
+        },
+        {
+          "file": "receipt-test-018.png",
+          "sha256": "88c35bbd2e2a634e89f2c5bfd30f7b530b1082c1f4e6e7cb3cb913f0b46c3868",
+          "imported": true,
+          "gold": 1,
+          "proposed": 2,
+          "correct": 0
+        },
+        {
+          "file": "receipt-test-031.png",
+          "sha256": "0052502fe9b8b69cb503076cce7b866101b6047ddbf9074660fb49954f90882c",
+          "imported": true,
+          "gold": 4,
+          "proposed": 2,
+          "correct": 2
+        },
+        {
+          "file": "receipt-test-044.png",
+          "sha256": "a5063e010cce24d1b1b91592706533c9741f44391c016b7f4c06f8552328f437",
+          "imported": true,
+          "gold": 3,
+          "proposed": 2,
+          "correct": 2
+        },
+        {
+          "file": "receipt-test-057.png",
+          "sha256": "5247f1a4f69149e499d849654335da75cb4a534539cd375b8606f96d2c8a983d",
+          "imported": true,
+          "gold": 1,
+          "proposed": 0,
+          "correct": 0
+        },
+        {
+          "file": "receipt-test-070.png",
+          "sha256": "ca0698c4e0e39499e2b5f2ac1ecac60498fc7554a03f5f298d2eeace5af34fe2",
+          "imported": true,
+          "gold": 7,
+          "proposed": 3,
+          "correct": 3
+        },
+        {
+          "file": "receipt-test-083.png",
+          "sha256": "28a8c9e154f9971aaae01212e395618460e610da9eca8f82d05b9b5277eb8c7c",
+          "imported": true,
+          "gold": 5,
+          "proposed": 3,
+          "correct": 2
+        },
+        {
+          "file": "receipt-test-096.png",
+          "sha256": "ecf08ab2350db2a2861495846cb761ee07307591b708c8042cf8967763e81dc7",
+          "imported": true,
+          "gold": 3,
+          "proposed": 0,
+          "correct": 0
+        }
+      ],
+      "total": {
+        "gold": 29,
+        "proposed": 14,
+        "correct": 11
+      }
+    }
+  },
+  "developmentVariants": [
+    {
+      "method": "Frozen 0.3.0",
+      "photographedWords": {
+        "gold": 247,
+        "proposed": 349,
+        "correct": 117
+      },
+      "receiptFields": {
+        "gold": 33,
+        "proposed": 0,
+        "correct": 0
+      }
+    },
+    {
+      "method": "Amount parsing on frozen OCR",
+      "photographedWords": null,
+      "receiptFields": {
+        "correct": 5,
+        "gold": 33,
+        "proposed": 5
+      }
+    },
+    {
+      "method": "Mobile detector at 960",
+      "photographedWords": {
+        "gold": 247,
+        "proposed": 331,
+        "correct": 142
+      },
+      "receiptFields": {
+        "gold": 33,
+        "proposed": 24,
+        "correct": 20
+      }
+    },
+    {
+      "method": "Global lighting correction",
+      "photographedWords": {
+        "gold": 247,
+        "proposed": 341,
+        "correct": 130
+      },
+      "receiptFields": {
+        "gold": 33,
+        "proposed": 22,
+        "correct": 18
+      }
+    },
+    {
+      "method": "Larger 1440-side detector",
+      "photographedWords": {
+        "gold": 247,
+        "proposed": 347,
+        "correct": 136
+      },
+      "receiptFields": {
+        "gold": 33,
+        "proposed": 24,
+        "correct": 20
+      }
+    },
+    {
+      "method": "Re-read uncovered print boxes",
+      "photographedWords": {
+        "gold": 247,
+        "proposed": 325,
+        "correct": 144
+      },
+      "receiptFields": null
+    },
+    {
+      "method": "Short-glyph orientation and bounded crop retry",
+      "photographedWords": {
+        "gold": 247,
+        "proposed": 327,
+        "correct": 146
+      },
+      "receiptFields": {
+        "gold": 33,
+        "proposed": 26,
+        "correct": 22
+      }
+    },
+    {
+      "method": "Release with conservative overlap resolution",
+      "photographedWords": {
+        "gold": 247,
+        "proposed": 324,
+        "correct": 143
+      },
+      "receiptFields": {
+        "gold": 33,
+        "proposed": 26,
+        "correct": 22
+      }
+    }
+  ],
+  "isolatedLineTrial": {
+    "baseline": {
+      "characters": 215,
+      "characterErrors": 9,
+      "words": 38,
+      "wordErrors": 8,
+      "lines": 10,
+      "exact": 3
+    },
+    "wholeStrip": {
+      "characters": 215,
+      "characterErrors": 5,
+      "words": 38,
+      "wordErrors": 4,
+      "lines": 10,
+      "exact": 6
+    }
+  },
+  "schedulingDevelopmentCase": {
+    "baseline": {
+      "file": "hand-dev-031.jpg",
+      "sha256": "11dc961e2020ceadd2a53b8e6db0be785d3375c4a526f785f1c923597d26dcbc",
+      "gold": 4,
+      "proposed": 3,
+      "correct": 0,
+      "inSourceOrder": true,
+      "citationsValid": true,
+      "browser": "158.0.8127.88"
+    },
+    "release": {
+      "file": "hand-dev-031.jpg",
+      "sha256": "11dc961e2020ceadd2a53b8e6db0be785d3375c4a526f785f1c923597d26dcbc",
+      "gold": 4,
+      "proposed": 4,
+      "correct": 4,
+      "inSourceOrder": true,
+      "citationsValid": true,
+      "browser": "158.0.8127.88"
+    },
+    "metric": "Four manually annotated activity anchors and exact source citation offsets."
+  },
+  "nativeRegression": {
+    "repairGuides": {
+      "browser": "158.0.8127.88",
+      "source": "iFixit public English guide PDFs and authors\u2019 API steps",
+      "runs": [
+        {
+          "id": 143667,
+          "revision": 1985122,
+          "pdfSha256": "3d5c3ab939a5fc34d388d47c4c6af89d7d97704b2340770db3786ddaa12fb08e",
+          "gold": 11,
+          "extracted": 11,
+          "matched": 11,
+          "inSourceOrder": true,
+          "elapsedMs": 45864
+        },
+        {
+          "id": 169519,
+          "revision": 2026804,
+          "pdfSha256": "b9d2c6aa0b2b47cf586e031d9bd7572cb071e535756b83cc6c1cba1d5512f573",
+          "gold": 7,
+          "extracted": 7,
+          "matched": 7,
+          "inSourceOrder": true,
+          "elapsedMs": 18891
+        },
+        {
+          "id": 3677,
+          "revision": 354548,
+          "pdfSha256": "c0727797cb20a3027971f134118e2e376f27fe0283fccccc4e9029c17775ef32",
+          "gold": 4,
+          "extracted": 4,
+          "matched": 4,
+          "inSourceOrder": true,
+          "elapsedMs": 5465
+        }
+      ]
+    },
+    "fillableForms": {
+      "browser": "158.0.8127.88",
+      "results": [
+        {
+          "file": "f8821-filled.pdf",
+          "originalSha256": "8c9561c2059c30866d8e80e8db85e3847d68e6fa74cebf4062d6dadca372799c",
+          "gold": 33,
+          "fieldsWithAuthoredLabels": 33,
+          "widgets": {
+            "extracted": 33,
+            "correct": 33
+          },
+          "allExportedFields": {
+            "extracted": 33,
+            "correct": 33
+          },
+          "review": 1
+        },
+        {
+          "file": "f2848-filled.pdf",
+          "originalSha256": "14377021f95856c453d903aae6a178d8371b3a96e65c28418862394d9f8c2d8e",
+          "gold": 70,
+          "fieldsWithAuthoredLabels": 70,
+          "widgets": {
+            "extracted": 70,
+            "correct": 70
+          },
+          "allExportedFields": {
+            "extracted": 70,
+            "correct": 70
+          },
+          "review": 7
+        }
+      ]
+    }
+  },
+  "validation": {
+    "libraryTests": 118,
+    "frontendTests": 403,
+    "productionChrome": 14,
+    "chromium": "158.0.8127.88",
+    "fullPaperBrowserExamples": {
+      "chromium": {
+        "version": "158.0.8127.88",
+        "exactReceiptFields": 3,
+        "citedSchedulingStages": 4
+      },
+      "firefox": {
+        "version": "159.0",
+        "exactReceiptFields": 3,
+        "citedSchedulingStages": 4
+      },
+      "webkit": {
+        "version": "26.5",
+        "exactReceiptFields": 3,
+        "citedSchedulingStages": 4
+      }
+    },
+    "crossBrowserSmoke": {
+      "firefox": {
+        "version": "159.0",
+        "nativeStages": 2,
+        "prerequisiteBlocked": true,
+        "scanText": true,
+        "foreignRequests": 0,
+        "errors": []
+      },
+      "webkit": {
+        "version": "26.5",
+        "nativeStages": 2,
+        "prerequisiteBlocked": true,
+        "scanText": true,
+        "foreignRequests": 0,
+        "errors": []
+      }
+    }
+  },
+  "environment": {
+    "node": "24.18.0",
+    "python": "3.12.4",
+    "pillow": "13.0.0",
+    "pyarrow": "26.0.1",
+    "device": "desktop macOS ARM64",
+    "paperInference": "same-origin onnxruntime-web WASM, CPU, one thread"
+  }
+}

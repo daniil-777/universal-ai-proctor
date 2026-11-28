@@ -1,0 +1,4 @@
+coffee.jpg is a resized JPEG derivative of Rachel Michetti's CC0 coffee photograph.
+Source: https://github.com/scikit-image/scikit-image/blob/v0.25.2/skimage/data/coffee.png
+Author and public-domain dedication: https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.coffee
+Test fixture SHA-256: 167cad128eb23837361fc120c1438164df3aabead150d1d3da4e53e3fa5e0b8d

@@ -1,0 +1,12 @@
+Cueveris stages the English, German, French, Italian and Spanish 4.0.0_best_int
+language models for Tesseract. The source archive distributes integerized LSTM
+models derived from tessdata_best under the Apache License, Version 2.0.
+The exact language-package versions and integrity digests are in package-lock.json.
+
+Language data source and integerization procedure
+https://github.com/naptha/tessdata
+
+Original model repository
+https://github.com/tesseract-ocr/tessdata_best
+
+The Apache License, Version 2.0 is included alongside this notice in tesseract-js.txt.

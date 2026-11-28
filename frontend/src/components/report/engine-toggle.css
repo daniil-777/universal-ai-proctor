@@ -1,0 +1,65 @@
+/* v0.7 report engine segmented control. Uses the app tokens (index.css): radius, colours, Inter; dark via .dark. */
+.engine-toggle { --et-pad: 4px; --et-ease: cubic-bezier(.2, .8, .2, 1); margin-block: 14px 4px; font-family: inherit; }
+.engine-toggle .et-legend { font-size: .75rem; font-weight: 500; line-height: 1.5; margin-bottom: 8px; color: hsl(var(--foreground)); }
+.engine-toggle .et-track {
+  position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; padding: var(--et-pad);
+  border: 1px solid hsl(var(--border)); border-radius: calc(var(--radius-control, 6px) + var(--et-pad));
+  background: hsl(var(--muted) / .7); isolation: isolate;
+}
+.engine-toggle .et-thumb {
+  position: absolute; z-index: 0; top: var(--et-pad); bottom: var(--et-pad); left: var(--et-pad); width: calc(50% - var(--et-pad));
+  border-radius: var(--radius-control, 6px); background: hsl(var(--card)); border: 1px solid hsl(var(--primary) / .28);
+  box-shadow: 0 1px 2px hsl(var(--foreground) / .07), 0 4px 14px -6px hsl(var(--primary) / .35);
+  transition: transform 240ms var(--et-ease), box-shadow 240ms var(--et-ease);
+}
+.engine-toggle[data-engine="openai"] .et-thumb { transform: translateX(100%); }
+.engine-toggle .et-option {
+  position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 56px; padding: 8px 12px;
+  border: 0; border-radius: var(--radius-control, 6px); background: transparent; color: hsl(var(--muted-foreground));
+  text-align: left; cursor: pointer; transition: color 180ms var(--et-ease);
+}
+.engine-toggle .et-option:not(:disabled):hover { color: hsl(var(--foreground)); background: transparent; }
+.engine-toggle .et-option[aria-checked="true"] { color: hsl(var(--foreground)); }
+.engine-toggle .et-option:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+.engine-toggle .et-option:disabled { cursor: not-allowed; opacity: .6; }
+.engine-toggle .et-icon {
+  display: grid; place-items: center; flex: 0 0 30px; width: 30px; height: 30px; border-radius: 8px;
+  color: hsl(var(--muted-foreground)); background: hsl(var(--foreground) / .04); transition: color 180ms var(--et-ease), background 180ms var(--et-ease);
+}
+.engine-toggle .et-option[aria-checked="true"] .et-icon { color: hsl(var(--primary)); background: hsl(var(--primary) / .1); }
+.engine-toggle .et-text { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.engine-toggle .et-label { font-size: .8125rem; font-weight: 600; line-height: 1.35; letter-spacing: -.01em; overflow-wrap: anywhere; }
+.engine-toggle .et-sub { font-size: .6875rem; line-height: 1.45; color: hsl(var(--muted-foreground)); overflow-wrap: anywhere; }
+.engine-toggle .et-state { display: inline-flex; align-items: center; gap: 5px; align-self: flex-start; margin-top: 2px; flex-shrink: 0; font-size: .625rem; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; color: hsl(var(--muted-foreground)); }
+.engine-toggle .et-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.engine-toggle .et-state-ready { color: hsl(var(--success)); }
+.engine-toggle .et-state-unavailable { color: hsl(var(--warning)); }
+.engine-toggle .et-state-loading .et-dot { animation: et-pulse 1.1s ease-in-out infinite; }
+@keyframes et-pulse { 50% { opacity: .25; } }
+.engine-toggle .et-note, .engine-toggle .et-unavailable { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin-top: 8px; font-size: .75rem; line-height: 1.55; }
+.engine-toggle .et-note { flex-wrap: nowrap; align-items: flex-start; color: hsl(var(--muted-foreground)); }
+.engine-toggle .et-note > span { flex: 1; min-width: 0; }
+.engine-toggle .et-note svg { flex-shrink: 0; margin-top: 3px; color: hsl(var(--primary)); }
+.engine-toggle .et-unavailable { padding: 6px 6px 6px 12px; border: 1px solid hsl(var(--warning) / .3); border-radius: var(--radius-control, 6px); background: hsl(var(--warning) / .07); color: hsl(var(--foreground)); }
+.engine-toggle .et-unavailable > span { flex: 1 1 220px; }
+.engine-toggle .et-retry {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; min-width: 44px; padding: 6px 12px;
+  border: 1px solid hsl(var(--border)); border-radius: var(--radius-control, 6px); background: hsl(var(--card)); color: hsl(var(--foreground)); font-size: .75rem; font-weight: 500; cursor: pointer;
+}
+.engine-toggle .et-retry:hover:not(:disabled) { background: hsl(var(--muted)); }
+.engine-toggle .et-retry:focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 2px; }
+.engine-toggle.et-compact { margin-block: 0 12px; }
+.engine-toggle.et-compact .et-option { min-height: 48px; padding: 6px 10px; gap: 8px; }
+.engine-toggle.et-compact .et-icon { flex-basis: 26px; width: 26px; height: 26px; }
+.dark .engine-toggle .et-track { background: hsl(var(--background) / .55); }
+.dark .engine-toggle .et-thumb { background: hsl(var(--accent)); border-color: hsl(var(--primary) / .35); box-shadow: 0 1px 2px hsl(0 0% 0% / .35), 0 6px 18px -8px hsl(var(--primary) / .45); }
+@media (max-width: 480px) {
+  .engine-toggle .et-option { flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px; min-height: 92px; }
+  .engine-toggle .et-state { position: absolute; top: 12px; right: 10px; margin: 0; }
+  .engine-toggle .et-state-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .engine-toggle .et-label { font-size: .8125rem; padding-right: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .engine-toggle .et-thumb, .engine-toggle .et-option, .engine-toggle .et-icon { transition: none; }
+  .engine-toggle .et-state-loading .et-dot { animation: none; }
+}

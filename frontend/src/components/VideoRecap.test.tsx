@@ -82,4 +82,18 @@ describe("evidence-backed video recap", () => {
     view.rerender(<VideoRecapDialog />);
     expect(screen.queryByRole("button", { name: "Resume guidance" })).toBeNull();
   });
+
+  it("proposes workflow step completions from recap evidence for one-click operator confirmation", () => {
+    const confirmStep = vi.fn(async () => undefined);
+    mocks.app.confirmStep = confirmStep;
+    mocks.app.stages = [
+      { id: "step-1", name: "Test event verification", complete: false, progress: 0, criteria: [] },
+      { id: "step-2", name: "Unrelated final check", complete: false, progress: 0, criteria: [] },
+    ];
+    render(<VideoRecapDialog />);
+    const region = screen.getByRole("region", { name: "Suggested step confirmations" });
+    expect(within(region).getByText("Test event verification")).toBeVisible();
+    fireEvent.click(within(region).getByRole("button", { name: "Confirm step: Test event verification" }));
+    expect(confirmStep).toHaveBeenCalledWith("step-1", true);
+  });
 });

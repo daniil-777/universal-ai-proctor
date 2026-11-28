@@ -1,0 +1,721 @@
+{
+  "design": "Purpose-built English, German and French form headers, morphological variants and open-set negatives; includes known aliases and unseen phrasings.",
+  "count": 88,
+  "positive": 66,
+  "results": {
+    "englishExact": {
+      "correct": 6,
+      "wrong": 0,
+      "missed": 60,
+      "rejected": 22,
+      "precision": 1,
+      "recall": 0.09090909090909091,
+      "elapsedMs": 0.15,
+      "errors": [
+        {
+          "label": "Lot number",
+          "expected": "identifier",
+          "predicted": null
+        },
+        {
+          "label": "Batch codes",
+          "expected": "identifier",
+          "predicted": null
+        },
+        {
+          "label": "Asset identifier",
+          "expected": "identifier",
+          "predicted": null
+        },
+        {
+          "label": "Serial no.",
+          "expected": "identifier",
+          "predicted": null
+        },
+        {
+          "label": "Reference numbers",
+          "expected": "identifier",
+          "predicted": null
+        },
+        {
+          "label": "Chargennummer",
+          "expected": "identifier",
+          "predicted": null
+        },
+        {
+          "label": "Verified by",
+          "expected": "operator",
+          "predicted": null
+        },
+        {
+          "label": "Operators name",
+          "expected": "operator",
+          "predicted": null
+        },
+        {
+          "label": "Inspector name",
+          "expected": "operator",
+          "predicted": null
+        },
+        {
+          "label": "Prepared by whom",
+          "expected": "operator",
+          "predicted": null
+        },
+        {
+          "label": "Inspection agent",
+          "expected": "operator",
+          "predicted": null
+        },
+        {
+          "label": "Completion date",
+          "expected": "date",
+          "predicted": null
+        },
+        {
+          "label": "Inspection dates",
+          "expected": "date",
+          "predicted": null
+        },
+        {
+          "label": "Date recorded",
+          "expected": "date",
+          "predicted": null
+        },
+        {
+          "label": "Datum",
+          "expected": "date",
+          "predicted": null
+        },
+        {
+          "label": "Closed on",
+          "expected": "date",
+          "predicted": null
+        },
+        {
+          "label": "Dwell time",
+          "expected": "duration",
+          "predicted": null
+        },
+        {
+          "label": "Cycle times",
+          "expected": "duration",
+          "predicted": null
+        },
+        {
+          "label": "Hold duration",
+          "expected": "duration",
+          "predicted": null
+        },
+        {
+          "label": "Required duration",
+          "expected": "duration",
+          "predicted": null
+        },
+        {
+          "label": "Dauerr",
+          "expected": "duration",
+          "predicted": null
+        },
+        {
+          "label": "Waiting period",
+          "expected": "duration",
+          "predicted": null
+        },
+        {
+          "label": "Volume",
+          "expected": "quantity",
+          "predicted": null
+        },
+        {
+          "label": "Quantities",
+          "expected": "quantity",
+          "predicted": null
+        },
+        {
+          "label": "Weight reading",
+          "expected": "quantity",
+          "predicted": null
+        },
+        {
+          "label": "Unit count",
+          "expected": "quantity",
+          "predicted": null
+        },
+        {
+          "label": "Menge",
+          "expected": "quantity",
+          "predicted": null
+        },
+        {
+          "label": "Weighed amount",
+          "expected": "quantity",
+          "predicted": null
+        },
+        {
+          "label": "Stage names",
+          "expected": "stage",
+          "predicted": null
+        },
+        {
+          "label": "Process phase",
+          "expected": "stage",
+          "predicted": null
+        },
+        {
+          "label": "Étape",
+          "expected": "stage",
+          "predicted": null
+        },
+        {
+          "label": "Schritt",
+          "expected": "stage",
+          "predicted": null
+        },
+        {
+          "label": "Milestone",
+          "expected": "stage",
+          "predicted": null
+        },
+        {
+          "label": "Objective",
+          "expected": "objective",
+          "predicted": null
+        },
+        {
+          "label": "Target outcomes",
+          "expected": "objective",
+          "predicted": null
+        },
+        {
+          "label": "Process purpose",
+          "expected": "objective",
+          "predicted": null
+        },
+        {
+          "label": "Ziel",
+          "expected": "objective",
+          "predicted": null
+        },
+        {
+          "label": "Intended result",
+          "expected": "objective",
+          "predicted": null
+        },
+        {
+          "label": "Tool required",
+          "expected": "tool",
+          "predicted": null
+        },
+        {
+          "label": "Equipment list",
+          "expected": "tool",
+          "predicted": null
+        },
+        {
+          "label": "Materials used",
+          "expected": "tool",
+          "predicted": null
+        },
+        {
+          "label": "Outils",
+          "expected": "tool",
+          "predicted": null
+        },
+        {
+          "label": "Instrument type",
+          "expected": "tool",
+          "predicted": null
+        },
+        {
+          "label": "Utensil",
+          "expected": "tool",
+          "predicted": null
+        },
+        {
+          "label": "Actions",
+          "expected": "action",
+          "predicted": null
+        },
+        {
+          "label": "Instructions",
+          "expected": "action",
+          "predicted": null
+        },
+        {
+          "label": "Operation performed",
+          "expected": "action",
+          "predicted": null
+        },
+        {
+          "label": "Activity name",
+          "expected": "action",
+          "predicted": null
+        },
+        {
+          "label": "Handlung",
+          "expected": "action",
+          "predicted": null
+        },
+        {
+          "label": "What to do",
+          "expected": "action",
+          "predicted": null
+        },
+        {
+          "label": "Prerequisites",
+          "expected": "prerequisite",
+          "predicted": null
+        },
+        {
+          "label": "Preconditions",
+          "expected": "prerequisite",
+          "predicted": null
+        },
+        {
+          "label": "Prior stage required",
+          "expected": "prerequisite",
+          "predicted": null
+        },
+        {
+          "label": "Prérequis",
+          "expected": "prerequisite",
+          "predicted": null
+        },
+        {
+          "label": "Before starting",
+          "expected": "prerequisite",
+          "predicted": null
+        },
+        {
+          "label": "Acceptance criteria",
+          "expected": "criterion",
+          "predicted": null
+        },
+        {
+          "label": "Acceptance limit",
+          "expected": "criterion",
+          "predicted": null
+        },
+        {
+          "label": "Success criteria",
+          "expected": "criterion",
+          "predicted": null
+        },
+        {
+          "label": "Pass conditions",
+          "expected": "criterion",
+          "predicted": null
+        },
+        {
+          "label": "Within limits",
+          "expected": "criterion",
+          "predicted": null
+        }
+      ]
+    },
+    "dictionary": {
+      "correct": 24,
+      "wrong": 0,
+      "missed": 42,
+      "rejected": 22,
+      "precision": 1,
+      "recall": 0.36363636363636365,
+      "elapsedMs": 0.35,
+      "errors": [
+        {
+          "label": "Batch codes",
+          "expected": "identifier",
+          "predicted": null
+        },
+        {
+          "label": "Asset identifier",
+          "expected": "identifier",
+          "predicted": null
+        },
+        {
+          "label": "Serial no.",
+          "expected": "identifier",
+          "predicted": null
+        },
+        {
+          "label": "Reference numbers",
+          "expected": "identifier",
+          "predicted": null
+        },
+        {
+          "label": "Operators name",
+          "expected": "operator",
+          "predicted": null
+        },
+        {
+          "label": "Inspector name",
+          "expected": "operator",
+          "predicted": null
+        },
+        {
+          "label": "Prepared by whom",
+          "expected": "operator",
+          "predicted": null
+        },
+        {
+          "label": "Inspection agent",
+          "expected": "operator",
+          "predicted": null
+        },
+        {
+          "label": "Inspection dates",
+          "expected": "date",
+          "predicted": null
+        },
+        {
+          "label": "Date recorded",
+          "expected": "date",
+          "predicted": null
+        },
+        {
+          "label": "Closed on",
+          "expected": "date",
+          "predicted": null
+        },
+        {
+          "label": "Cycle times",
+          "expected": "duration",
+          "predicted": null
+        },
+        {
+          "label": "Hold duration",
+          "expected": "duration",
+          "predicted": null
+        },
+        {
+          "label": "Required duration",
+          "expected": "duration",
+          "predicted": null
+        },
+        {
+          "label": "Dauerr",
+          "expected": "duration",
+          "predicted": null
+        },
+        {
+          "label": "Waiting period",
+          "expected": "duration",
+          "predicted": null
+        },
+        {
+          "label": "Quantities",
+          "expected": "quantity",
+          "predicted": null
+        },
+        {
+          "label": "Weight reading",
+          "expected": "quantity",
+          "predicted": null
+        },
+        {
+          "label": "Unit count",
+          "expected": "quantity",
+          "predicted": null
+        },
+        {
+          "label": "Weighed amount",
+          "expected": "quantity",
+          "predicted": null
+        },
+        {
+          "label": "Stage names",
+          "expected": "stage",
+          "predicted": null
+        },
+        {
+          "label": "Process phase",
+          "expected": "stage",
+          "predicted": null
+        },
+        {
+          "label": "Milestone",
+          "expected": "stage",
+          "predicted": null
+        },
+        {
+          "label": "Target outcomes",
+          "expected": "objective",
+          "predicted": null
+        },
+        {
+          "label": "Process purpose",
+          "expected": "objective",
+          "predicted": null
+        },
+        {
+          "label": "Intended result",
+          "expected": "objective",
+          "predicted": null
+        },
+        {
+          "label": "Equipment list",
+          "expected": "tool",
+          "predicted": null
+        },
+        {
+          "label": "Materials used",
+          "expected": "tool",
+          "predicted": null
+        },
+        {
+          "label": "Instrument type",
+          "expected": "tool",
+          "predicted": null
+        },
+        {
+          "label": "Utensil",
+          "expected": "tool",
+          "predicted": null
+        },
+        {
+          "label": "Instructions",
+          "expected": "action",
+          "predicted": null
+        },
+        {
+          "label": "Operation performed",
+          "expected": "action",
+          "predicted": null
+        },
+        {
+          "label": "Activity name",
+          "expected": "action",
+          "predicted": null
+        },
+        {
+          "label": "What to do",
+          "expected": "action",
+          "predicted": null
+        },
+        {
+          "label": "Prerequisites",
+          "expected": "prerequisite",
+          "predicted": null
+        },
+        {
+          "label": "Preconditions",
+          "expected": "prerequisite",
+          "predicted": null
+        },
+        {
+          "label": "Prior stage required",
+          "expected": "prerequisite",
+          "predicted": null
+        },
+        {
+          "label": "Before starting",
+          "expected": "prerequisite",
+          "predicted": null
+        },
+        {
+          "label": "Acceptance limit",
+          "expected": "criterion",
+          "predicted": null
+        },
+        {
+          "label": "Success criteria",
+          "expected": "criterion",
+          "predicted": null
+        },
+        {
+          "label": "Pass conditions",
+          "expected": "criterion",
+          "predicted": null
+        },
+        {
+          "label": "Within limits",
+          "expected": "criterion",
+          "predicted": null
+        }
+      ]
+    },
+    "statistical": {
+      "correct": 50,
+      "wrong": 0,
+      "missed": 16,
+      "rejected": 22,
+      "precision": 1,
+      "recall": 0.7575757575757576,
+      "elapsedMs": 1.94,
+      "errors": [
+        {
+          "label": "Asset identifier",
+          "expected": "identifier",
+          "predicted": null
+        },
+        {
+          "label": "Inspection agent",
+          "expected": "operator",
+          "predicted": null
+        },
+        {
+          "label": "Closed on",
+          "expected": "date",
+          "predicted": null
+        },
+        {
+          "label": "Dauerr",
+          "expected": "duration",
+          "predicted": null
+        },
+        {
+          "label": "Waiting period",
+          "expected": "duration",
+          "predicted": null
+        },
+        {
+          "label": "Weight reading",
+          "expected": "quantity",
+          "predicted": null
+        },
+        {
+          "label": "Weighed amount",
+          "expected": "quantity",
+          "predicted": null
+        },
+        {
+          "label": "Process phase",
+          "expected": "stage",
+          "predicted": null
+        },
+        {
+          "label": "Milestone",
+          "expected": "stage",
+          "predicted": null
+        },
+        {
+          "label": "Process purpose",
+          "expected": "objective",
+          "predicted": null
+        },
+        {
+          "label": "Intended result",
+          "expected": "objective",
+          "predicted": null
+        },
+        {
+          "label": "Utensil",
+          "expected": "tool",
+          "predicted": null
+        },
+        {
+          "label": "Operation performed",
+          "expected": "action",
+          "predicted": null
+        },
+        {
+          "label": "What to do",
+          "expected": "action",
+          "predicted": null
+        },
+        {
+          "label": "Before starting",
+          "expected": "prerequisite",
+          "predicted": null
+        },
+        {
+          "label": "Within limits",
+          "expected": "criterion",
+          "predicted": null
+        }
+      ]
+    },
+    "hybrid": {
+      "correct": 50,
+      "wrong": 0,
+      "missed": 16,
+      "rejected": 22,
+      "precision": 1,
+      "recall": 0.7575757575757576,
+      "elapsedMs": 1.24,
+      "errors": [
+        {
+          "label": "Asset identifier",
+          "expected": "identifier",
+          "predicted": null
+        },
+        {
+          "label": "Inspection agent",
+          "expected": "operator",
+          "predicted": null
+        },
+        {
+          "label": "Closed on",
+          "expected": "date",
+          "predicted": null
+        },
+        {
+          "label": "Dauerr",
+          "expected": "duration",
+          "predicted": null
+        },
+        {
+          "label": "Waiting period",
+          "expected": "duration",
+          "predicted": null
+        },
+        {
+          "label": "Weight reading",
+          "expected": "quantity",
+          "predicted": null
+        },
+        {
+          "label": "Weighed amount",
+          "expected": "quantity",
+          "predicted": null
+        },
+        {
+          "label": "Process phase",
+          "expected": "stage",
+          "predicted": null
+        },
+        {
+          "label": "Milestone",
+          "expected": "stage",
+          "predicted": null
+        },
+        {
+          "label": "Process purpose",
+          "expected": "objective",
+          "predicted": null
+        },
+        {
+          "label": "Intended result",
+          "expected": "objective",
+          "predicted": null
+        },
+        {
+          "label": "Utensil",
+          "expected": "tool",
+          "predicted": null
+        },
+        {
+          "label": "Operation performed",
+          "expected": "action",
+          "predicted": null
+        },
+        {
+          "label": "What to do",
+          "expected": "action",
+          "predicted": null
+        },
+        {
+          "label": "Before starting",
+          "expected": "prerequisite",
+          "predicted": null
+        },
+        {
+          "label": "Within limits",
+          "expected": "criterion",
+          "predicted": null
+        }
+      ]
+    }
+  }
+}

@@ -22,7 +22,7 @@ export function SampleDocumentSelect({
     <div className="min-w-0">
       <Select
         value=""
-        onValueChange={(name) => void a.loadSample(name)}
+        onValueChange={(name) => { a.deviceGuide?.setOpen(false); void a.loadSample(name); }}
         disabled={
           library.isPending || a.referenceLoading || !library.data?.length
         }

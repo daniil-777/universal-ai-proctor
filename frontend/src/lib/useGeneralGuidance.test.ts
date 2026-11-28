@@ -1,7 +1,7 @@
 import { act, cleanup, renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import type { AppState } from "./store";
-import { useGeneralGuidance } from "./useGeneralGuidance";
+import { resetGuardianSlotForTests, useGeneralGuidance } from "./useGeneralGuidance";
 const mock = vi.hoisted(() => ({
   app: null as unknown as AppState,
   fetch: vi.fn(),
@@ -38,6 +38,7 @@ function deferred() {
 }
 const advance = (ms: number) => act(() => vi.advanceTimersByTimeAsync(ms));
 beforeEach(() => {
+  resetGuardianSlotForTests();
   vi.useFakeTimers();
   vi.setSystemTime(10000);
   mock.time = 1;
@@ -167,6 +168,7 @@ it.each(["goals", "model", "source"])(
       d.resolve(response("alert", "Old warning"));
       await d.promise;
     });
+    await advance(300); // the next view is sent once the cancelled request settled
     expect(signal.aborted).toBe(true);
     expect(mock.app.applyAnalysis).toHaveBeenCalledTimes(1);
     expect(mock.speak).not.toHaveBeenCalled();
@@ -391,4 +393,162 @@ it("aborts a pending uploaded observation when recap ownership begins", async ()
   await act(async () => { delayed.resolve(response()); await delayed.promise; });
   await advance(5000);
   expect(mock.app.applyAnalysis).not.toHaveBeenCalled(); expect(mock.fetch).toHaveBeenCalledOnce();
+});
+
+// ── Single-flight Guardian cadence (release 20261007k) ─────────────────────────
+function trackedFetch(latencyFor: (n: number) => number | "hang", reply = () => response()) {
+  const state = { open: 0, maxOpen: 0, calls: 0, starts: [] as number[] };
+  mock.fetch.mockImplementation((_url: string, init: RequestInit) => {
+    const n = ++state.calls;
+    state.starts.push(Date.now());
+    state.open++;
+    state.maxOpen = Math.max(state.maxOpen, state.open);
+    return new Promise<Response>((resolve, reject) => {
+      let done = false;
+      const finish = (fn: () => void) => {
+        if (done) return;
+        done = true;
+        state.open--;
+        fn();
+      };
+      init.signal?.addEventListener("abort", () =>
+        finish(() => reject(new DOMException("aborted", "AbortError"))),
+      );
+      const latency = latencyFor(n);
+      if (latency !== "hang") setTimeout(() => finish(() => resolve(reply())), latency);
+    });
+  });
+  return state;
+}
+it("never overlaps analyze requests: a slow model pushes the next tick to latency + gap", async () => {
+  const net = trackedFetch(() => 5000);
+  renderHook(() => useGeneralGuidance());
+  await advance(0);
+  expect(net.calls).toBe(1);
+  // Periodic ticks and repeated manual checks while the slow call runs.
+  act(() => {
+    for (let i = 0; i < 3; i++) window.dispatchEvent(new Event("guidance-analyze-now"));
+  });
+  await advance(4999);
+  expect(net.calls).toBe(1);
+  await advance(50); // first response lands at 5000 ms → collapsed manual check runs once
+  expect(net.calls).toBe(2);
+  await advance(60000);
+  expect(net.maxOpen).toBe(1);
+  // Periodic ticks after the forced one: start-to-start = latency (5000) + gap (250),
+  // never the configured 2 s interval that would stack calls on a slow model.
+  const gaps = net.starts.slice(2).map((t, i) => t - net.starts[i + 1]);
+  expect(gaps.length).toBeGreaterThan(5);
+  for (const gap of gaps) expect(gap).toBeGreaterThanOrEqual(5250);
+  for (const gap of gaps) expect(gap).toBeLessThan(5300);
+  expect(mock.app.setAnalysisError).not.toHaveBeenCalled();
+});
+it("treats a 202 busy reply (and a legacy 429 'already running') as a silent skip", async () => {
+  mock.fetch
+    .mockResolvedValueOnce(
+      new Response(JSON.stringify({ ok: true, busy: true, retry_after_ms: 1500 }), { status: 202 }),
+    )
+    .mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({ ok: false, error: "An observation is already running for this session." }),
+        { status: 429 },
+      ),
+    )
+    .mockResolvedValue(response());
+  renderHook(() => useGeneralGuidance());
+  await advance(0);
+  expect(mock.fetch).toHaveBeenCalledTimes(1);
+  await advance(1499);
+  expect(mock.fetch).toHaveBeenCalledTimes(1);
+  await advance(1);
+  expect(mock.fetch).toHaveBeenCalledTimes(2);
+  await advance(1000);
+  expect(mock.fetch).toHaveBeenCalledTimes(3);
+  expect(mock.app.applyAnalysis).toHaveBeenCalledTimes(1);
+  expect(mock.app.setAnalysisError).not.toHaveBeenCalled();
+  expect(mock.app.addLog).not.toHaveBeenCalledWith(
+    expect.objectContaining({ level: "error" }),
+  );
+});
+it("pauses calmly with backoff on a provider rate limit instead of flooding errors", async () => {
+  mock.fetch
+    .mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({ ok: false, code: "upstream_rate_limited", error: "rate limited", retry_after_ms: 20000 }),
+        { status: 503 },
+      ),
+    )
+    .mockResolvedValue(response());
+  renderHook(() => useGeneralGuidance());
+  await advance(0);
+  expect(mock.app.setAnalysisError).toHaveBeenCalledWith(
+    expect.stringMatching(/^Guardian paused briefly/),
+  );
+  expect(mock.app.addLog).not.toHaveBeenCalledWith(
+    expect.objectContaining({ level: "error" }),
+  );
+  await advance(19999);
+  expect(mock.fetch).toHaveBeenCalledTimes(1);
+  await advance(1);
+  expect(mock.fetch).toHaveBeenCalledTimes(2);
+  expect(mock.app.applyAnalysis).toHaveBeenCalledTimes(1);
+});
+it("cancels the in-flight request on a source change before sending the next one", async () => {
+  const net = trackedFetch((n) => (n === 1 ? "hang" : 800));
+  const h = renderHook(() => useGeneralGuidance());
+  await advance(0);
+  expect(net.calls).toBe(1);
+  const first = mock.fetch.mock.calls[0][1].signal as AbortSignal;
+  mock.app = { ...mock.app, sourceId: "b" };
+  h.rerender();
+  await advance(0);
+  expect(first.aborted).toBe(true);
+  expect(net.calls).toBe(2);
+  expect(net.open).toBe(1);
+  expect(JSON.parse(mock.fetch.mock.calls[1][1].body).source_id).toBe("b");
+  await advance(10000);
+  expect(net.maxOpen).toBe(1);
+  // Stopping Guardian aborts whatever is running and sends nothing further.
+  const before = net.calls;
+  h.unmount();
+  await advance(10000);
+  expect(net.calls).toBe(before);
+  expect(net.open).toBe(0);
+});
+it("waits for a cancelled request that ignores abort before sending the next view (bounded)", async () => {
+  const net = trackedFetch(() => "hang");
+  mock.fetch.mockImplementationOnce(() => new Promise<Response>(() => {})); // ignores abort entirely
+  const h = renderHook(() => useGeneralGuidance());
+  await advance(0);
+  expect(mock.fetch).toHaveBeenCalledTimes(1);
+  mock.app = { ...mock.app, sourceId: "b" };
+  h.rerender();
+  await advance(200);
+  expect(mock.fetch).toHaveBeenCalledTimes(1);
+  await advance(100);
+  expect(mock.fetch).toHaveBeenCalledTimes(2);
+  expect(net.maxOpen).toBe(1);
+});
+
+it("shows a short 'AI service hiccup, retrying' message on upstream_error and never shows raw provider 500 text", async () => {
+  mock.fetch
+    .mockResolvedValueOnce(
+      new Response(
+        JSON.stringify({
+          ok: false,
+          code: "upstream_error",
+          error: "500 The server had an error while processing your request. Sorry about that!",
+          retry_after_ms: 3000,
+        }),
+        { status: 502 },
+      ),
+    )
+    .mockResolvedValue(response());
+  renderHook(() => useGeneralGuidance());
+  await advance(0);
+  expect(mock.app.setAnalysisError).toHaveBeenCalledWith("AI service hiccup, retrying");
+  expect(mock.app.setAnalysisError).not.toHaveBeenCalledWith(expect.stringMatching(/Sorry about that|500/));
+  await advance(3000);
+  expect(mock.fetch).toHaveBeenCalledTimes(2);
+  expect(mock.app.applyAnalysis).toHaveBeenCalledTimes(1);
 });

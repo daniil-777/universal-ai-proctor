@@ -1,0 +1,33 @@
+{
+  "hardware": "Apple M3 Pro",
+  "node": "v24.18.0",
+  "structuredGuides": {
+    "documents": 13,
+    "byteDistinct": 12,
+    "stagesDeclared": 106,
+    "stagesReturned": 106,
+    "literalTitlesInPosition": 106,
+    "documentsInExactOrder": 13
+  },
+  "warmGraphOnlyMs": {
+    "samples": 260,
+    "p50": 1.28,
+    "p95": 6.77
+  },
+  "heldOutSentencePresence": {
+    "sentences": 61,
+    "predicate": "any annotated B-Activity",
+    "imperativeRule": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 55,
+      "tn": 6
+    },
+    "graphWithTagger": {
+      "tp": 18,
+      "fp": 1,
+      "fn": 37,
+      "tn": 5
+    }
+  }
+}

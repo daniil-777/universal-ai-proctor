@@ -31,7 +31,7 @@ export function ReportTimeline({
   return (
     <section className="report-timeline" aria-label="Recorded timeline" data-report-section="timeline" tabIndex={-1}>
       <div className="report-section-heading">
-        <div><span className="report-kicker">02 / Recorded moments</span><h3>Evidence in time</h3></div>
+        <div><span className="report-kicker">Recorded moments</span><h3>Evidence in time</h3></div>
         <span className="report-small-count">{moments.length} {moments.length === 1 ? "moment" : "moments"}</span>
       </div>
       <p className="report-caption">Each mark represents retained evidence. Gaps have no retained record; they do not establish observation coverage. Demo and whole-video overview records are excluded.</p>

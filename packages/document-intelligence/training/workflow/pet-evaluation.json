@@ -1,0 +1,53 @@
+{
+  "sourceSHA256": "11c42b268318529821a4e866926422507b078adfec839a967ce9baaa7ee11455",
+  "examples": 417,
+  "seed": 847831,
+  "splits": {
+    "train": [
+      "doc-1",
+      "doc-2",
+      "doc-4",
+      "doc-5",
+      "doc-6",
+      "doc-10"
+    ],
+    "validation": [
+      "doc-7",
+      "doc-9"
+    ],
+    "test": [
+      "doc-3",
+      "doc-8"
+    ]
+  },
+  "documents": {
+    "train": 29,
+    "validation": 6,
+    "test": 10
+  },
+  "tokens": {
+    "train": 5861,
+    "validation": 667,
+    "test": 1041
+  },
+  "task": "token-level B-Activity head detection",
+  "weightsBytes": 4096,
+  "scale": 0.019757181587075547,
+  "threshold": 0.65,
+  "validation": {
+    "tp": 22,
+    "fp": 3,
+    "fn": 34,
+    "precision": 0.88,
+    "recall": 0.39285714285714285,
+    "f1": 0.5432098765432098
+  },
+  "test": {
+    "tp": 45,
+    "fp": 2,
+    "fn": 41,
+    "precision": 0.9574468085106383,
+    "recall": 0.5232558139534884,
+    "f1": 0.6766917293233082
+  }
+}

@@ -1,0 +1,5 @@
+The optional advanced handwriting pack contains the MIT-licensed Xenova ONNX quantization of Microsoft's TrOCR-small-handwritten model. Microsoft trained the base line recognizer on IAM. The conversion was published by Xenova. The optional pack includes the source revision's unmodified tokenizer and encoder and decoder weights. The MIT license is included alongside the staged assets. Corpus examples belong to their respective owners.
+
+Source model: https://huggingface.co/microsoft/trocr-small-handwritten
+ONNX conversion: https://huggingface.co/Xenova/trocr-small-handwritten/tree/02bea33ca09a70e2e2d91140a7e6e1a729606a5b
+Source code: https://github.com/microsoft/unilm/tree/master/trocr

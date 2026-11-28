@@ -5,19 +5,23 @@ const root = fileURLToPath(new URL("../", import.meta.url));
 const npm = process.platform === "win32" ? "npm.cmd" : "npm";
 const tasks = {
   setup: [
+    ["packages/document-intelligence", "ci"],
     ["backend", "ci"],
     ["frontend", "ci"],
   ],
   build: [
+    ["packages/document-intelligence", "run", "build"],
     ["backend", "run", "build"],
     ["frontend", "run", "build"],
   ],
   check: [
+    ["packages/document-intelligence", "run", "build"],
     ["backend", "run", "typecheck"],
     ["frontend", "run", "typecheck"],
     ["frontend", "run", "lint"],
   ],
   test: [
+    ["packages/document-intelligence", "test"],
     ["backend", "test"],
     ["frontend", "test"],
   ],

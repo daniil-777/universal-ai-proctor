@@ -131,7 +131,7 @@ test("source drawer traps focus, allows nested editors and releases focus after 
   await expect(toggle).toBeFocused();
   await toggle.tap();
   await page.setViewportSize({ width: 1440, height: 900 });
-  await expect(page.locator(".responsive-workspace")).toHaveAttribute("data-sources-open", "false");
+  await expect(page.locator(".workspace-layout")).toHaveAttribute("data-sources-open", "false");
   expect(await page.locator(".workspace-video").evaluate((element) => (element as HTMLElement).inert)).toBe(false);
   await page.getByRole("button", { name: "Settings", exact: true }).tap();
   await expect(page.locator(".app-dialog")).toBeVisible();

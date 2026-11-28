@@ -1,0 +1,62 @@
+[
+  {
+    "id":"darkroom",
+    "guide":[
+      ["Clip negative strip","Film clips","Clip the negative strip under the enlarger.","Film perforations flank the negative strip."],
+      ["Focus projected grain","Focusing loupe","Focus the projected grain with the loupe.","Sharp grain is visible inside the loupe."],
+      ["Expose test sheet","Exposure timer","Expose a test sheet beneath the enlarger.","The timer runs beside the test sheet."]
+    ],
+    "observations":[
+      {"id":"01","stage":1,"tag":"clean","text":"negative strip — film perforations"},
+      {"id":"02","stage":2,"tag":"caption","caption":"A loupe shows sharp grain in the projection."},
+      {"id":"03","stage":3,"tag":"corrupt","text":"Exp0se tess sheeet"},
+      {"id":"04","stage":2,"tag":"fusion","text":"LOUPE","caption":"Projected grain comes into focus."},
+      {"id":"05","stage":1,"tag":"caption","caption":"The black negative strip has perforations down either edge."},
+      {"id":"06","stage":null,"tag":"planned","caption":"If the image is sharp, expose the test sheet."},
+      {"id":"07","stage":null,"tag":"negated","text":"No negative strip"},
+      {"id":"08","stage":null,"tag":"simultaneous","text":"Clip negative strip | Expose test sheet"},
+      {"id":"09","stage":null,"tag":"conflict","text":"EXPOSE TEST SHEET","caption":"A loupe magnifies sharp projected grain."},
+      {"id":"10","stage":null,"tag":"insufficient","caption":"The enlarger stands on a table."}
+    ]
+  },
+  {
+    "id":"bicycle-hub",
+    "guide":[
+      ["Clean silver axle","Lint-free cloth","Clean the silver axle with the cloth.","A bare silver axle rests on a cloth."],
+      ["Grease bearing race","Grease pot","Spread grease around the bearing race.","A ring of grease lines the bearing race."],
+      ["Fit dust cap D42","Cap press","Fit dust cap D42 over the hub.","D42 sits flush against the hub shoulder."]
+    ],
+    "observations":[
+      {"id":"01","stage":2,"tag":"clean","text":"A ring of grease around the bearing race"},
+      {"id":"02","stage":3,"tag":"caption","caption":"A dust cap with D42 printed on its face sits against a hub shoulder."},
+      {"id":"03","stage":1,"tag":"corrupt","text":"C1ean si1ver ax1e"},
+      {"id":"04","stage":3,"tag":"fusion","text":"D42","caption":"A cap press is pushing the dust cover against the hub."},
+      {"id":"05","stage":1,"tag":"caption","caption":"A cloth wraps around a bare silver axle."},
+      {"id":"06","stage":null,"tag":"contradiction","text":"Fit dust cap D43"},
+      {"id":"07","stage":null,"tag":"planned","caption":"Can you see the grease around the bearing race?"},
+      {"id":"08","stage":null,"tag":"negated","text":"The silver axle is missing"},
+      {"id":"09","stage":null,"tag":"conflict","text":"Clean silver axle","caption":"A ring of grease lines the bearing race."},
+      {"id":"10","stage":null,"tag":"unrelated","text":"service ticket 48"}
+    ]
+  },
+  {
+    "id":"weaving",
+    "guide":[
+      ["Wind warp beam","Warp reel","Wind the warp beam with even tension.","Parallel warp strands run over the beam."],
+      ["Thread heddle eyes","Threading hook","Draw thread through the heddle eyes.","A hook passes through a metal heddle eye."],
+      ["Throw shuttle across shed","Wooden shuttle","Throw the shuttle across the open shed.","A wooden shuttle carries weft across the shed."]
+    ],
+    "observations":[
+      {"id":"01","stage":3,"tag":"clean","text":"SHUTTLE / WEFT / OPEN SHED"},
+      {"id":"02","stage":2,"tag":"caption","caption":"The threading hook is passing through a metal heddle eye."},
+      {"id":"03","stage":1,"tag":"corrupt","text":"W1nd warq bearn"},
+      {"id":"04","stage":1,"tag":"fusion","text":"BEAM","caption":"Parallel warp strands span the loom."},
+      {"id":"05","stage":3,"tag":"caption","caption":"A wooden shuttle carries weft into the open shed."},
+      {"id":"06","stage":null,"tag":"planned","text":"Next stage: Thread heddle eyes"},
+      {"id":"07","stage":null,"tag":"negated","caption":"The warp beam is not visible."},
+      {"id":"08","stage":null,"tag":"simultaneous","text":"Wind warp beam; Throw shuttle across shed"},
+      {"id":"09","stage":null,"tag":"conflict","text":"Thread heddle eyes","caption":"The warp beam is winding parallel strands."},
+      {"id":"10","stage":null,"tag":"insufficient","text":"The wooden loom"}
+    ]
+  }
+]

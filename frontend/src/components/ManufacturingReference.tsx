@@ -49,6 +49,8 @@ export function ManufacturingReference({
       await a.resetSource("screen", "Leica M10 guide — no shared input");
       const loaded = await a.loadGuidance(new File([text], LEICA_GUIDE_FILENAME, { type: "text/plain" }));
       if (!loaded) throw new Error("The guide could not be applied. Check the AI backend connection and retry.");
+      a.deviceGuide?.setOpen(false);
+      a.deviceGuide?.setVideo(null);
       a.setReferenceFilm("leica-m10");
       a.setCaseName("Leica M10 assembly study");
       setPlaying(false);

@@ -11,10 +11,12 @@ WORKDIR /app
 # ffmpeg-static's installer exits early when its configured binary already exists.
 # The Debian package is installed in the base stage; avoid a duplicate download.
 ENV CI=1 FFMPEG_BIN=/usr/bin/ffmpeg
+COPY packages/document-intelligence/package.json packages/document-intelligence/package-lock.json ./packages/document-intelligence/
 COPY backend/package.json backend/package-lock.json ./backend/
 COPY frontend/package.json frontend/package-lock.json ./frontend/
 RUN --mount=type=cache,target=/root/.npm \
-    npm ci --include=dev --prefix backend \
+    npm ci --include=dev --prefix packages/document-intelligence \
+    && npm ci --include=dev --prefix backend \
     && npm ci --include=dev --prefix frontend
 COPY package.json ./
 COPY scripts/ ./scripts/
@@ -22,6 +24,7 @@ COPY deployment/media-manifest.json ./deployment/media-manifest.json
 COPY backend/src/ ./backend/src/
 COPY backend/scripts/ ./backend/scripts/
 COPY backend/tsconfig.json ./backend/tsconfig.json
+COPY packages/document-intelligence/ ./packages/document-intelligence/
 COPY frontend/ ./frontend/
 COPY guidance-library/ ./guidance-library/
 COPY evaluation/assets/ ./evaluation/assets/

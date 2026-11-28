@@ -27,10 +27,13 @@ jobs:
           node-version: '24'
           cache: npm
           cache-dependency-path: |
+            packages/document-intelligence/package-lock.json
             backend/package-lock.json
             frontend/package-lock.json
       - name: Configure Pages
         uses: actions/configure-pages@v5
+      - name: Install on-device document readers
+        run: npm ci --prefix packages/document-intelligence
       - name: Install backend dependencies
         run: npm ci --prefix backend
       - name: Install frontend dependencies

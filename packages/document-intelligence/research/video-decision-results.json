@@ -1,0 +1,3361 @@
+{
+  "summary": {
+    "controlled": {
+      "legacy": {
+        "count": 48,
+        "labeled": 24,
+        "correctStage": 18,
+        "wrongStage": 15,
+        "missedStage": 6,
+        "correctAbstention": 9,
+        "precision": 0.5455,
+        "recall": 0.75,
+        "coverage": 0.6875
+      },
+      "weighted-exact": {
+        "count": 48,
+        "labeled": 24,
+        "correctStage": 18,
+        "wrongStage": 0,
+        "missedStage": 6,
+        "correctAbstention": 24,
+        "precision": 1,
+        "recall": 0.75,
+        "coverage": 0.375
+      },
+      "weighted-char": {
+        "count": 48,
+        "labeled": 24,
+        "correctStage": 24,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 24,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 0.5
+      },
+      "weighted-char-temporal": {
+        "count": 48,
+        "labeled": 24,
+        "correctStage": 24,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 24,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 0.5
+      }
+    },
+    "heldOut": {
+      "legacy": {
+        "count": 30,
+        "labeled": 15,
+        "correctStage": 12,
+        "wrongStage": 11,
+        "missedStage": 3,
+        "correctAbstention": 4,
+        "precision": 0.5217,
+        "recall": 0.8,
+        "coverage": 0.7667
+      },
+      "weighted-exact": {
+        "count": 30,
+        "labeled": 15,
+        "correctStage": 12,
+        "wrongStage": 0,
+        "missedStage": 3,
+        "correctAbstention": 15,
+        "precision": 1,
+        "recall": 0.8,
+        "coverage": 0.4
+      },
+      "weighted-char": {
+        "count": 30,
+        "labeled": 15,
+        "correctStage": 15,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 15,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 0.5
+      },
+      "weighted-char-temporal": {
+        "count": 30,
+        "labeled": 15,
+        "correctStage": 15,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 15,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 0.5
+      }
+    },
+    "serial": {
+      "legacy": {
+        "count": 23,
+        "labeled": 12,
+        "correctStage": 12,
+        "wrongStage": 7,
+        "missedStage": 0,
+        "correctAbstention": 4,
+        "precision": 0.6316,
+        "recall": 1,
+        "coverage": 0.8261
+      },
+      "weighted-exact": {
+        "count": 23,
+        "labeled": 12,
+        "correctStage": 11,
+        "wrongStage": 0,
+        "missedStage": 1,
+        "correctAbstention": 11,
+        "precision": 1,
+        "recall": 0.9167,
+        "coverage": 0.4783
+      },
+      "weighted-char": {
+        "count": 23,
+        "labeled": 12,
+        "correctStage": 11,
+        "wrongStage": 0,
+        "missedStage": 1,
+        "correctAbstention": 11,
+        "precision": 1,
+        "recall": 0.9167,
+        "coverage": 0.4783
+      },
+      "weighted-char-temporal": {
+        "count": 23,
+        "labeled": 12,
+        "correctStage": 12,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 11,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 0.5217
+      }
+    },
+    "cardVideo": {
+      "legacy": {
+        "count": 2,
+        "labeled": 2,
+        "correctStage": 2,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 0,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 1
+      },
+      "weighted-exact": {
+        "count": 2,
+        "labeled": 2,
+        "correctStage": 2,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 0,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 1
+      },
+      "weighted-char": {
+        "count": 2,
+        "labeled": 2,
+        "correctStage": 2,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 0,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 1
+      },
+      "weighted-char-temporal": {
+        "count": 2,
+        "labeled": 2,
+        "correctStage": 2,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 0,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 1
+      }
+    },
+    "realOCR": {
+      "legacy": {
+        "count": 32,
+        "labeled": 32,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 32,
+        "correctAbstention": 0,
+        "precision": null,
+        "recall": 0,
+        "coverage": 0
+      },
+      "weighted-exact": {
+        "count": 32,
+        "labeled": 32,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 32,
+        "correctAbstention": 0,
+        "precision": null,
+        "recall": 0,
+        "coverage": 0
+      },
+      "weighted-char": {
+        "count": 32,
+        "labeled": 32,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 32,
+        "correctAbstention": 0,
+        "precision": null,
+        "recall": 0,
+        "coverage": 0
+      },
+      "weighted-char-temporal": {
+        "count": 32,
+        "labeled": 32,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 32,
+        "correctAbstention": 0,
+        "precision": null,
+        "recall": 0,
+        "coverage": 0
+      }
+    },
+    "archivedCaptions": {
+      "legacy": {
+        "count": 32,
+        "labeled": 32,
+        "correctStage": 16,
+        "wrongStage": 5,
+        "missedStage": 11,
+        "correctAbstention": 0,
+        "precision": 0.7619,
+        "recall": 0.5,
+        "coverage": 0.6563
+      },
+      "weighted-exact": {
+        "count": 32,
+        "labeled": 32,
+        "correctStage": 9,
+        "wrongStage": 1,
+        "missedStage": 22,
+        "correctAbstention": 0,
+        "precision": 0.9,
+        "recall": 0.2813,
+        "coverage": 0.3125
+      },
+      "weighted-char": {
+        "count": 32,
+        "labeled": 32,
+        "correctStage": 9,
+        "wrongStage": 1,
+        "missedStage": 22,
+        "correctAbstention": 0,
+        "precision": 0.9,
+        "recall": 0.2813,
+        "coverage": 0.3125
+      },
+      "weighted-char-temporal": {
+        "count": 32,
+        "labeled": 32,
+        "correctStage": 9,
+        "wrongStage": 1,
+        "missedStage": 22,
+        "correctAbstention": 0,
+        "precision": 0.9,
+        "recall": 0.2813,
+        "coverage": 0.3125
+      }
+    },
+    "archivedCaptionsAndOCR": {
+      "legacy": {
+        "count": 32,
+        "labeled": 32,
+        "correctStage": 16,
+        "wrongStage": 5,
+        "missedStage": 11,
+        "correctAbstention": 0,
+        "precision": 0.7619,
+        "recall": 0.5,
+        "coverage": 0.6563
+      },
+      "weighted-exact": {
+        "count": 32,
+        "labeled": 32,
+        "correctStage": 9,
+        "wrongStage": 1,
+        "missedStage": 22,
+        "correctAbstention": 0,
+        "precision": 0.9,
+        "recall": 0.2813,
+        "coverage": 0.3125
+      },
+      "weighted-char": {
+        "count": 32,
+        "labeled": 32,
+        "correctStage": 9,
+        "wrongStage": 1,
+        "missedStage": 22,
+        "correctAbstention": 0,
+        "precision": 0.9,
+        "recall": 0.2813,
+        "coverage": 0.3125
+      },
+      "weighted-char-temporal": {
+        "count": 32,
+        "labeled": 32,
+        "correctStage": 9,
+        "wrongStage": 1,
+        "missedStage": 22,
+        "correctAbstention": 0,
+        "precision": 0.9,
+        "recall": 0.2813,
+        "coverage": 0.3125
+      }
+    }
+  },
+  "breakdown": {
+    "controlled": {
+      "clean": {
+        "count": 6,
+        "labeled": 6,
+        "correctStage": 6,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 0,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 1
+      },
+      "caption": {
+        "count": 8,
+        "labeled": 8,
+        "correctStage": 8,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 0,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 1
+      },
+      "corrupt": {
+        "count": 6,
+        "labeled": 6,
+        "correctStage": 6,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 0,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 1
+      },
+      "fusion": {
+        "count": 4,
+        "labeled": 4,
+        "correctStage": 4,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 0,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 1
+      },
+      "simultaneous": {
+        "count": 4,
+        "labeled": 0,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 4,
+        "precision": null,
+        "recall": null,
+        "coverage": 0
+      },
+      "conflict": {
+        "count": 4,
+        "labeled": 0,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 4,
+        "precision": null,
+        "recall": null,
+        "coverage": 0
+      },
+      "negated": {
+        "count": 4,
+        "labeled": 0,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 4,
+        "precision": null,
+        "recall": null,
+        "coverage": 0
+      },
+      "planned": {
+        "count": 4,
+        "labeled": 0,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 4,
+        "precision": null,
+        "recall": null,
+        "coverage": 0
+      },
+      "insufficient": {
+        "count": 4,
+        "labeled": 0,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 4,
+        "precision": null,
+        "recall": null,
+        "coverage": 0
+      },
+      "unrelated": {
+        "count": 3,
+        "labeled": 0,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 3,
+        "precision": null,
+        "recall": null,
+        "coverage": 0
+      },
+      "contradiction": {
+        "count": 1,
+        "labeled": 0,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 1,
+        "precision": null,
+        "recall": null,
+        "coverage": 0
+      }
+    },
+    "heldOut": {
+      "clean": {
+        "count": 3,
+        "labeled": 3,
+        "correctStage": 3,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 0,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 1
+      },
+      "caption": {
+        "count": 6,
+        "labeled": 6,
+        "correctStage": 6,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 0,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 1
+      },
+      "corrupt": {
+        "count": 3,
+        "labeled": 3,
+        "correctStage": 3,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 0,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 1
+      },
+      "fusion": {
+        "count": 3,
+        "labeled": 3,
+        "correctStage": 3,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 0,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 1
+      },
+      "planned": {
+        "count": 3,
+        "labeled": 0,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 3,
+        "precision": null,
+        "recall": null,
+        "coverage": 0
+      },
+      "negated": {
+        "count": 3,
+        "labeled": 0,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 3,
+        "precision": null,
+        "recall": null,
+        "coverage": 0
+      },
+      "simultaneous": {
+        "count": 2,
+        "labeled": 0,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 2,
+        "precision": null,
+        "recall": null,
+        "coverage": 0
+      },
+      "conflict": {
+        "count": 3,
+        "labeled": 0,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 3,
+        "precision": null,
+        "recall": null,
+        "coverage": 0
+      },
+      "insufficient": {
+        "count": 2,
+        "labeled": 0,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 2,
+        "precision": null,
+        "recall": null,
+        "coverage": 0
+      },
+      "contradiction": {
+        "count": 1,
+        "labeled": 0,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 1,
+        "precision": null,
+        "recall": null,
+        "coverage": 0
+      },
+      "unrelated": {
+        "count": 1,
+        "labeled": 0,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 1,
+        "precision": null,
+        "recall": null,
+        "coverage": 0
+      }
+    },
+    "serial": {
+      "clear": {
+        "count": 7,
+        "labeled": 7,
+        "correctStage": 7,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 0,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 1
+      },
+      "continued": {
+        "count": 1,
+        "labeled": 1,
+        "correctStage": 1,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 0,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 1
+      },
+      "empty": {
+        "count": 1,
+        "labeled": 0,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 1,
+        "precision": null,
+        "recall": null,
+        "coverage": 0
+      },
+      "switch": {
+        "count": 1,
+        "labeled": 1,
+        "correctStage": 1,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 0,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 1
+      },
+      "shared": {
+        "count": 1,
+        "labeled": 0,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 1,
+        "precision": null,
+        "recall": null,
+        "coverage": 0
+      },
+      "out-of-order": {
+        "count": 2,
+        "labeled": 2,
+        "correctStage": 2,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 0,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 1
+      },
+      "backward": {
+        "count": 2,
+        "labeled": 0,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 2,
+        "precision": null,
+        "recall": null,
+        "coverage": 0
+      },
+      "forward": {
+        "count": 2,
+        "labeled": 0,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 2,
+        "precision": null,
+        "recall": null,
+        "coverage": 0
+      },
+      "negation": {
+        "count": 1,
+        "labeled": 0,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 1,
+        "precision": null,
+        "recall": null,
+        "coverage": 0
+      },
+      "simultaneous": {
+        "count": 1,
+        "labeled": 0,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 1,
+        "precision": null,
+        "recall": null,
+        "coverage": 0
+      },
+      "duplicate": {
+        "count": 1,
+        "labeled": 0,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 1,
+        "precision": null,
+        "recall": null,
+        "coverage": 0
+      },
+      "planned": {
+        "count": 1,
+        "labeled": 0,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 1,
+        "precision": null,
+        "recall": null,
+        "coverage": 0
+      },
+      "partial-current": {
+        "count": 1,
+        "labeled": 1,
+        "correctStage": 1,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 0,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 1
+      },
+      "same-time": {
+        "count": 1,
+        "labeled": 0,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 1,
+        "precision": null,
+        "recall": null,
+        "coverage": 0
+      }
+    },
+    "cardVideo": {
+      "real-decoding": {
+        "count": 2,
+        "labeled": 2,
+        "correctStage": 2,
+        "wrongStage": 0,
+        "missedStage": 0,
+        "correctAbstention": 0,
+        "precision": 1,
+        "recall": 1,
+        "coverage": 1
+      }
+    },
+    "realOCR": {
+      "real-house-construction": {
+        "count": 6,
+        "labeled": 6,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 6,
+        "correctAbstention": 0,
+        "precision": null,
+        "recall": 0,
+        "coverage": 0
+      },
+      "real-manufacturing": {
+        "count": 6,
+        "labeled": 6,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 6,
+        "correctAbstention": 0,
+        "precision": null,
+        "recall": 0,
+        "coverage": 0
+      },
+      "real-surgery": {
+        "count": 7,
+        "labeled": 7,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 7,
+        "correctAbstention": 0,
+        "precision": null,
+        "recall": 0,
+        "coverage": 0
+      },
+      "real-dancing": {
+        "count": 8,
+        "labeled": 8,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 8,
+        "correctAbstention": 0,
+        "precision": null,
+        "recall": 0,
+        "coverage": 0
+      },
+      "real-sport": {
+        "count": 5,
+        "labeled": 5,
+        "correctStage": 0,
+        "wrongStage": 0,
+        "missedStage": 5,
+        "correctAbstention": 0,
+        "precision": null,
+        "recall": 0,
+        "coverage": 0
+      }
+    },
+    "archivedCaptions": {
+      "real-house-construction": {
+        "count": 6,
+        "labeled": 6,
+        "correctStage": 2,
+        "wrongStage": 0,
+        "missedStage": 4,
+        "correctAbstention": 0,
+        "precision": 1,
+        "recall": 0.3333,
+        "coverage": 0.3333
+      },
+      "real-manufacturing": {
+        "count": 6,
+        "labeled": 6,
+        "correctStage": 2,
+        "wrongStage": 0,
+        "missedStage": 4,
+        "correctAbstention": 0,
+        "precision": 1,
+        "recall": 0.3333,
+        "coverage": 0.3333
+      },
+      "real-surgery": {
+        "count": 7,
+        "labeled": 7,
+        "correctStage": 2,
+        "wrongStage": 0,
+        "missedStage": 5,
+        "correctAbstention": 0,
+        "precision": 1,
+        "recall": 0.2857,
+        "coverage": 0.2857
+      },
+      "real-dancing": {
+        "count": 8,
+        "labeled": 8,
+        "correctStage": 3,
+        "wrongStage": 0,
+        "missedStage": 5,
+        "correctAbstention": 0,
+        "precision": 1,
+        "recall": 0.375,
+        "coverage": 0.375
+      },
+      "real-sport": {
+        "count": 5,
+        "labeled": 5,
+        "correctStage": 0,
+        "wrongStage": 1,
+        "missedStage": 4,
+        "correctAbstention": 0,
+        "precision": 0,
+        "recall": 0,
+        "coverage": 0.2
+      }
+    },
+    "archivedCaptionsAndOCR": {
+      "real-house-construction": {
+        "count": 6,
+        "labeled": 6,
+        "correctStage": 2,
+        "wrongStage": 0,
+        "missedStage": 4,
+        "correctAbstention": 0,
+        "precision": 1,
+        "recall": 0.3333,
+        "coverage": 0.3333
+      },
+      "real-manufacturing": {
+        "count": 6,
+        "labeled": 6,
+        "correctStage": 2,
+        "wrongStage": 0,
+        "missedStage": 4,
+        "correctAbstention": 0,
+        "precision": 1,
+        "recall": 0.3333,
+        "coverage": 0.3333
+      },
+      "real-surgery": {
+        "count": 7,
+        "labeled": 7,
+        "correctStage": 2,
+        "wrongStage": 0,
+        "missedStage": 5,
+        "correctAbstention": 0,
+        "precision": 1,
+        "recall": 0.2857,
+        "coverage": 0.2857
+      },
+      "real-dancing": {
+        "count": 8,
+        "labeled": 8,
+        "correctStage": 3,
+        "wrongStage": 0,
+        "missedStage": 5,
+        "correctAbstention": 0,
+        "precision": 1,
+        "recall": 0.375,
+        "coverage": 0.375
+      },
+      "real-sport": {
+        "count": 5,
+        "labeled": 5,
+        "correctStage": 0,
+        "wrongStage": 1,
+        "missedStage": 4,
+        "correctAbstention": 0,
+        "precision": 0,
+        "recall": 0,
+        "coverage": 0.2
+      }
+    }
+  },
+  "metadata": {
+    "ocr": "tesseract 5.5.3",
+    "frameHashes": [
+      "d5dad33a7b0ddb102a40e9b4059e72ef795f9fe22d3d33a8d32caa30d42d8ba3",
+      "480e9c9efc2630bbc99d2fb24e0fdf1cfe78805252cd209091182513741867c6",
+      "177366f365bac055d28a0bf9e3582977bf022e96b224f6020bbe9764381b9ef0",
+      "4b337174948be7b0071ad7705c86bddbfa305703dec055b2e68f5a4152fcf6cb",
+      "4be2f273d6aa769eee82a8d8c23d04e5eb3163bcecc69a202ebe62010a0822b7",
+      "3182b31df94d8adff3dfdd82ec4b41adb992bce35a1623d16156fe57c74bfa52",
+      "95c98c5dfae4b47aa77454e8b7e6f8f5ec847d075c48c739692342909ef7273c",
+      "5ea04d9d19971d114d19bbeb37e3edf22c368adaf28e85adc8364be325376312",
+      "49b3321bad22e76289617e68b72cdd3705fd69e815c715fb5a765cad9404e7ba",
+      "bc2ddc31a84aa5559bfeab3f5bbb0b4632c203e58931d657042aa577c355bcb0",
+      "bd18852a1a57f5ccd704109422f40d3a4ebbe09aeb318b2360cb11ab420e4a86",
+      "f6dc2543e9d34fbdd03b556332840181e9ee2d6557a06e688fb7d34b5569e271",
+      "dbb0c2b794f86c5e65d738328034fc942c0d4a3eb85e581166bf9e253d22bc35",
+      "69dbc059e49d813fab906b89d53ee8afce6e2454a4e6af1e9db7631ae8b56411",
+      "a4686d9887402cde2e6c60aaecaf6153edecda28d4b9b9270e1593d5983f3a08",
+      "26725a81f6b39689933e12d719d37bb7f5701ec0e9a5b39cb516633b3d9c7678",
+      "85e690f93a303533a23f8946e779bbea9a47a41f328c0a3a11a458256a7149be",
+      "bbda91460b29e9654bf7c551dae91a61caa86c1a04d29ebef4e8cdc9b8ef5e9a",
+      "cbc3716b5104e5251108598386e6eb6f7b4dfe4c33e80834a7d77446c1b7a196",
+      "964b01c6db3023b9cba007f2d1fbe7f8c8f98fe88a5266b6f275c239cd1c5a8f",
+      "3211e34c8e68e7b5713a37bfcf0d3932ef829067b2dc842a3495e430bdaec2b9",
+      "86dd05db589e93ec5eb6c4186edf95c2096927cc854ea7b11d5d282a84ea70ce",
+      "9db306bf4b867eee8b949234d2c1da30facd883e80a5601d87ff298e9293ca61",
+      "5f551bfb1c064a54fb82c016634f97999c5c9cf285dfea7f18da0a4207759db2",
+      "d0ae2d0efc4eec0e82966e2dc331543bd66156909dc757f867d84c2834c6a186",
+      "3a60cd1e7d81dacb06ec18856b85dc5857b85f32b235f466b399fc2bcdf1e945",
+      "164dbea4afba5c4f132bed45ff3f5a58564dfc9848981888852b94605768eca2",
+      "f6bd442e18034e0928a718c49fa263c0dedd757bd3ceee703bed9e0b5711bfed",
+      "713eb405fdc18fc786a10a6f59e52633ba335ea18e35a4c0f9f3864c7b211128",
+      "48ca989301377f48ccd3bbc95c456777c0bdb5fae928a59e5d562869f1467825",
+      "45a80cddd0de706e231372a428d2dede9bc897769f98cba4a03ae9c23543b6ae",
+      "f0ada9d0acd0306aa42d0ab76296a3121b4c717fcfca30ca9aab26cc6a867c00"
+    ],
+    "captionSource": "gpt-6-astra",
+    "captionContext": "Chronological cases in all five real videos. Every model receives the exact same SHA256-verified frozen JPEGs and displayed timestamps through the production API, same guides, system prompt and low reasoning effort where supported. No expected answers/IDs passed to the model. Independent visual review is distinct from strict stage ID and lexical concept recall. Single observations do not establish sustained completion."
+  },
+  "latency": {
+    "environment": "v24.18.0 darwin arm64",
+    "stages": 100,
+    "coldN": 24,
+    "warmN": 200,
+    "cold": {
+      "medianMs": 1.447,
+      "p95Ms": 3.136
+    },
+    "warm": {
+      "medianMs": 0.573,
+      "p95Ms": 1.655
+    },
+    "legacy": {
+      "medianMs": 0.363,
+      "p95Ms": 0.668
+    }
+  },
+  "cases": [
+    {
+      "group": "controlled",
+      "id": "bindery/fold-card",
+      "tag": "clean",
+      "expected": 1,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": 1,
+        "weighted-char": 1,
+        "weighted-char-temporal": 1
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "bindery/punch-caption",
+      "tag": "caption",
+      "expected": 2,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": 2,
+        "weighted-char": 2,
+        "weighted-char-temporal": 2
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "bindery/sew-ocr",
+      "tag": "corrupt",
+      "expected": 3,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": 3,
+        "weighted-char-temporal": 3
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "bindery/split-modalities",
+      "tag": "fusion",
+      "expected": 1,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": 1,
+        "weighted-char": 1,
+        "weighted-char-temporal": 1
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "bindery/punch-permuted",
+      "tag": "clean",
+      "expected": 2,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": 2,
+        "weighted-char": 2,
+        "weighted-char-temporal": 2
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "bindery/sew-action",
+      "tag": "caption",
+      "expected": 3,
+      "predicted": {
+        "legacy": 3,
+        "weighted-exact": 3,
+        "weighted-char": 3,
+        "weighted-char-temporal": 3
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "bindery/same-instant",
+      "tag": "simultaneous",
+      "expected": null,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "bindery/cross-source",
+      "tag": "conflict",
+      "expected": null,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "bindery/denied",
+      "tag": "negated",
+      "expected": null,
+      "predicted": {
+        "legacy": 3,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "bindery/announcement",
+      "tag": "planned",
+      "expected": null,
+      "predicted": {
+        "legacy": 3,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "bindery/spine-alone",
+      "tag": "insufficient",
+      "expected": null,
+      "predicted": {
+        "legacy": 3,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "bindery/none",
+      "tag": "unrelated",
+      "expected": null,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "kitchen-scale/scale",
+      "tag": "caption",
+      "expected": 1,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": 1,
+        "weighted-char": 1,
+        "weighted-char-temporal": 1
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "kitchen-scale/batter",
+      "tag": "clean",
+      "expected": 2,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": 2,
+        "weighted-char": 2,
+        "weighted-char-temporal": 2
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "kitchen-scale/glaze-scan",
+      "tag": "corrupt",
+      "expected": 3,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": 3,
+        "weighted-char-temporal": 3
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "kitchen-scale/independent",
+      "tag": "fusion",
+      "expected": 1,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": 1,
+        "weighted-char": 1,
+        "weighted-char-temporal": 1
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "kitchen-scale/whisking",
+      "tag": "caption",
+      "expected": 2,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": 2,
+        "weighted-char": 2,
+        "weighted-char-temporal": 2
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "kitchen-scale/amber",
+      "tag": "clean",
+      "expected": 3,
+      "predicted": {
+        "legacy": 3,
+        "weighted-exact": 3,
+        "weighted-char": 3,
+        "weighted-char-temporal": 3
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "kitchen-scale/two-now",
+      "tag": "simultaneous",
+      "expected": null,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "kitchen-scale/mismatch",
+      "tag": "conflict",
+      "expected": null,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "kitchen-scale/negative",
+      "tag": "negated",
+      "expected": null,
+      "predicted": {
+        "legacy": 3,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "kitchen-scale/future",
+      "tag": "planned",
+      "expected": null,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "kitchen-scale/generic",
+      "tag": "insufficient",
+      "expected": null,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "kitchen-scale/empty",
+      "tag": "unrelated",
+      "expected": null,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "print-room/cyan",
+      "tag": "clean",
+      "expected": 1,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": 1,
+        "weighted-char": 1,
+        "weighted-char-temporal": 1
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "print-room/magenta",
+      "tag": "caption",
+      "expected": 2,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": 2,
+        "weighted-char": 2,
+        "weighted-char-temporal": 2
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "print-room/grid-scan",
+      "tag": "corrupt",
+      "expected": 3,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": 3,
+        "weighted-char-temporal": 3
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "print-room/cross-confirm",
+      "tag": "fusion",
+      "expected": 2,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": 2,
+        "weighted-char": 2,
+        "weighted-char-temporal": 2
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "print-room/cyan-scan",
+      "tag": "corrupt",
+      "expected": 1,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": 1,
+        "weighted-char-temporal": 1
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "print-room/sheet",
+      "tag": "caption",
+      "expected": 3,
+      "predicted": {
+        "legacy": 3,
+        "weighted-exact": 3,
+        "weighted-char": 3,
+        "weighted-char-temporal": 3
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "print-room/both-bays",
+      "tag": "simultaneous",
+      "expected": null,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "print-room/two-channels",
+      "tag": "conflict",
+      "expected": null,
+      "predicted": {
+        "legacy": 3,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "print-room/wrong-code",
+      "tag": "contradiction",
+      "expected": null,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "print-room/denied-cartridge",
+      "tag": "negated",
+      "expected": null,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "print-room/general-bay",
+      "tag": "insufficient",
+      "expected": null,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "print-room/previous",
+      "tag": "planned",
+      "expected": null,
+      "predicted": {
+        "legacy": 3,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "greenhouse/peat",
+      "tag": "caption",
+      "expected": 1,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": 1,
+        "weighted-char": 1,
+        "weighted-char-temporal": 1
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "greenhouse/basil-card",
+      "tag": "clean",
+      "expected": 2,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": 2,
+        "weighted-char": 2,
+        "weighted-char-temporal": 2
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "greenhouse/mist-ocr",
+      "tag": "corrupt",
+      "expected": 3,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": 3,
+        "weighted-char-temporal": 3
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "greenhouse/shared-confirmation",
+      "tag": "fusion",
+      "expected": 3,
+      "predicted": {
+        "legacy": 3,
+        "weighted-exact": 3,
+        "weighted-char": 3,
+        "weighted-char-temporal": 3
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "greenhouse/peat-ocr",
+      "tag": "corrupt",
+      "expected": 1,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": 1,
+        "weighted-char-temporal": 1
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "greenhouse/basil-seek",
+      "tag": "caption",
+      "expected": 2,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": 2,
+        "weighted-char": 2,
+        "weighted-char-temporal": 2
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "greenhouse/two-captions",
+      "tag": "simultaneous",
+      "expected": null,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "greenhouse/crossed",
+      "tag": "conflict",
+      "expected": null,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "greenhouse/negative",
+      "tag": "negated",
+      "expected": null,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "greenhouse/waiting",
+      "tag": "planned",
+      "expected": null,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "greenhouse/plug-only",
+      "tag": "insufficient",
+      "expected": null,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "controlled",
+      "id": "greenhouse/irrelevant",
+      "tag": "unrelated",
+      "expected": null,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "darkroom/01",
+      "tag": "clean",
+      "expected": 1,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": 1,
+        "weighted-char": 1,
+        "weighted-char-temporal": 1
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "darkroom/02",
+      "tag": "caption",
+      "expected": 2,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": 2,
+        "weighted-char": 2,
+        "weighted-char-temporal": 2
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "darkroom/03",
+      "tag": "corrupt",
+      "expected": 3,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": 3,
+        "weighted-char-temporal": 3
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "darkroom/04",
+      "tag": "fusion",
+      "expected": 2,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": 2,
+        "weighted-char": 2,
+        "weighted-char-temporal": 2
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "darkroom/05",
+      "tag": "caption",
+      "expected": 1,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": 1,
+        "weighted-char": 1,
+        "weighted-char-temporal": 1
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "darkroom/06",
+      "tag": "planned",
+      "expected": null,
+      "predicted": {
+        "legacy": 3,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "darkroom/07",
+      "tag": "negated",
+      "expected": null,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "darkroom/08",
+      "tag": "simultaneous",
+      "expected": null,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "darkroom/09",
+      "tag": "conflict",
+      "expected": null,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "darkroom/10",
+      "tag": "insufficient",
+      "expected": null,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "bicycle-hub/01",
+      "tag": "clean",
+      "expected": 2,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": 2,
+        "weighted-char": 2,
+        "weighted-char-temporal": 2
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "bicycle-hub/02",
+      "tag": "caption",
+      "expected": 3,
+      "predicted": {
+        "legacy": 3,
+        "weighted-exact": 3,
+        "weighted-char": 3,
+        "weighted-char-temporal": 3
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "bicycle-hub/03",
+      "tag": "corrupt",
+      "expected": 1,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": 1,
+        "weighted-char-temporal": 1
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "bicycle-hub/04",
+      "tag": "fusion",
+      "expected": 3,
+      "predicted": {
+        "legacy": 3,
+        "weighted-exact": 3,
+        "weighted-char": 3,
+        "weighted-char-temporal": 3
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "bicycle-hub/05",
+      "tag": "caption",
+      "expected": 1,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": 1,
+        "weighted-char": 1,
+        "weighted-char-temporal": 1
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "bicycle-hub/06",
+      "tag": "contradiction",
+      "expected": null,
+      "predicted": {
+        "legacy": 3,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "bicycle-hub/07",
+      "tag": "planned",
+      "expected": null,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "bicycle-hub/08",
+      "tag": "negated",
+      "expected": null,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "bicycle-hub/09",
+      "tag": "conflict",
+      "expected": null,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "bicycle-hub/10",
+      "tag": "unrelated",
+      "expected": null,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "weaving/01",
+      "tag": "clean",
+      "expected": 3,
+      "predicted": {
+        "legacy": 3,
+        "weighted-exact": 3,
+        "weighted-char": 3,
+        "weighted-char-temporal": 3
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "weaving/02",
+      "tag": "caption",
+      "expected": 2,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": 2,
+        "weighted-char": 2,
+        "weighted-char-temporal": 2
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "weaving/03",
+      "tag": "corrupt",
+      "expected": 1,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": 1,
+        "weighted-char-temporal": 1
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "weaving/04",
+      "tag": "fusion",
+      "expected": 1,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": 1,
+        "weighted-char": 1,
+        "weighted-char-temporal": 1
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "weaving/05",
+      "tag": "caption",
+      "expected": 3,
+      "predicted": {
+        "legacy": 3,
+        "weighted-exact": 3,
+        "weighted-char": 3,
+        "weighted-char-temporal": 3
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "weaving/06",
+      "tag": "planned",
+      "expected": null,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "weaving/07",
+      "tag": "negated",
+      "expected": null,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "weaving/08",
+      "tag": "simultaneous",
+      "expected": null,
+      "predicted": {
+        "legacy": 3,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "weaving/09",
+      "tag": "conflict",
+      "expected": null,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "heldOut",
+      "id": "weaving/10",
+      "tag": "insufficient",
+      "expected": null,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "serial",
+      "id": "normal/first",
+      "tag": "clear",
+      "expected": 1,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": 1,
+        "weighted-char": 1,
+        "weighted-char-temporal": 1
+      }
+    },
+    {
+      "group": "serial",
+      "id": "normal/repeated",
+      "tag": "continued",
+      "expected": 1,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": 1,
+        "weighted-char": 1,
+        "weighted-char-temporal": 1
+      }
+    },
+    {
+      "group": "serial",
+      "id": "normal/blank",
+      "tag": "empty",
+      "expected": null,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "serial",
+      "id": "normal/next",
+      "tag": "switch",
+      "expected": 2,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": 2,
+        "weighted-char": 2,
+        "weighted-char-temporal": 2
+      }
+    },
+    {
+      "group": "serial",
+      "id": "normal/common-object",
+      "tag": "shared",
+      "expected": null,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "serial",
+      "id": "normal/end",
+      "tag": "clear",
+      "expected": 2,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": 2,
+        "weighted-char": 2,
+        "weighted-char-temporal": 2
+      }
+    },
+    {
+      "group": "serial",
+      "id": "seeks/unconfirmed",
+      "tag": "out-of-order",
+      "expected": 2,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": 2,
+        "weighted-char": 2,
+        "weighted-char-temporal": 2
+      }
+    },
+    {
+      "group": "serial",
+      "id": "seeks/rewind-vague",
+      "tag": "backward",
+      "expected": null,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "serial",
+      "id": "seeks/rewind-first",
+      "tag": "clear",
+      "expected": 1,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": 1,
+        "weighted-char": 1,
+        "weighted-char-temporal": 1
+      }
+    },
+    {
+      "group": "serial",
+      "id": "seeks/long-forward",
+      "tag": "forward",
+      "expected": null,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "serial",
+      "id": "seeks/fresh-green",
+      "tag": "out-of-order",
+      "expected": 2,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": 2,
+        "weighted-char": 2,
+        "weighted-char-temporal": 2
+      }
+    },
+    {
+      "group": "serial",
+      "id": "seeks/same-time-denial",
+      "tag": "negation",
+      "expected": null,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "serial",
+      "id": "overlap/strong",
+      "tag": "clear",
+      "expected": 1,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": 1,
+        "weighted-char": 1,
+        "weighted-char-temporal": 1
+      }
+    },
+    {
+      "group": "serial",
+      "id": "overlap/two-views",
+      "tag": "simultaneous",
+      "expected": null,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "serial",
+      "id": "overlap/same-word",
+      "tag": "duplicate",
+      "expected": null,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "serial",
+      "id": "overlap/next-frame",
+      "tag": "planned",
+      "expected": null,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "serial",
+      "id": "hysteresis/initial",
+      "tag": "clear",
+      "expected": 1,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": 1,
+        "weighted-char": 1,
+        "weighted-char-temporal": 1
+      }
+    },
+    {
+      "group": "serial",
+      "id": "hysteresis/partial",
+      "tag": "partial-current",
+      "expected": 1,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": 1
+      }
+    },
+    {
+      "group": "serial",
+      "id": "hysteresis/repeat-time",
+      "tag": "same-time",
+      "expected": null,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "serial",
+      "id": "hysteresis/reset",
+      "tag": "clear",
+      "expected": 1,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": 1,
+        "weighted-char": 1,
+        "weighted-char-temporal": 1
+      }
+    },
+    {
+      "group": "serial",
+      "id": "hysteresis/backward-partial",
+      "tag": "backward",
+      "expected": null,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "serial",
+      "id": "hysteresis/new-start",
+      "tag": "clear",
+      "expected": 1,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": 1,
+        "weighted-char": 1,
+        "weighted-char-temporal": 1
+      }
+    },
+    {
+      "group": "serial",
+      "id": "hysteresis/far-partial",
+      "tag": "forward",
+      "expected": null,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "cardVideo",
+      "id": "station-1",
+      "tag": "real-decoding",
+      "expected": 1,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": 1,
+        "weighted-char": 1,
+        "weighted-char-temporal": 1
+      }
+    },
+    {
+      "group": "cardVideo",
+      "id": "station-2",
+      "tag": "real-decoding",
+      "expected": 2,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": 2,
+        "weighted-char": 2,
+        "weighted-char-temporal": 2
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-house-construction-stage-1",
+      "tag": "real-house-construction",
+      "expected": 1,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-house-construction-stage-1",
+      "tag": "real-house-construction",
+      "expected": 1,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-house-construction-stage-1",
+      "tag": "real-house-construction",
+      "expected": 1,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-house-construction-stage-2",
+      "tag": "real-house-construction",
+      "expected": 2,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-house-construction-stage-2",
+      "tag": "real-house-construction",
+      "expected": 2,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": 2,
+        "weighted-char": 2,
+        "weighted-char-temporal": 2
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-house-construction-stage-2",
+      "tag": "real-house-construction",
+      "expected": 2,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": 2,
+        "weighted-char": 2,
+        "weighted-char-temporal": 2
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-house-construction-stage-3",
+      "tag": "real-house-construction",
+      "expected": 3,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-house-construction-stage-3",
+      "tag": "real-house-construction",
+      "expected": 3,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-house-construction-stage-3",
+      "tag": "real-house-construction",
+      "expected": 3,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-house-construction-stage-4",
+      "tag": "real-house-construction",
+      "expected": 4,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-house-construction-stage-4",
+      "tag": "real-house-construction",
+      "expected": 4,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-house-construction-stage-4",
+      "tag": "real-house-construction",
+      "expected": 4,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-house-construction-stage-5",
+      "tag": "real-house-construction",
+      "expected": 5,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-house-construction-stage-5",
+      "tag": "real-house-construction",
+      "expected": 5,
+      "predicted": {
+        "legacy": 5,
+        "weighted-exact": 5,
+        "weighted-char": 5,
+        "weighted-char-temporal": 5
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-house-construction-stage-5",
+      "tag": "real-house-construction",
+      "expected": 5,
+      "predicted": {
+        "legacy": 5,
+        "weighted-exact": 5,
+        "weighted-char": 5,
+        "weighted-char-temporal": 5
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-house-construction-stage-6",
+      "tag": "real-house-construction",
+      "expected": 6,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-house-construction-stage-6",
+      "tag": "real-house-construction",
+      "expected": 6,
+      "predicted": {
+        "legacy": 6,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-house-construction-stage-6",
+      "tag": "real-house-construction",
+      "expected": 6,
+      "predicted": {
+        "legacy": 6,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-manufacturing-stage-1",
+      "tag": "real-manufacturing",
+      "expected": 1,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-manufacturing-stage-1",
+      "tag": "real-manufacturing",
+      "expected": 1,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-manufacturing-stage-1",
+      "tag": "real-manufacturing",
+      "expected": 1,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-manufacturing-stage-2",
+      "tag": "real-manufacturing",
+      "expected": 2,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-manufacturing-stage-2",
+      "tag": "real-manufacturing",
+      "expected": 2,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-manufacturing-stage-2",
+      "tag": "real-manufacturing",
+      "expected": 2,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-manufacturing-stage-3",
+      "tag": "real-manufacturing",
+      "expected": 3,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-manufacturing-stage-3",
+      "tag": "real-manufacturing",
+      "expected": 3,
+      "predicted": {
+        "legacy": 3,
+        "weighted-exact": 3,
+        "weighted-char": 3,
+        "weighted-char-temporal": 3
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-manufacturing-stage-3",
+      "tag": "real-manufacturing",
+      "expected": 3,
+      "predicted": {
+        "legacy": 3,
+        "weighted-exact": 3,
+        "weighted-char": 3,
+        "weighted-char-temporal": 3
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-manufacturing-stage-4",
+      "tag": "real-manufacturing",
+      "expected": 4,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-manufacturing-stage-4",
+      "tag": "real-manufacturing",
+      "expected": 4,
+      "predicted": {
+        "legacy": 4,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-manufacturing-stage-4",
+      "tag": "real-manufacturing",
+      "expected": 4,
+      "predicted": {
+        "legacy": 4,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-manufacturing-stage-5",
+      "tag": "real-manufacturing",
+      "expected": 5,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-manufacturing-stage-5",
+      "tag": "real-manufacturing",
+      "expected": 5,
+      "predicted": {
+        "legacy": 5,
+        "weighted-exact": 5,
+        "weighted-char": 5,
+        "weighted-char-temporal": 5
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-manufacturing-stage-5",
+      "tag": "real-manufacturing",
+      "expected": 5,
+      "predicted": {
+        "legacy": 5,
+        "weighted-exact": 5,
+        "weighted-char": 5,
+        "weighted-char-temporal": 5
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-manufacturing-stage-6",
+      "tag": "real-manufacturing",
+      "expected": 6,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-manufacturing-stage-6",
+      "tag": "real-manufacturing",
+      "expected": 6,
+      "predicted": {
+        "legacy": 6,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-manufacturing-stage-6",
+      "tag": "real-manufacturing",
+      "expected": 6,
+      "predicted": {
+        "legacy": 6,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-surgery-stage-1",
+      "tag": "real-surgery",
+      "expected": 1,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-surgery-stage-1",
+      "tag": "real-surgery",
+      "expected": 1,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-surgery-stage-1",
+      "tag": "real-surgery",
+      "expected": 1,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-surgery-stage-2",
+      "tag": "real-surgery",
+      "expected": 2,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-surgery-stage-2",
+      "tag": "real-surgery",
+      "expected": 2,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": 2,
+        "weighted-char": 2,
+        "weighted-char-temporal": 2
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-surgery-stage-2",
+      "tag": "real-surgery",
+      "expected": 2,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": 2,
+        "weighted-char": 2,
+        "weighted-char-temporal": 2
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-surgery-stage-3",
+      "tag": "real-surgery",
+      "expected": 3,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-surgery-stage-3",
+      "tag": "real-surgery",
+      "expected": 3,
+      "predicted": {
+        "legacy": 5,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-surgery-stage-3",
+      "tag": "real-surgery",
+      "expected": 3,
+      "predicted": {
+        "legacy": 5,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-surgery-stage-4",
+      "tag": "real-surgery",
+      "expected": 4,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-surgery-stage-4",
+      "tag": "real-surgery",
+      "expected": 4,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-surgery-stage-4",
+      "tag": "real-surgery",
+      "expected": 4,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-surgery-stage-5",
+      "tag": "real-surgery",
+      "expected": 5,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-surgery-stage-5",
+      "tag": "real-surgery",
+      "expected": 5,
+      "predicted": {
+        "legacy": 5,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-surgery-stage-5",
+      "tag": "real-surgery",
+      "expected": 5,
+      "predicted": {
+        "legacy": 5,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-surgery-stage-6",
+      "tag": "real-surgery",
+      "expected": 6,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-surgery-stage-6",
+      "tag": "real-surgery",
+      "expected": 6,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": 6,
+        "weighted-char": 6,
+        "weighted-char-temporal": 6
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-surgery-stage-6",
+      "tag": "real-surgery",
+      "expected": 6,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": 6,
+        "weighted-char": 6,
+        "weighted-char-temporal": 6
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-surgery-stage-7",
+      "tag": "real-surgery",
+      "expected": 7,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-surgery-stage-7",
+      "tag": "real-surgery",
+      "expected": 7,
+      "predicted": {
+        "legacy": 7,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-surgery-stage-7",
+      "tag": "real-surgery",
+      "expected": 7,
+      "predicted": {
+        "legacy": 7,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-dancing-stage-1",
+      "tag": "real-dancing",
+      "expected": 1,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-dancing-stage-1",
+      "tag": "real-dancing",
+      "expected": 1,
+      "predicted": {
+        "legacy": 7,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-dancing-stage-1",
+      "tag": "real-dancing",
+      "expected": 1,
+      "predicted": {
+        "legacy": 7,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-dancing-stage-2",
+      "tag": "real-dancing",
+      "expected": 2,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-dancing-stage-2",
+      "tag": "real-dancing",
+      "expected": 2,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": 2,
+        "weighted-char": 2,
+        "weighted-char-temporal": 2
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-dancing-stage-2",
+      "tag": "real-dancing",
+      "expected": 2,
+      "predicted": {
+        "legacy": 2,
+        "weighted-exact": 2,
+        "weighted-char": 2,
+        "weighted-char-temporal": 2
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-dancing-stage-3",
+      "tag": "real-dancing",
+      "expected": 3,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-dancing-stage-3",
+      "tag": "real-dancing",
+      "expected": 3,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-dancing-stage-3",
+      "tag": "real-dancing",
+      "expected": 3,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-dancing-stage-4",
+      "tag": "real-dancing",
+      "expected": 4,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-dancing-stage-4",
+      "tag": "real-dancing",
+      "expected": 4,
+      "predicted": {
+        "legacy": 4,
+        "weighted-exact": 4,
+        "weighted-char": 4,
+        "weighted-char-temporal": 4
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-dancing-stage-4",
+      "tag": "real-dancing",
+      "expected": 4,
+      "predicted": {
+        "legacy": 4,
+        "weighted-exact": 4,
+        "weighted-char": 4,
+        "weighted-char-temporal": 4
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-dancing-stage-5",
+      "tag": "real-dancing",
+      "expected": 5,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-dancing-stage-5",
+      "tag": "real-dancing",
+      "expected": 5,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-dancing-stage-5",
+      "tag": "real-dancing",
+      "expected": 5,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-dancing-stage-6",
+      "tag": "real-dancing",
+      "expected": 6,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-dancing-stage-6",
+      "tag": "real-dancing",
+      "expected": 6,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-dancing-stage-6",
+      "tag": "real-dancing",
+      "expected": 6,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-dancing-stage-7",
+      "tag": "real-dancing",
+      "expected": 7,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-dancing-stage-7",
+      "tag": "real-dancing",
+      "expected": 7,
+      "predicted": {
+        "legacy": 7,
+        "weighted-exact": 7,
+        "weighted-char": 7,
+        "weighted-char-temporal": 7
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-dancing-stage-7",
+      "tag": "real-dancing",
+      "expected": 7,
+      "predicted": {
+        "legacy": 7,
+        "weighted-exact": 7,
+        "weighted-char": 7,
+        "weighted-char-temporal": 7
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-dancing-stage-8",
+      "tag": "real-dancing",
+      "expected": 8,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-dancing-stage-8",
+      "tag": "real-dancing",
+      "expected": 8,
+      "predicted": {
+        "legacy": 8,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-dancing-stage-8",
+      "tag": "real-dancing",
+      "expected": 8,
+      "predicted": {
+        "legacy": 8,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-sport-stage-1",
+      "tag": "real-sport",
+      "expected": 1,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-sport-stage-1",
+      "tag": "real-sport",
+      "expected": 1,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-sport-stage-1",
+      "tag": "real-sport",
+      "expected": 1,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-sport-stage-2",
+      "tag": "real-sport",
+      "expected": 2,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-sport-stage-2",
+      "tag": "real-sport",
+      "expected": 2,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": 1,
+        "weighted-char": 1,
+        "weighted-char-temporal": 1
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-sport-stage-2",
+      "tag": "real-sport",
+      "expected": 2,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": 1,
+        "weighted-char": 1,
+        "weighted-char-temporal": 1
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-sport-stage-3",
+      "tag": "real-sport",
+      "expected": 3,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-sport-stage-3",
+      "tag": "real-sport",
+      "expected": 3,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-sport-stage-3",
+      "tag": "real-sport",
+      "expected": 3,
+      "predicted": {
+        "legacy": 1,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-sport-stage-4",
+      "tag": "real-sport",
+      "expected": 4,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-sport-stage-4",
+      "tag": "real-sport",
+      "expected": 4,
+      "predicted": {
+        "legacy": 4,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-sport-stage-4",
+      "tag": "real-sport",
+      "expected": 4,
+      "predicted": {
+        "legacy": 4,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "realOCR",
+      "id": "real-sport-stage-5",
+      "tag": "real-sport",
+      "expected": 5,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptions",
+      "id": "real-sport-stage-5",
+      "tag": "real-sport",
+      "expected": 5,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    },
+    {
+      "group": "archivedCaptionsAndOCR",
+      "id": "real-sport-stage-5",
+      "tag": "real-sport",
+      "expected": 5,
+      "predicted": {
+        "legacy": null,
+        "weighted-exact": null,
+        "weighted-char": null,
+        "weighted-char-temporal": null
+      }
+    }
+  ]
+}

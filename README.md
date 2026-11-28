@@ -33,6 +33,12 @@ For development, run `npm run dev` in `backend` and `frontend` in separate termi
 
 Provider keys remain in the ignored `backend/.env`; they are never sent to the browser. Existing local provider configuration was reused for this installation. Demo mode provides the interface without AI calls and cannot fabricate visual completion. Remote AI services receive the selected frames and reference context when analysis is enabled.
 
+## On-device document guides
+
+Choose **Add documents** or **Scan pages** in setup or the sources drawer to combine instructions, Office files, PDFs, scans, handwriting and process diagrams. **Try packing example** opens two workcards and a four-second recording. **Review document guide** opens the source evidence and stage logic alongside a video or camera. The import history shows extracted stages. The source inspector links fields to their original values. Document parsing, handwriting recognition, frame matching and optional visual generation all run in the browser. The separate server-analysis option supports existing provider-based sessions. [Library, setup, examples and training](packages/document-intelligence/README.md) · [Research and validation](packages/document-intelligence/research/README.md)
+
+[Production browser release and rollback](deployment/oracle/DOCUMENT_BROWSER.md) · [Photographed paper evaluation and reproduction](packages/document-intelligence/research/real-paper.md) · [Versioned release and test photos](https://github.com/daniil-777/universal-ai-proctor/releases/tag/v1.2.0-document-intelligence-20261128)
+
 ## Use
 
 Choose **Use Leica guidance** to load the original six-checkpoint M10 observation guide. Watch the official film and ask text or voice questions against the guide. **Voice answers** speaks typed replies; **Listen** supports questions beginning with “Hey” or “Hi” in supported browsers. The guide describes broad activities, not verified film timestamps or Leica work instructions. Automatic visual checks require a source you have permission to process. Text questions alone do not confirm stages.

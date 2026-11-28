@@ -1,0 +1,41 @@
+@page {size:A4; margin:0}
+* {box-sizing:border-box}
+body {margin:0; color:#172d35; background:white; font:11pt/1.44 "Helvetica Neue",Arial,sans-serif; font-variant-numeric:tabular-nums}
+.sheet {position:relative; width:210mm; height:297mm; padding:16mm 17mm 17mm; break-after:page; background:#fff}
+.sheet:last-child {break-after:auto}
+header,footer {display:flex; justify-content:space-between; align-items:center; font-size:8.5pt; letter-spacing:.035em}
+header {padding-bottom:3mm; border-bottom:1px solid #4b786e; margin-bottom:10mm; color:#294e48}
+header b {font-size:9pt}
+footer {position:absolute; bottom:9mm; left:17mm; right:17mm; padding-top:2.5mm; border-top:1px solid #c9d5d1; color:#50666b; font-size:8pt}
+h1,h2,h3,p,figure,table {margin:0}
+h1,h2 {font-family:Georgia,serif; font-weight:500; letter-spacing:-.035em; line-height:1.04; color:#122e35}
+h1 {font-size:41pt; max-width:165mm; margin:4mm 0 5mm}
+h2 {font-size:30pt; margin-bottom:4.5mm}
+h3 {font-size:13.2pt; margin:5mm 0 1.5mm; letter-spacing:-.015em}
+p {margin:0 0 3mm}
+.lede {font-size:13.1pt; color:#37545b; line-height:1.38; margin:0 0 5mm}
+.kicker {color:#146657; text-transform:uppercase; font-weight:650; letter-spacing:.11em; font-size:8.2pt; margin:0 0 2.5mm}
+.stats {display:grid; grid-template-columns:repeat(3,1fr); gap:4mm; margin:6mm 0}
+.stat {padding:3mm 0; border-top:2px solid #34786a}
+.stat b {display:block; margin-bottom:1mm; font:500 23pt Georgia,serif; color:#185b51}
+.stat span,figcaption,.note {font-size:9.3pt; line-height:1.35; color:#475f64}
+figure {margin:4mm 0}
+figure img {display:block; width:100%; border:1px solid #cad7d2; border-radius:1.4mm}
+figcaption {margin-top:2mm}
+.hero {max-width:100%; height:88mm; object-fit:contain; background:#f6f5f0}
+.aside {border-left:2.2mm solid #80a798; background:#edf4ef; padding:3.5mm 4mm; margin:4mm 0}
+.aside p:last-child {margin-bottom:0}
+table {width:100%; border-collapse:collapse; font-size:10pt; line-height:1.33; margin:3mm 0 5mm; text-align:left}
+thead {background:#eaf2ee; color:#244a42}
+td,th {padding:2.25mm 2.5mm; vertical-align:top; border-bottom:1px solid #cfdbd6}
+td:first-child {color:#183f39; font-weight:560}
+th {font-weight:650}
+a {color:#116053; text-underline-offset:2px}
+.halves {display:grid; grid-template-columns:1fr 1fr; gap:6mm; align-items:start}
+.halves figure {margin:0}
+.halves h3:first-child {margin-top:0}
+code {font:8.9pt/1.35 Menlo,monospace; overflow-wrap:anywhere; color:#244d46}
+.compact p {font-size:10pt}
+.reading {width:100%; padding:2.5mm 0; border-bottom:1px solid #cbdbd2}
+.reading strong {display:block}
+.reading small {font-size:9pt; color:#405958}

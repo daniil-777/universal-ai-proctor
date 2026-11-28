@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { useApp } from "@/lib/store";
+import { DocumentImport } from "./documents/DocumentImport";
 import { SampleDocumentSelect } from "./SampleDocumentSelect";
 import { SampleVideoSelect } from "./SampleVideoSelect";
 import { Button } from "@/components/ui/button";
@@ -177,6 +178,8 @@ export function LeftRail() {
               Guidance document
             </AccordionTrigger>
             <AccordionContent className="space-y-2">
+              <DocumentImport compact />
+              <details className="doc-server-options" open={a.referenceName ? true : undefined}><summary>Server guidance and samples</summary>
               <Button
                 size="sm"
                 variant="outline"
@@ -189,7 +192,7 @@ export function LeftRail() {
                 ) : (
                   <FileText className="h-4 w-4" />
                 )}
-                Upload TXT / document
+                Upload text to server
               </Button>
               <input
                 data-testid="workspace-document-input"
@@ -240,6 +243,7 @@ export function LeftRail() {
                   </button>
                 </>
               )}
+              </details>
             </AccordionContent>
           </AccordionItem>
           <AccordionItem value="observe">

@@ -131,7 +131,15 @@ for (const device of [
       await expect(
         page.getByText("Always check the work area.", { exact: true }),
       ).toBeVisible();
-      await page.getByRole("tab", { name: "Guardian", exact: true }).tap();
+      const guardianTab = page.getByRole("tab", { name: "Guardian", exact: true });
+      if (await guardianTab.isVisible()) {
+        await guardianTab.tap();
+      } else {
+        await page
+          .getByRole("button", { name: "More guidance tools", exact: true })
+          .tap();
+        await page.getByRole("menuitem", { name: "Guardian", exact: true }).tap();
+      }
       await expect(
         page.getByRole("button", { name: "all checks", exact: true }),
       ).toBeVisible();
@@ -196,11 +204,13 @@ for (const device of [
       });
       expect(pixels).toBe(1280);
       await page
-        .getByRole("button", { name: "Video view controls", exact: true })
+        .getByRole("button", { name: "Video size", exact: true })
         .tap();
-      await expect(page.getByTitle("Zoom in", { exact: true })).toBeVisible();
-      await page.getByTitle("Zoom in", { exact: true }).tap();
-      await page.getByTitle("Fit to panel", { exact: true }).tap();
+      await expect(
+        page.getByRole("button", { name: "Zoom in", exact: true }),
+      ).toBeVisible();
+      await page.getByRole("button", { name: "Zoom in", exact: true }).tap();
+      await page.getByRole("button", { name: "Full frame", exact: true }).tap();
       await page.keyboard.press("Escape");
       await page
         .getByRole("button", { name: "More guidance tools", exact: true })

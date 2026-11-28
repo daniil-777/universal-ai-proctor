@@ -1,0 +1,90 @@
+[
+  {
+    "id":"bindery",
+    "guide":[
+      ["Fold cream signatures","Bone folder","Fold the cream signatures against the crease.","A crisp crease runs through the folded signatures."],
+      ["Punch spine stations","Awl and cradle","Punch the spine stations through the template.","Awl holes coincide with the spine marks."],
+      ["Sew linen thread","Book needle","Pull linen thread through the punched section.","Linen stitches cross the open spine."]
+    ],
+    "observations":[
+      {"id":"fold-card","stage":1,"tag":"clean","text":"Cream signatures • Fold at crease"},
+      {"id":"punch-caption","stage":2,"tag":"caption","caption":"An awl pierces the spine template in the cradle."},
+      {"id":"sew-ocr","stage":3,"tag":"corrupt","text":"Sew l1nen threac"},
+      {"id":"split-modalities","stage":1,"tag":"fusion","text":"CREAM","caption":"A crease across a folded section."},
+      {"id":"punch-permuted","stage":2,"tag":"clean","text":"SPINE MARKS / awl holes"},
+      {"id":"sew-action","stage":3,"tag":"caption","caption":"Linen stitches are crossing the spine as thread is pulled."},
+      {"id":"same-instant","stage":null,"tag":"simultaneous","text":"Fold cream signatures | Punch spine stations"},
+      {"id":"cross-source","stage":null,"tag":"conflict","text":"Punch spine stations","caption":"Linen stitches and a book needle fill the view."},
+      {"id":"denied","stage":null,"tag":"negated","caption":"No linen thread or stitches are visible."},
+      {"id":"announcement","stage":null,"tag":"planned","text":"Next: Sew linen thread"},
+      {"id":"spine-alone","stage":null,"tag":"insufficient","text":"open spine"},
+      {"id":"none","stage":null,"tag":"unrelated","caption":"A poster hangs next to a door."}
+    ]
+  },
+  {
+    "id":"kitchen-scale",
+    "guide":[
+      ["Weigh barley grain","Digital scale","Weigh the barley grain in the steel pan.","The grain mass appears on the scale display."],
+      ["Mix oat batter","Whisk","Mix oat batter inside the ceramic bowl.","A whisk passes through smooth oat batter."],
+      ["Pour amber glaze","Spouted jug","Pour the amber glaze across the tray.","An amber stripe spreads across the tray."]
+    ],
+    "observations":[
+      {"id":"scale","stage":1,"tag":"caption","caption":"Barley fills a steel pan on a digital scale."},
+      {"id":"batter","stage":2,"tag":"clean","text":"Whisk / oat batter"},
+      {"id":"glaze-scan","stage":3,"tag":"corrupt","text":"P0ur arnber glazf"},
+      {"id":"independent","stage":1,"tag":"fusion","text":"BARLEY","caption":"Grain covers the bottom of the steel pan."},
+      {"id":"whisking","stage":2,"tag":"caption","caption":"The whisk is stirring a ceramic bowl of smooth batter."},
+      {"id":"amber","stage":3,"tag":"clean","text":"AMBER stripe across tray"},
+      {"id":"two-now","stage":null,"tag":"simultaneous","caption":"Mix oat batter while a second person pours the amber glaze."},
+      {"id":"mismatch","stage":null,"tag":"conflict","text":"Weigh barley grain","caption":"The whisk swirls inside ceramic oat batter."},
+      {"id":"negative","stage":null,"tag":"negated","text":"Amber glaze missing"},
+      {"id":"future","stage":null,"tag":"planned","caption":"The operator will weigh barley grain."},
+      {"id":"generic","stage":null,"tag":"insufficient","caption":"Someone is working at the counter."},
+      {"id":"empty","stage":null,"tag":"unrelated","text":""}
+    ]
+  },
+  {
+    "id":"print-room",
+    "guide":[
+      ["Load cyan cartridge C17","Printer C17","Load the cyan cartridge into the left bay.","C17 is visible inside the cyan bay."],
+      ["Load magenta cartridge M24","Printer M24","Load the magenta cartridge into the right bay.","M24 is visible inside the magenta bay."],
+      ["Print alignment grid","Calibration sheet","Print the alignment grid on plain stock.","The alignment grid appears on the printed sheet."]
+    ],
+    "observations":[
+      {"id":"cyan","stage":1,"tag":"clean","text":"C17 CYAN CARTRIDGE"},
+      {"id":"magenta","stage":2,"tag":"caption","caption":"M24 is legible on the magenta cartridge in the right bay."},
+      {"id":"grid-scan","stage":3,"tag":"corrupt","text":"Pr1nt alignrment gr1d"},
+      {"id":"cross-confirm","stage":2,"tag":"fusion","text":"M24","caption":"A magenta cartridge is entering a bay."},
+      {"id":"cyan-scan","stage":1,"tag":"corrupt","text":"C17 cya n cartridgf"},
+      {"id":"sheet","stage":3,"tag":"caption","caption":"A printed sheet bears the alignment grid."},
+      {"id":"both-bays","stage":null,"tag":"simultaneous","text":"C17 cyan cartridge | M24 magenta cartridge"},
+      {"id":"two-channels","stage":null,"tag":"conflict","text":"M24 magenta cartridge","caption":"A full alignment grid appears on the calibration sheet."},
+      {"id":"wrong-code","stage":null,"tag":"contradiction","text":"C18 cyan cartridge"},
+      {"id":"denied-cartridge","stage":null,"tag":"negated","caption":"The cyan cartridge C17 is not visible."},
+      {"id":"general-bay","stage":null,"tag":"insufficient","text":"load cartridge into bay"},
+      {"id":"previous","stage":null,"tag":"planned","caption":"Previously the operator printed the alignment grid."}
+    ]
+  },
+  {
+    "id":"greenhouse",
+    "guide":[
+      ["Fill peat plugs","Plug tray","Fill peat plugs in the nursery tray.","Each plug shows a level peat surface."],
+      ["Sow basil seeds","Seed envelope","Sow basil seeds into the plug holes.","Basil seeds sit in the shallow holes."],
+      ["Mist propagation dome","Hand mister","Mist the propagation dome with water.","Fine droplets form on the propagation dome."]
+    ],
+    "observations":[
+      {"id":"peat","stage":1,"tag":"caption","caption":"There is a level peat surface on each nursery plug."},
+      {"id":"basil-card","stage":2,"tag":"clean","text":"SHALLOW HOLES • BASIL SEEDS"},
+      {"id":"mist-ocr","stage":3,"tag":"corrupt","text":"M1st propagatoin d0me"},
+      {"id":"shared-confirmation","stage":3,"tag":"fusion","text":"PROPAGATION","caption":"Fine droplets cover a clear dome."},
+      {"id":"peat-ocr","stage":1,"tag":"corrupt","text":"Fi1l paet plugss"},
+      {"id":"basil-seek","stage":2,"tag":"caption","caption":"The basil seed envelope rests beside the shallow plug holes."},
+      {"id":"two-captions","stage":null,"tag":"simultaneous","caption":"Fill peat plugs while another operator mists the propagation dome."},
+      {"id":"crossed","stage":null,"tag":"conflict","text":"Sow basil seeds","caption":"The propagation dome is wet with droplets."},
+      {"id":"negative","stage":null,"tag":"negated","text":"No peat plugs"},
+      {"id":"waiting","stage":null,"tag":"planned","caption":"Waiting to sow basil seeds."},
+      {"id":"plug-only","stage":null,"tag":"insufficient","text":"plug tray"},
+      {"id":"irrelevant","stage":null,"tag":"unrelated","text":"LOT RECORD 2023-A"}
+    ]
+  }
+]

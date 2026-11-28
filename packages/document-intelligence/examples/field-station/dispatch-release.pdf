@@ -1,0 +1,66 @@
+%PDF-1.7
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R /AcroForm 6 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 1 /Kids [3 0 R] >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 580 775] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> /Annots [7 0 R 8 0 R 9 0 R 10 0 R] >>
+endobj
+4 0 obj
+<< /Length 696 >>
+stream
+BT /F1 24 Tf 48 723 Td (Dispatch release card) Tj ET
+BT /F1 13 Tf 48 687 Td (Step 1 - Scan blue barcode) Tj ET
+BT /F1 11 Tf 48 662 Td (Tool: Barcode scanner) Tj ET
+BT /F1 13 Tf 48 634 Td (Step 2 - Attach green label) Tj ET
+BT /F1 11 Tf 48 613 Td (Actions: Attach the dispatch label) Tj ET
+BT /F1 11 Tf 48 594 Td (Criteria: The green label is visible on the carton) Tj ET
+BT /F1 11 Tf 48 574 Td (Prerequisites: Step 1) Tj ET
+BT /F1 12 Tf 48 525 Td (Lot number) Tj ET
+0.8 G 184 517 290 27 re S
+BT /F1 12 Tf 48 480 Td (Operator) Tj ET
+0.8 G 184 472 290 27 re S
+BT /F1 12 Tf 48 435 Td (Cycle time) Tj ET
+0.8 G 184 427 290 27 re S
+BT /F1 12 Tf 48 390 Td (Station zone) Tj ET
+0.8 G 184 382 290 27 re S
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Fields [7 0 R 8 0 R 9 0 R 10 0 R] /NeedAppearances true /DA (/F1 12 Tf 0 g) /DR << /Font << /F1 5 0 R >> >> >>
+endobj
+7 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Tx /T (release0) /TU (Lot number) /V (000042) /Rect [185 518 473 543] /F 4 /P 3 0 R >>
+endobj
+8 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Tx /T (release1) /TU (Operator) /V (R. Lake) /Rect [185 473 473 498] /F 4 /P 3 0 R >>
+endobj
+9 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Tx /T (release2) /TU (Cycle time) /V (02 min) /Rect [185 428 473 453] /F 4 /P 3 0 R >>
+endobj
+10 0 obj
+<< /Type /Annot /Subtype /Widget /FT /Tx /T (release3) /TU (Station zone) /V (C-07) /Rect [185 383 473 408] /F 4 /P 3 0 R >>
+endobj
+xref
+0 11
+0000000000 65535 f 
+0000000009 00000 n 
+0000000074 00000 n 
+0000000131 00000 n 
+0000000292 00000 n 
+0000001038 00000 n 
+0000001108 00000 n 
+0000001238 00000 n 
+0000001378 00000 n 
+0000001517 00000 n 
+0000001657 00000 n 
+trailer
+<< /Size 11 /Root 1 0 R >>
+startxref
+1798
+%%EOF

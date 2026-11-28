@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Cueveris · Document understanding in the browser</title><style>{{css}}</style></head><body>
+<section class="sheet"><main>
+<p class="kicker">Engineering evaluation · 28 November 2026</p>
+<h1>Document understanding in the browser</h1>
+<p class="lede">From uploaded work instructions and camera scans to a cited stage guide and reviewable video cues.</p>
+<div class="stats">
+<div class="stat"><b>{{native}} ms</b><span>Median time to open the two-document guide</span></div>
+<div class="stat"><b>{{figure}} ms</b><span>Median first review of a clearly labelled figure</span></div>
+<div class="stat"><b>0</b><span>Semantic weight requests for the labelled workcard</span></div>
+</div>
+<figure><img class="hero" src="{{stageImage}}" alt="Cueveris showing a barcode video cue and the waiting green-label stage"><figcaption>The recorded frame supports “Scan blue barcode.” The second stage is selected, and its confirmation is disabled until the prerequisite is met.</figcaption></figure>
+<h3>What the experiments support</h3>
+<p>Native extraction, OCR and source-linked process rules handle structured workcards well. On an English handwriting sample, a second recognizer recovered a surname that the faster reader missed. On unfamiliar natural video, most frames contained too little distinctive evidence to identify the stage.</p>
+<p class="note">Library version 0.2.0. Timings are wall-clock observations on an Apple M3 Pro running Chrome {{chrome}}. They describe this machine and these fixtures.</p>
+</main></section>
+
+<section class="sheet"><main>
+<p class="kicker">Architecture</p><h2>Spend computation where evidence is missing</h2>
+<p class="lede">Each reader returns the original passage, cell, image region or connector that supports a result. The application can show a usable guide before a generative model loads.</p>
+<table><thead><tr><th>Input or question</th><th>First method</th><th>Escalation and output</th></tr></thead><tbody>
+<tr><td>Digital document</td><td>Office XML, PDF positions and widgets, text records, typed process nodes</td><td>Render scanned pages or embedded images selectively. Retain page IDs, cells and coordinates.</td></tr>
+<tr><td>Scan or handwriting</td><td>Bounded raster processing, Tesseract LSTM, language-specific recognition</td><td>Optional English Paddle CTC line reader, then quantized TrOCR on difficult lines. Display alternatives.</td></tr>
+<tr><td>Form value</td><td>Widget values, table columns, explicit labels and spatial alignment</td><td>Word and character-trigram naive Bayes identifies unfamiliar variants of 11 known field types.</td></tr>
+<tr><td>Steps and branches</td><td>Source grammar, a trained linear activity tagger and directed edges</td><td>For unresolved prose, the browser model may select numbered, verbatim sentences for review.</td></tr>
+<tr><td>Figure or video</td><td>Diagram geometry, visible labels, stage retrieval, optional reference photos</td><td>Use a quantized vision-language model for visually uncertain evidence. Show a candidate or abstain.</td></tr>
+</tbody></table>
+<h3>Browser execution</h3>
+<p>Document parsing and inference have separate workers. Exact-content caches reuse decoded documents, frame OCR and prior model results within bounded memory. Canceling a running job discards its worker. The next queued operation can start cleanly. Model assets come from the application origin.</p>
+<h3>Research choices</h3>
+<p>LayoutLMv3 and Donut offer learned page understanding. Adopting either for process control would require labels and evaluation for stages, conditions and directed links. Cueveris keeps those relationships traceable to native structure and reviewed evidence. <a href="https://arxiv.org/abs/2204.08387">LayoutLMv3</a> · <a href="https://arxiv.org/abs/2111.15664">Donut</a> · <a href="https://arxiv.org/abs/2203.04860">PET process annotations</a></p>
+</main></section>
+
+<section class="sheet"><main>
+<p class="kicker">Document experiments</p><h2>Read the field and preserve its value</h2>
+<p class="lede">Recognizing “Lot number” and linking it to “000042” are different tasks. The evaluation scores them separately.</p>
+<h3>Header classification</h3>
+<p>The 88 authored headers include 66 positives across 11 process-field types and 22 unrelated labels. The set mixes familiar aliases, unseen inflections, paraphrases and negatives.</p>
+{{fieldTable}}
+<h3>Field linking on real forms</h3>
+<p>All 50 official FUNSD test pages supplied 837 directed question–answer links. The library received entity text and coordinates with the answer roles removed. The experiment isolates linking from OCR. The final printed-label rule was added after seeing the earlier aggregate results.</p>
+{{funsdTable}}
+<p>Explicit unfamiliar labels account for much of the gain. Cross-row values, stacked fields, multi-answer links and ambiguous neighbours still need review. Selecting a field in Cueveris leads to its source block. <a href="https://guillaumejaume.github.io/FUNSD/">FUNSD authors and dataset</a> · <a href="https://www.cse.iitb.ac.in/~soumen/readings/papers/McCallumN1998event.pdf">Naive Bayes event models</a></p>
+<div class="aside"><p><strong>Filled PDF example.</strong> The dispatch release card stores its lot, operator, cycle time and station zone in actual PDF widgets. Its accompanying CSV adds actions and checks. The export preserves the leading zeroes, original source field and stage prerequisite.</p></div>
+</main></section>
+
+<section class="sheet"><main>
+<p class="kicker">Recognition and process structure</p><h2>Separate reading errors from process errors</h2>
+<p class="lede">Native text, successful OCR and a plausible arrow can each be checked against a different ground truth.</p>
+{{formatTable}}
+<p class="note">Single production-reader trials. PDF assertions checked native page 1, scanned page 2 and a mixed native-and-image page 3. Other fixtures checked exact stages, visual direction, provenance and/or orientation.</p>
+<h3>Handwriting and fine-tuning</h3>
+<p>The mobile CTC reader rendered the IAM reference surname as “Boun.” TrOCR offered “Brown,” which matches the reference. The first CTC reading took {{ctcCold}} ms and its repeat took {{ctcWarm}} ms. With the optional second reader, the combined passes took {{troCold}} and {{troWarm}} ms. One writer sample cannot establish field accuracy. <a href="https://arxiv.org/abs/2109.10282">TrOCR paper</a></p>
+<p>On 16 held-out general procedure lines, a 438-parameter output adapter left character error at 1.36%. On 16 inventory-tag lines, the base and tuned model both read every line exactly. The release keeps the general base model as the default. <a href="https://huggingface.co/PaddlePaddle/en_PP-OCRv5_mobile_rec">Paddle mobile checkpoint</a></p>
+<h3>Connectors, activities and conditions</h3>
+<p>The trained arrow classifier and geometric checks recovered 191 of 200 positive examples in an 800-example synthetic holdout, with one spurious edge. A separate synthetic audit recovered 227 of 260, with zero spurious edges. In 13 structured guides, all 106 declared stage titles appeared in source order. On 61 held-out narrative sentences the graph found 18 of 55 positives, with one false positive. <a href="https://pdi.fbk.eu/pet-dataset/">PET annotations</a></p>
+<h3>Independent browser checks</h3>
+<p>Firefox 155 and WebKit 26.5 each opened the two-document guide, enforced its prerequisite and read the scanned barcode with application APIs blocked. A clean Vite project installed the npm archive, extracted two stages, and described the coffee photograph on WASM using the packaged workers and same-origin assets.</p>
+</main></section>
+
+<section class="sheet"><main>
+<p class="kicker">Video decisions</p><h2>Measure abstention alongside recognition</h2>
+<p class="lede">A timestamped suggestion identifies a candidate stage. Only an explicit operator confirmation updates the completion record.</p>
+<h3>Controlled retrieval</h3>
+<p>Three held-out guides supplied 15 labelled observations and 15 intended abstentions. The lexical baseline produced 12 correct stage selections and 11 false selections. The final field-weighted matcher recovered all 15 stages and abstained on all 15 controls. On 100 candidate stages its browser lookup took {{matchMedian}} ms median and {{matchP95}} ms at p95.</p>
+<h3>Thirty-two real video frames from five recordings</h3>
+<p>The browser model described each frame without seeing its guide. Each decision was compared with the supplied stage annotation. The text channel used native Tesseract.</p>
+{{videoTable}}
+<p>Both filmed workcards had readable labels. Natural scenes often produced generic captions. One described hardware as gold coins. The archived captions had access to the guide and are a separate diagnostic comparison.</p>
+<h3>Stage reference photos</h3>
+<p>An operator can supply pictures of the actual workstation for a stage. A compact spatial colour and gradient descriptor compares the frame with those examples. Competing stages or weak matches cause abstention. Reference descriptors live in the guide session. {{referenceResult}}</p>
+<p class="note">Explicit conflicts and negative cues trigger review. The displayed ranking measures relative similarity.</p>
+</main></section>
+
+<section class="sheet"><main>
+<p class="kicker">Latency and generative evaluation</p><h2>Fast source reading, selective generation</h2>
+<p class="lede">Five fresh browser contexts per version exercised the same uploads, prerequisite and barcode-review assertions through the normal interface.</p>
+{{timingTable}}
+<p class="note">Medians in milliseconds. The slowest new scan took {{worstScan}} ms, including startup and local asset access. Both versions showed substantial cold-start variance. The previous native model received ten inference calls. The same work generated zero semantic weight requests in the browser release.</p>
+<h3>Real SmolVLM-256M inference</h3>
+{{modelTable}}
+<p>The full checkpoint occupies 182.3 MB. Text-only inference avoids the 63.8 MB vision encoder. One 512-pixel tile took 435 ms median on GPU in a controlled comparison. Five tiles took 1,750 ms and produced the same object name. GPU initialization failure recovered through a separately initialized WASM runtime. <a href="https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct">Publisher model card</a> · <a href="https://onnxruntime.ai/docs/tutorials/web/performance-diagnosis.html">ONNX Runtime Web</a></p>
+<h3>What the model got wrong</h3>
+<p>The raw model passed 3 of 13 deliberately challenging prompts on both backends. It invented a drying duration and confused mirrored arrows. A near-uniform-image gate raised the result to 4 of 13 by rejecting a blank image before requesting weights. This release uses the generic checkpoint as published. Its failures informed the routing and human-review design.</p>
+</main></section>
+
+<section class="sheet"><main>
+<p class="kicker">Application and verification</p><h2>From paper to an inspectable stage guide</h2>
+<div class="halves"><figure><img src="{{cameraImage}}" alt="Camera capture showing the second work instruction ready for review"><figcaption>Review a captured page, retake it or keep scanning before processing the batch.</figcaption></figure><div>
+<h3>Capture and review</h3><p><strong>Scan pages</strong> opens the rear-camera preview when available. The file picker provides a fallback. Each live track is released when capture ends. Guidance video and document capture are handled independently.</p>
+<p>Chrome read two virtual-camera pages and built the two expected stages in 1.52 seconds in a measured run. This excludes the operator’s capture time. Physical handset optics, lighting and permission dialogs can differ.</p>
+</div></div>
+<figure><img src="{{historyImage}}" alt="Completed import history with two sources and extracted stage titles"><figcaption>The progress animation follows worker events. The receipt lists the source, evidence count and actual stages. Reduced-motion settings preserve the status text.</figcaption></figure>
+<h3>Reproduce the work</h3>
+<p>Open Cueveris, choose <strong>Try packing example</strong>, inspect the first video frame, then follow the suggestion to its source evidence. To test a multi-file form, import <code>examples/field-station/dispatch-release.pdf</code> and its accompanying CSV. Export the guide to inspect the fields and confirmations.</p>
+<p>The npm archive includes source, typed entry points, worker scripts, examples, benchmark programs, experiments and model manifests. Run <code>npm test</code> in the library. In the frontend, run <code>CUEVERIS_TEST_BROWSER_MODEL=1 npm run test:documents</code> after building. The release was exercised with application APIs blocked. <a href="https://www.w3.org/TR/mediacapture-streams/">Media capture specification</a> · <a href="https://huggingface.co/docs/transformers.js/custom_usage">Local model assets</a></p>
+</main></section></body></html>

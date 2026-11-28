@@ -37,3 +37,8 @@
 **/*.m4a
 # Small homepage demonstration is shipped with source.
 !frontend/public/media/cueveris-manufacturing-demo.mp4
+
+# Browser readers are staged from the locked library at build time.
+frontend/public/document-readers/
+!packages/document-intelligence/examples/label-station/stations.webm
+**/__pycache__/

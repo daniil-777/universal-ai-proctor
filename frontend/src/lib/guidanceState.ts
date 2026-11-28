@@ -1,3 +1,4 @@
+import { randomUuid } from "./uuid";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { apiFetch, apiJson, sessionId } from "./api";
@@ -65,7 +66,7 @@ export function useGuidanceState(bindings: Bindings) {
   });
   const [referenceName, setReferenceName] = useState("");
   const [revision, setRevision] = useState(0);
-  const [sourceId, setSourceId] = useState<string>(() => crypto.randomUUID());
+  const [sourceId, setSourceId] = useState<string>(() => randomUuid());
   const [sourceName, setSourceName] = useState("");
   const [sampleVideoId, setSampleVideoId] = useState<string | null>(null);
   const [sourceKind, setSourceKind] = useState<
@@ -208,7 +209,7 @@ export function useGuidanceState(bindings: Bindings) {
       setSampleVideoId(null);
       setSourceKind(kind);
       setSourceName(name);
-      const nextSource = crypto.randomUUID();
+      const nextSource = randomUuid();
       currentSource.current = nextSource;
       setSourceId(nextSource);
       setSourceReady(false);

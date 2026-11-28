@@ -1,0 +1,160 @@
+{
+  "browser": "158.0.8127.88",
+  "requests": 14,
+  "denied": 0,
+  "counts": {
+    "count": 30,
+    "correctStage": 15,
+    "wrongStage": 0,
+    "missedStage": 0,
+    "correctAbstention": 15
+  },
+  "results": [
+    {
+      "id": "darkroom/01",
+      "stage": 1
+    },
+    {
+      "id": "darkroom/02",
+      "stage": 2
+    },
+    {
+      "id": "darkroom/03",
+      "stage": 3
+    },
+    {
+      "id": "darkroom/04",
+      "stage": 2
+    },
+    {
+      "id": "darkroom/05",
+      "stage": 1
+    },
+    {
+      "id": "darkroom/06",
+      "stage": null
+    },
+    {
+      "id": "darkroom/07",
+      "stage": null
+    },
+    {
+      "id": "darkroom/08",
+      "stage": null
+    },
+    {
+      "id": "darkroom/09",
+      "stage": null
+    },
+    {
+      "id": "darkroom/10",
+      "stage": null
+    },
+    {
+      "id": "bicycle-hub/01",
+      "stage": 2
+    },
+    {
+      "id": "bicycle-hub/02",
+      "stage": 3
+    },
+    {
+      "id": "bicycle-hub/03",
+      "stage": 1
+    },
+    {
+      "id": "bicycle-hub/04",
+      "stage": 3
+    },
+    {
+      "id": "bicycle-hub/05",
+      "stage": 1
+    },
+    {
+      "id": "bicycle-hub/06",
+      "stage": null
+    },
+    {
+      "id": "bicycle-hub/07",
+      "stage": null
+    },
+    {
+      "id": "bicycle-hub/08",
+      "stage": null
+    },
+    {
+      "id": "bicycle-hub/09",
+      "stage": null
+    },
+    {
+      "id": "bicycle-hub/10",
+      "stage": null
+    },
+    {
+      "id": "weaving/01",
+      "stage": 3
+    },
+    {
+      "id": "weaving/02",
+      "stage": 2
+    },
+    {
+      "id": "weaving/03",
+      "stage": 1
+    },
+    {
+      "id": "weaving/04",
+      "stage": 1
+    },
+    {
+      "id": "weaving/05",
+      "stage": 3
+    },
+    {
+      "id": "weaving/06",
+      "stage": null
+    },
+    {
+      "id": "weaving/07",
+      "stage": null
+    },
+    {
+      "id": "weaving/08",
+      "stage": null
+    },
+    {
+      "id": "weaving/09",
+      "stage": null
+    },
+    {
+      "id": "weaving/10",
+      "stage": null
+    }
+  ],
+  "stages": 100,
+  "coldN": 24,
+  "warmN": 200,
+  "cold": {
+    "medianMs": 1.4,
+    "p95Ms": 1.9
+  },
+  "warm": {
+    "medianMs": 0.3,
+    "p95Ms": 0.5
+  },
+  "referenceTiming": {
+    "width": 1280,
+    "height": 720,
+    "descriptorN": 60,
+    "templates": 100,
+    "matchN": 200,
+    "descriptor": {
+      "medianMs": 0.7,
+      "p95Ms": 1.2
+    },
+    "prototypeMatch": {
+      "medianMs": 0.3,
+      "p95Ms": 0.4
+    }
+  }
+}

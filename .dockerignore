@@ -45,3 +45,9 @@ frontend/e2e
 frontend/tests
 # Small source-controlled homepage demonstration must reach the runtime image.
 !frontend/public/media/cueveris-manufacturing-demo.mp4
+
+# Browser readers are staged from the locked library at build time.
+frontend/public/document-readers/
+**/.cache/
+output/document-intelligence/
+!packages/document-intelligence/examples/label-station/stations.webm

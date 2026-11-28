@@ -40,15 +40,46 @@ export function VideoRecapPanel() {
   </section>;
 }
 
+export function proposeRecapSteps(job: VideoSummaryJob | null | undefined, stages: ReturnType<typeof useApp>["stages"] | undefined) {
+  if (!job || !recapHasResult(job) || !stages?.length) return [];
+  const stop = new Set(["step", "stage", "phase", "action", "actions", "criteria", "criterion", "review", "verify", "check", "confirm", "process", "video", "window", "observed", "visible", "with", "from", "that", "this", "into", "over", "under"]);
+  const tokenize = (text: string) =>
+    [...new Set(text.toLowerCase().replace(/[^a-z0-9\s]/g, " ").split(/\s+/).filter(w => w.length >= 4 && !stop.has(w)))];
+  const candidates = [
+    ...(job.summary?.chapters ?? []).map(c => ({ title: c.title, text: `${c.title}. ${c.summary}`, refs: c.evidence_refs })),
+    ...(job.summary?.key_findings ?? []).map(f => ({ title: "Recap finding", text: f.text, refs: f.evidence_refs })),
+    ...job.windows.filter(w => w.status === "complete" && w.events.length > 0).map(w => ({
+      title: w.phase || `${recapTime(w.start_s)}–${recapTime(w.end_s)}`,
+      text: `${w.phase} ${w.summary} ${w.events.map(e => `${e.label} ${e.detail}`).join(" ")}`,
+      refs: w.events.map(e => e.id).slice(0, 3),
+    })),
+  ];
+  if (!candidates.length) return [];
+  return stages.flatMap(step => {
+    const stepTokens = tokenize(`${step.name} ${step.objective || ""} ${(step.actions || []).join(" ")} ${step.criteria.map(c => c.label).join(" ")}`);
+    if (!stepTokens.length) return [];
+    let best: { candidate: (typeof candidates)[number]; score: number } | undefined;
+    for (const candidate of candidates) {
+      const candText = candidate.text.toLowerCase();
+      const score = stepTokens.filter(t => candText.includes(t)).length;
+      if (score > (best?.score ?? 0)) best = { candidate, score };
+    }
+    if (!best || best.score < 1) return [];
+    return [{ step, text: best.candidate.text.slice(0, 220), refs: best.candidate.refs }];
+  });
+}
+
 export function VideoRecapDialog() {
   const a = useApp(); const recap = a.recap;
   const [evidenceIds, setEvidenceIds] = useState<string[]>([]);
+  const [confirmingStepId, setConfirmingStepId] = useState<string | null>(null);
   const evidence = useRef<HTMLDivElement>(null);
   const speechPhase = useSyncExternalStore(subscribeSpeech, getSpeechPhase, getSpeechPhase);
   useEffect(() => { setEvidenceIds([]); }, [recap?.job?.id, a.sourceId]);
   useEffect(() => { if (evidenceIds.length) { evidence.current?.scrollIntoView({ block: "nearest", behavior: "instant" }); evidence.current?.focus({ preventScroll: true }); } }, [evidenceIds]);
   if (!recap) return null;
   const job = recap.job; const result = recapHasResult(job);
+  const stepProposals = job && job.source.id === a.sourceId ? proposeRecapSteps(job, a.stages) : [];
   const domainMetricIds = new Set(job?.metric_plan.map(metric => metric.id));
   const orderedMetrics = [...(job?.metrics ?? [])].sort((left, right) => Number(domainMetricIds.has(right.id)) - Number(domainMetricIds.has(left.id)));
   const controlsDisabled = recap.active || !!recap.actionBusy;
@@ -108,6 +139,7 @@ export function VideoRecapDialog() {
             <h4>{chapter.title}</h4><p>{chapter.summary}</p>{citations(chapter.evidence_refs)}
           </article>)}</section>}
           {!!job.summary?.key_findings.length && <section className="recap-findings" aria-label="Key findings"><h3>What to take forward.</h3>{job.summary.key_findings.map((finding, index) => <article key={index}><p>{finding.text}</p>{citations(finding.evidence_refs)}</article>)}</section>}
+          {!!stepProposals.length && <section className="recap-findings" aria-label="Suggested step confirmations"><h3>Suggested step confirmations.</h3><p className="recap-small">Recap evidence is separate from workflow completion until you confirm a step.</p>{stepProposals.map(({ step, text, refs }) => <article key={step.id}><h4>{step.name}</h4><p>{text}</p><div className="recap-citations">{refs.map(id => <button key={id} type="button" aria-label={`Inspect step evidence ${id}`} onClick={() => setEvidenceIds([id])}>{id}<ArrowUpRight aria-hidden="true" /></button>)}</div><Button variant="outline" className="recap-action" disabled={controlsDisabled || confirmingStepId === step.id || step.complete} onClick={() => { setConfirmingStepId(step.id); void a.confirmStep(step.id, true).finally(() => setConfirmingStepId(null)); }}>{step.complete ? `Confirmed: ${step.name}` : `Confirm step: ${step.name}`}</Button></article>)}</section>}
           {!!evidenceIds.length && <div ref={evidence} role="region" tabIndex={-1} data-testid="video-recap-evidence" className="recap-evidence" aria-label="Recap evidence detail">{evidenceIds.map(id => { const record = recapEvidence(job, id); return <article key={id}><span className="recap-eyebrow">Retained evidence · {id}</span><h4>{record?.title || "Evidence is unavailable in this result"}</h4><p>{record?.text || "This reference has no retained record. No facts have been inferred."}</p>{!!record?.supportingRefs?.length && <><p className="recap-small">Source samples supporting this finding</p>{citations(record.supportingRefs)}</>}{record && <Button variant="outline" className="recap-action" onClick={() => seek(record.time)}>Review this moment in video</Button>}</article>; })}</div>}
           <section className="recap-windows" aria-label="Accepted analysis windows"><details><summary>Inspect {job.windows.length} processed windows</summary>{job.windows.map(window => <article key={window.id}><h4>{recapTime(window.start_s)}–{recapTime(window.end_s)} · {window.status === "failed" ? "Failed interval" : window.phase || "Observed window"}</h4><p>{window.error || window.summary}</p>{window.events.map(event => <div key={event.id}><h5>{event.label} <span>· {event.certainty}</span></h5><p>{event.detail}</p>{event.uncertainty && <p className="recap-small">{event.uncertainty}</p>}{citations([event.id])}</div>)}{window.uncertainties.map((text, index) => <p key={index} className="recap-small">{text}</p>)}</article>)}</details></section>
           <section className="recap-limitations" aria-label="Analysis limitations"><h3>What this can establish.</h3><p>Visual findings use sampled frames. Instructions describe expectations; they do not prove an action happened. Counts and phase spans may be estimates or lower bounds.</p>{job.summary?.limitations.map((text, index) => <p key={index}>{text}</p>)}<p>Audio: {job.audio.status.replace("_", " ")}{job.audio.note ? ` · ${job.audio.note}` : ""}.</p><p className="recap-small">{job.model.model_id} · {job.provenance.model_calls} actual model calls · {job.source.width}×{job.source.height} · {recapTime(job.source.duration_s)}</p></section>

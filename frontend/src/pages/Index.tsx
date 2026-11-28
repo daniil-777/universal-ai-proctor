@@ -4,6 +4,7 @@ import { AppProvider, useApp } from "@/lib/store";
 
 const loadWorkspace = () => import("@/components/Workspace");
 const Workspace = lazy(loadWorkspace);
+const DocumentWorkspace = lazy(() => import("@/components/documents/DocumentWorkspace"));
 
 // Keep the video workbench out of the welcome page's initial download. Starting
 // source setup warms the module while media and instructions are being loaded.
@@ -15,7 +16,7 @@ function Shell() {
   if (!a.introDone) return <IntroPage />;
   return (
     <Suspense fallback={<div className="min-h-screen bg-background grid place-items-center text-sm text-muted-foreground" role="status">Opening workspace…</div>}>
-      <Workspace />
+      {a.deviceGuide.open && a.deviceGuide.guide ? <DocumentWorkspace /> : <Workspace />}
     </Suspense>
   );
 }

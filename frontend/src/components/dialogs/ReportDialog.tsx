@@ -1,6 +1,7 @@
 import { apiFetch, mediaUrl } from "@/lib/api";
 // Source-scoped review, explicit confirmation origins, retained evidence and exports.
 // The optional debrief summarizes recorded data; it does not perform new AI analysis.
+// The report assistant provides separate, explicitly selected source/local-model modes.
 // Session-wide chat/telemetry remain separately labeled in the detailed print view.
 
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -27,6 +28,9 @@ import { ReportEvidence } from "@/components/report/ReportEvidence";
 import { ReportScope } from "@/components/report/ReportScope";
 import { ReportReviewQueue } from "@/components/report/ReportReviewQueue";
 import { ReportGuardianLibrary } from "@/components/report/ReportGuardianLibrary";
+import { EngineBadge, ReportAssistant } from "@/components/report/ReportAssistant";
+import { EngineToggle } from "@/components/report/EngineToggle";
+import { engineStateOf, useReportEngine, type CloudVerification, type EngineFallback, type ReportEngine } from "@/lib/reportEngine";
 import { guardianFindings } from "@/lib/guardianFindings";
 import {
   AlertTriangle,
@@ -57,6 +61,12 @@ interface RecordedDebrief {
   to_improve: string[];
   done_properly: string[];
   qa_summary: string;
+  /** v0.7: engine that wrote the debrief, its verification and any fallback (recorded summary). */
+  engine?: ReportEngine;
+  model?: string;
+  verification?: CloudVerification;
+  engine_fallback?: EngineFallback;
+  warnings?: string[];
 }
 
 const fmtClock = (ts: number) =>
@@ -85,6 +95,7 @@ const escapeHtml = (s: string) =>
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 
+/** Section header in the Apple grouped-list idiom: tinted icon tile, title, one-line description, optional trailing action. */
 const SectionTitle = ({
   icon,
   title,
@@ -96,18 +107,14 @@ const SectionTitle = ({
   description?: string;
   action?: React.ReactNode;
 }) => (
-  <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
-    <div className="flex min-w-0 items-start gap-3">
-      <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+  <div className="report-section-title">
+    <div>
+      <span className="report-section-icon" aria-hidden="true">
         {icon}
       </span>
       <div className="min-w-0">
-        <h3 className="text-base font-semibold tracking-tight">{title}</h3>
-        {description && (
-          <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-            {description}
-          </p>
-        )}
+        <h3>{title}</h3>
+        {description && <p>{description}</p>}
       </div>
     </div>
     {action}
@@ -134,10 +141,12 @@ export function ReportDialog({
   const [showResolved, setShowResolved] = useState(false);
   const [showClips, setShowClips] = useState(false);
   const body = useRef<HTMLDivElement>(null);
-  const [activeSection, setActiveSection] = useState<ReportSection>("overview");
+  const [activeSection, setActiveSection] = useState<ReportSection>("assistant");
+  const manualNavUntil = useRef(0);
   const [requestedEvent, setRequestedEvent] = useState<{ id: string; request: number; sourceId: string }>();
   const references = useMemo(() => reportReferences(review), [review]);
   const navigate = (section: ReportSection) => {
+    manualNavUntil.current = Date.now() + 1500;
     setActiveSection(section);
     const container = body.current;
     const target = container?.querySelector<HTMLElement>(
@@ -161,6 +170,7 @@ export function ReportDialog({
     const target = [...(container?.querySelectorAll<HTMLDetailsElement>("[data-report-step]") ?? [])]
       .find(element => element.dataset.reportStep === id);
     if (!target || !container) return;
+    manualNavUntil.current = Date.now() + 1500;
     setActiveSection("workflow");
     target.open = true;
     container.scrollTo({ top: container.scrollTop + target.getBoundingClientRect().top - container.getBoundingClientRect().top - 12, behavior: "instant" });
@@ -175,6 +185,7 @@ export function ReportDialog({
         if (entry.isIntersecting) visible.set(entry.target, entry);
         else visible.delete(entry.target);
       }
+      if (Date.now() < manualNavUntil.current) return;
       const first = [...visible.values()].sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
       if (first) setActiveSection((first.target as HTMLElement).dataset.reportSection as ReportSection);
     }, { root, rootMargin: "0px 0px -65% 0px", threshold: 0 });
@@ -183,6 +194,15 @@ export function ReportDialog({
   }, [open]);
   const [ai, setAi] = useState<RecordedDebrief | null>(null);
   const [aiBusy, setAiBusy] = useState(false);
+  const reportEngine = useReportEngine(a.apiBase);
+  const { engine: debriefEngine, cloud: debriefCloud, refreshCloud } = reportEngine;
+  // OpenAI availability is fetched only when the cloud engine is selected (never a provider call).
+  useEffect(() => {
+    if (!open || debriefEngine !== "openai" || debriefCloud) return;
+    const controller = new AbortController();
+    void refreshCloud(controller.signal);
+    return () => controller.abort();
+  }, [open, debriefEngine, debriefCloud, refreshCloud]);
   const [aiError, setAiError] = useState("");
   const [prepared, setPrepared] = useState<{
     file: File;
@@ -300,6 +320,7 @@ export function ReportDialog({
             text: e.text,
           })),
           qa: qaPairs.map((p) => ({ q: p.q, a: p.a })),
+          ...(debriefEngine === "openai" ? { engine: "openai" } : {}),
         }),
       });
       const j = await res.json();
@@ -323,6 +344,11 @@ export function ReportDialog({
         to_improve: j.to_improve,
         done_properly: j.done_properly,
         qa_summary: j.qa_summary,
+        engine: j.engine === "openai" ? "openai" : "device",
+        model: typeof j.model === "string" ? j.model : undefined,
+        verification: j.verification,
+        engine_fallback: j.engine_fallback,
+        warnings: Array.isArray(j.warnings) ? j.warnings.filter((w: unknown) => typeof w === "string") : [],
       });
     } catch (err) {
       if (
@@ -380,10 +406,20 @@ export function ReportDialog({
         revision: String(a.revision),
         preferences_revision: String(a.preferencesRevision),
       });
-      const response = await apiFetch(
+      let response = await apiFetch(
         `${a.apiBase}/api/review/report.${format}?${query}`,
         { signal: controller.signal },
       );
+      if (
+        response.status === 409 &&
+        !controller.signal.aborted &&
+        latestContext.current === owner
+      ) {
+        response = await apiFetch(
+          `${a.apiBase}/api/review/report.${format}`,
+          { signal: controller.signal },
+        );
+      }
       if (!response.ok) {
         const body = await response.json().catch(() => ({}));
         throw new Error(
@@ -603,79 +639,87 @@ ${(a.liveMetrics ?? []).length ? `<div class="tiles">${metricCards}</div>` : '<p
   const criterionLabel = (status: string) => status.replace(/_/g, " ");
 
   const emptyState = (text: string) => (
-    <p className="rounded-xl border border-dashed bg-muted/25 px-4 py-5 text-sm leading-relaxed text-muted-foreground">
-      {text}
-    </p>
+    <p className="report-empty-card">{text}</p>
   );
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{children}</DialogTrigger>
       <DialogContent className="workspace-professional-dialog report-dialog flex max-h-[92dvh] flex-col overflow-hidden">
-        <DialogHeader className="report-dialog-header shrink-0 space-y-2 text-left">
-          <p className="text-xs font-medium tracking-wide text-primary">
-            Cueveris · Analysis &amp; review
-          </p>
-          <DialogTitle className="pr-10 text-2xl font-semibold leading-tight tracking-tight">
-            Session report
-          </DialogTitle>
+        <DialogHeader className="report-dialog-header shrink-0 space-y-0 text-left">
+          <p>Cueveris · Analysis &amp; review</p>
+          <DialogTitle className="pr-12">Session report</DialogTitle>
           <DialogDescription
-            className="line-clamp-2 break-words pr-8 text-sm leading-relaxed"
+            className="report-identity-line line-clamp-2 break-words pr-8"
             title={reportIdentity}
           >
             {reportIdentity}
           </DialogDescription>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pt-1 text-xs text-muted-foreground">
-            <span className="inline-flex items-center gap-1.5">
-              <Video className="size-3.5 shrink-0" />
-              {sourceLabel}
-            </span>
-            <span className="inline-flex min-w-0 items-center gap-1.5">
-              <FileText className="size-3.5 shrink-0" />
-              <span className="line-clamp-1 break-all" title={a.referenceName}>
-                {a.referenceName || "Video-only guidance"}
+          <div className="report-meta-row">
+            <div className="report-meta-chips">
+              <span>
+                <Video aria-hidden="true" />
+                <span>{sourceLabel}</span>
               </span>
-            </span>
-            {review && <span>Review {review.review_version}</span>}
+              <span>
+                <FileText aria-hidden="true" />
+                <span title={a.referenceName}>{a.referenceName || "Video-only guidance"}</span>
+              </span>
+              {review && (
+                <span>
+                  <span>Review {review.review_version}</span>
+                </span>
+              )}
+            </div>
+            <div className="report-toolbar">
+              <button
+                type="button"
+                className="report-btn report-btn-tinted"
+                onClick={() => navigate("export")}
+              >
+                <Share2 aria-hidden="true" />
+                Export &amp; share
+              </button>
+            </div>
           </div>
         </DialogHeader>
 
-          <nav
-            aria-label="Report sections"
-            className="report-nav"
-          >
+        <div className="report-nav-wrap">
+          <nav aria-label="Report sections" className="report-nav">
             {(
               [
+                ["assistant", "Assistant"],
                 ["overview", "Overview"],
                 ["timeline", "Timeline"],
-                ["export", "Export"],
                 ["workflow", "Workflow"],
                 ["evidence", "Evidence"],
-                ["guardian", "Guardian clips"],
                 ["issues", "Issues"],
+                ["guardian", "Guardian clips"],
                 ["preparation", "Preparation"],
                 ["debrief", "Debrief"],
                 ["conversation", "Conversation"],
+                ["export", "Export"],
               ] as [ReportSection, string][]
             ).map(([section, label]) => (
-              <Button
+              <button
                 key={section}
-                size="sm"
-                variant="ghost"
-                className="min-h-11 shrink-0 px-3 text-xs"
+                type="button"
                 aria-current={activeSection === section ? "location" : undefined}
                 onClick={() => navigate(section)}
               >
                 {label}
-              </Button>
+              </button>
             ))}
           </nav>
+        </div>
 
         <div
           ref={body}
           className="report-body min-h-0 flex-1 overflow-y-auto scrollbar-thin [overflow-wrap:anywhere]"
         >
-          <ReportScope review={review} identity={reportIdentity} sourceName={a.sourceName || ""} referenceName={a.referenceName || ""} />
+          {/* AI Assistant at the top as the primary interactive entry point, followed by at-a-glance overview,
+              review queue, timeline, workflow evidence, and export. */}
+          <ReportAssistant active={open} apiBase={a.apiBase} contextKey={`${context}|${review?.review_version ?? ""}`} onViewEvidence={viewEvidence} />
           <ReportOverview
             stages={a.stages}
             review={review}
@@ -690,162 +734,6 @@ ${(a.liveMetrics ?? []).length ? `<div class="tiles">${metricCards}</div>` : '<p
               setOpen(false);
             } : undefined}
           />
-
-          <section
-            className="mb-6 rounded-xl border border-primary/20 bg-card p-4 sm:p-5"
-            aria-label="Shareable analysis report"
-            data-report-section="export"
-            tabIndex={-1}
-          >
-            <div className="flex items-start gap-3">
-              <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <FileText className="size-5" />
-              </div>
-              <div className="min-w-0">
-                <h3 className="text-base font-semibold tracking-tight">
-                  Export this report
-                </h3>
-                <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                  Workflow progress, captured evidence, review decisions and
-                  preparation checks in one document.
-                </p>
-              </div>
-            </div>
-            <div className="mt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
-              {prepared && (
-                <>
-                  <Button
-                    size="sm"
-                    className="col-span-2 min-h-11 min-w-0 gap-2 text-xs sm:text-sm"
-                    onClick={() => {
-                      downloadReport(prepared.file);
-                      setExportNotice("PDF downloaded.");
-                    }}
-                  >
-                    <Download className="size-4" />
-                    Download PDF
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    className="min-h-11 min-w-0 gap-1.5 whitespace-normal px-2 text-xs sm:gap-2 sm:whitespace-nowrap sm:px-3 sm:text-sm"
-                    disabled={shareBusy}
-                    onClick={() => void sharePrepared()}
-                  >
-                    {shareBusy ? (
-                      <Loader2 className="size-4 animate-spin" />
-                    ) : (
-                      <Share2 className="size-4" />
-                    )}
-                    {canShareReport(prepared.file)
-                      ? "Share PDF"
-                      : "Save to share"}
-                  </Button>
-                </>
-              )}
-              <Button
-                size="sm"
-                variant={prepared ? "outline" : "default"}
-                className={`${prepared ? "" : "col-span-2"} min-h-11 min-w-0 gap-1.5 whitespace-normal px-2 text-xs sm:gap-2 sm:whitespace-nowrap sm:px-3 sm:text-sm`}
-                disabled={!!exportBusy || !canExport}
-                onClick={() => void prepareReport("pdf")}
-              >
-                {exportBusy === "pdf" ? (
-                  <Loader2 className="size-4 animate-spin" />
-                ) : prepared ? (
-                  <RefreshCw className="size-4" />
-                ) : (
-                  <FileText className="size-4" />
-                )}
-                {prepared ? "Refresh PDF" : "Prepare PDF"}
-              </Button>
-              <Button
-                size="sm"
-                variant="outline"
-                className="col-span-2 min-h-11 min-w-0 gap-2 text-xs sm:text-sm"
-                disabled={!!exportBusy || !canExport}
-                onClick={() => void prepareReport("html")}
-              >
-                {exportBusy === "html" ? (
-                  <Loader2 className="size-4 animate-spin" />
-                ) : (
-                  <Download className="size-4" />
-                )}
-                Offline HTML
-              </Button>
-            </div>
-            {prepared && (
-              <div
-                role="status"
-                className="mt-4 flex items-start gap-2 rounded-lg border border-primary/15 bg-primary/5 p-3 text-xs leading-relaxed"
-              >
-                <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-primary" />
-                <div>
-                  <span className="font-medium">PDF ready</span> ·{" "}
-                  {(prepared.file.size / 1024).toFixed(0)} KB · Review{" "}
-                  {prepared.version}
-                  {review && review.review_version !== prepared.version && (
-                    <p className="mt-1 text-warning">
-                      New activity has been recorded. Refresh the PDF to include
-                      it.
-                    </p>
-                  )}
-                </div>
-              </div>
-            )}
-            {exportError && (
-              <p
-                role="alert"
-                className="mt-3 rounded-lg border border-destructive/20 bg-destructive/5 p-3 text-sm leading-relaxed text-destructive"
-              >
-                {exportError}
-              </p>
-            )}
-            {exportNotice && (
-              <p
-                role="status"
-                className="mt-3 text-sm leading-relaxed text-primary"
-              >
-                {exportNotice}
-              </p>
-            )}
-            {!canExport && (
-              <p className="mt-3 text-xs text-muted-foreground">
-                Load a source to prepare its report.
-              </p>
-            )}
-            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-              PDF is ready for phones, PCs and supported share menus. Offline
-              HTML preserves the report and its images without a connection.
-              Download a file to attach it in a messaging app.
-            </p>
-            <p className="mt-2 text-xs leading-relaxed text-muted-foreground">
-              PDF and Offline HTML contain current-source review records.
-              Session chat, telemetry, clips and the optional debrief are
-              included in Detailed session print.
-            </p>
-          </section>
-
-          {(a.sourceName ||
-            review?.job?.work_order ||
-            review?.job?.asset ||
-            review?.job?.operator) && (
-            <dl className="mb-6 grid grid-cols-1 gap-x-6 gap-y-3 rounded-xl border bg-muted/25 p-4 text-sm sm:grid-cols-2">
-              {[
-                ["Source", a.sourceName],
-                ["Work order", review?.job?.work_order],
-                ["Asset / workstation", review?.job?.asset],
-                ["Operator", review?.job?.operator],
-              ]
-                .filter(([, value]) => value)
-                .map(([label, value]) => (
-                  <div key={label} className="min-w-0">
-                    <dt className="text-xs text-muted-foreground">{label}</dt>
-                    <dd className="mt-1 break-words font-medium">{value}</dd>
-                  </div>
-                ))}
-            </dl>
-          )}
 
           <section
             className="mb-7"
@@ -940,7 +828,7 @@ ${(a.liveMetrics ?? []).length ? `<div class="tiles">${metricCards}</div>` : '<p
                     data-report-step={step.id}
                     tabIndex={-1}
                     open={a.stages.length <= 3 || step.id === a.currentStageId}
-                    className="group overflow-hidden rounded-xl border bg-card"
+                    className="report-step group overflow-hidden rounded-xl border bg-card"
                   >
                     <summary className="report-step-summary grid cursor-pointer list-none grid-cols-[2rem_minmax(0,1fr)_1rem] items-center gap-x-3 gap-y-2 p-4 marker:hidden sm:grid-cols-[2rem_minmax(0,1fr)_auto_1rem] [&::-webkit-details-marker]:hidden">
                       <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted text-xs font-semibold text-muted-foreground tabular-nums">
@@ -1023,7 +911,10 @@ ${(a.liveMetrics ?? []).length ? `<div class="tiles">${metricCards}</div>` : '<p
                               <p className="min-w-0 flex-[1_1_180px] text-sm leading-relaxed">
                                 {criterion.label}
                               </p>
-                              <span className="rounded-md bg-muted px-2 py-1 text-xs capitalize text-muted-foreground">
+                              <span
+                                data-status={criterion.status}
+                                className="report-criterion-badge rounded-full bg-muted px-2.5 py-0.5 text-xs font-semibold capitalize text-muted-foreground"
+                              >
                                 {criterionLabel(criterion.status)}
                               </span>
                             </div>
@@ -1180,7 +1071,9 @@ ${(a.liveMetrics ?? []).length ? `<div class="tiles">${metricCards}</div>` : '<p
             <SectionTitle
               icon={<ShieldAlert className="size-4" />}
               title="Guardian debrief"
-              description="Recorded-data summary; preparing it does not run new AI analysis. Guardian checks use the current source. Session chat may include earlier sources."
+              description={debriefEngine === "openai"
+                ? "OpenAI drafts the debrief from recorded evidence; each statement is checked against the records and recorded confirmations stay unchanged. Guardian checks use the current source."
+                : "Recorded-data summary; preparing it does not run new AI analysis. Guardian checks use the current source. Session chat may include earlier sources."}
               action={
                 <Button
                   size="sm"
@@ -1195,6 +1088,15 @@ ${(a.liveMetrics ?? []).length ? `<div class="tiles">${metricCards}</div>` : '<p
                   {ai ? "Refresh debrief" : "Prepare debrief"}
                 </Button>
               }
+            />
+            <EngineToggle
+              compact
+              label="Debrief engine"
+              value={debriefEngine}
+              onChange={reportEngine.setEngine}
+              disabled={aiBusy}
+              onRetry={() => void reportEngine.retry()}
+              states={{ device: "ready", openai: engineStateOf("openai", debriefCloud, false) }}
             />
             {aiError && (
               <p
@@ -1231,9 +1133,17 @@ ${(a.liveMetrics ?? []).length ? `<div class="tiles">${metricCards}</div>` : '<p
               </div>
             ) : ai ? (
               <>
+                {ai.engine && (
+                  <div className="report-debrief-engine mb-2" aria-label="Debrief engine">
+                    <EngineBadge answer={ai} />
+                  </div>
+                )}
                 <p className="rounded-xl border bg-card p-4 text-sm leading-relaxed">
                   {ai.overall}
                 </p>
+                {ai.warnings?.map((warning, index) => (
+                  <p key={index} className="mt-2 text-xs text-muted-foreground">{warning}</p>
+                ))}
                 <div className="mt-3 grid gap-3 sm:grid-cols-2">
                   <div className="rounded-xl border border-warning/20 bg-warning/5 p-4">
                     <h4 className="mb-3 text-sm font-semibold">
@@ -1406,6 +1316,143 @@ ${(a.liveMetrics ?? []).length ? `<div class="tiles">${metricCards}</div>` : '<p
             </section>
           )}
 
+          <section
+            className="report-group report-export"
+            aria-label="Shareable analysis report"
+            data-report-section="export"
+            tabIndex={-1}
+          >
+            <SectionTitle
+              icon={<FileText className="size-4" />}
+              title="Export this report"
+              description="Workflow progress, captured evidence, review decisions and preparation checks in one document."
+            />
+            <div className="report-export-actions">
+              {prepared && (
+                <>
+                  <button
+                    type="button"
+                    className="report-btn report-btn-filled"
+                    onClick={() => {
+                      downloadReport(prepared.file);
+                      setExportNotice("PDF downloaded.");
+                    }}
+                  >
+                    <Download aria-hidden="true" />
+                    Download PDF
+                  </button>
+                  <button
+                    type="button"
+                    className="report-btn report-btn-tinted"
+                    disabled={shareBusy}
+                    onClick={() => void sharePrepared()}
+                  >
+                    {shareBusy ? (
+                      <Loader2 className="animate-spin" aria-hidden="true" />
+                    ) : (
+                      <Share2 aria-hidden="true" />
+                    )}
+                    {canShareReport(prepared.file)
+                      ? "Share PDF"
+                      : "Save to share"}
+                  </button>
+                </>
+              )}
+              <button
+                type="button"
+                className={`report-btn ${prepared ? "report-btn-gray" : "report-btn-filled"}`}
+                disabled={!!exportBusy || !canExport}
+                onClick={() => void prepareReport("pdf")}
+              >
+                {exportBusy === "pdf" ? (
+                  <Loader2 className="animate-spin" aria-hidden="true" />
+                ) : prepared ? (
+                  <RefreshCw aria-hidden="true" />
+                ) : (
+                  <FileText aria-hidden="true" />
+                )}
+                {prepared ? "Refresh PDF" : "Prepare PDF"}
+              </button>
+              <button
+                type="button"
+                className="report-btn report-btn-tinted"
+                disabled={!!exportBusy || !canExport}
+                onClick={() => void prepareReport("html")}
+              >
+                {exportBusy === "html" ? (
+                  <Loader2 className="animate-spin" aria-hidden="true" />
+                ) : (
+                  <Download aria-hidden="true" />
+                )}
+                Offline HTML
+              </button>
+            </div>
+            {prepared && (
+              <div role="status" className="report-export-status">
+                <CheckCircle2 aria-hidden="true" />
+                <div>
+                  <span className="font-medium">PDF ready</span> ·{" "}
+                  {(prepared.file.size / 1024).toFixed(0)} KB · Review{" "}
+                  {prepared.version}
+                  {review && review.review_version !== prepared.version && (
+                    <p className="mt-1 text-warning">
+                      New activity has been recorded. Refresh the PDF to include
+                      it.
+                    </p>
+                  )}
+                </div>
+              </div>
+            )}
+            {exportError && (
+              <p role="alert" className="report-alert">
+                {exportError}
+              </p>
+            )}
+            {exportNotice && (
+              <p role="status" className="report-notice">
+                {exportNotice}
+              </p>
+            )}
+            {!canExport && (
+              <p className="report-export-note">
+                Load a source to prepare its report.
+              </p>
+            )}
+            <p className="report-export-note">
+              PDF is ready for phones, PCs and supported share menus. Offline
+              HTML preserves the report and its images without a connection.
+              Download a file to attach it in a messaging app.
+            </p>
+            <p className="report-export-note">
+              PDF and Offline HTML contain current-source review records.
+              Session chat, telemetry, clips and the optional debrief are
+              included in Detailed session print.
+            </p>
+          </section>
+
+          {(a.sourceName ||
+            review?.job?.work_order ||
+            review?.job?.asset ||
+            review?.job?.operator) && (
+            <dl className="report-group grid grid-cols-1 gap-x-6 gap-y-3 text-sm sm:grid-cols-2">
+              {[
+                ["Source", a.sourceName],
+                ["Work order", review?.job?.work_order],
+                ["Asset / workstation", review?.job?.asset],
+                ["Operator", review?.job?.operator],
+              ]
+                .filter(([, value]) => value)
+                .map(([label, value]) => (
+                  <div key={label} className="min-w-0">
+                    <dt className="text-xs text-muted-foreground">{label}</dt>
+                    <dd className="mt-1 break-words font-medium">{value}</dd>
+                  </div>
+                ))}
+            </dl>
+          )}
+
+          <ReportScope review={review} identity={reportIdentity} sourceName={a.sourceName || ""} referenceName={a.referenceName || ""} />
+
           <section aria-label="Metrics overview">
             <SectionTitle
               icon={<Activity className="size-4" />}
@@ -1468,15 +1515,14 @@ ${(a.liveMetrics ?? []).length ? `<div class="tiles">${metricCards}</div>` : '<p
           <p className="max-w-xl text-xs leading-relaxed text-muted-foreground">
             Recorded samples · AI and manual confirmations labeled.
           </p>
-          <Button
-            size="sm"
-            variant="ghost"
-            className="min-h-11 shrink-0 gap-2 text-xs"
+          <button
+            type="button"
+            className="report-btn report-btn-plain shrink-0"
             onClick={openPrintable}
           >
-            <Printer className="size-4" />
+            <Printer aria-hidden="true" />
             Detailed session print
-          </Button>
+          </button>
           {printError && (
             <p
               role="alert"

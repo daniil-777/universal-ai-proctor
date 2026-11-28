@@ -1,0 +1,107 @@
+{
+  "name": "@cueveris/document-intelligence",
+  "version": "0.4.0",
+  "description": "Browser-native document processing and evidence-based video stage decisions for Cueveris",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./formats": {
+      "types": "./dist/formats/index.d.ts",
+      "import": "./dist/formats/index.js"
+    },
+    "./learned": {
+      "types": "./dist/learned/index.d.ts",
+      "import": "./dist/learned/index.js"
+    },
+    "./workflow": {
+      "types": "./dist/workflow/index.d.ts",
+      "import": "./dist/workflow/index.js"
+    },
+    "./localReader": {
+      "browser": {
+        "types": "./dist/localReader.d.ts",
+        "import": "./dist/localReader.js"
+      },
+      "node": {
+        "types": "./dist/nativeReader.d.ts",
+        "import": "./dist/nativeReader.js"
+      },
+      "default": "./dist/localReader.js"
+    },
+    "./prepare-assets": {
+      "types": "./scripts/prepare-assets.d.mts",
+      "import": "./scripts/prepare-assets.mjs"
+    },
+    "./browser": {
+      "types": "./dist/browser/index.d.ts",
+      "import": "./dist/browser/index.js"
+    },
+    "./decision": {
+      "types": "./dist/decision/index.d.ts",
+      "import": "./dist/decision/index.js"
+    },
+    "./nativeReader": {
+      "types": "./dist/nativeReader.d.ts",
+      "import": "./dist/nativeReader.js"
+    },
+    "./limits": {
+      "types": "./dist/limits.d.ts",
+      "import": "./dist/limits.js"
+    },
+    "./fields": {
+      "types": "./dist/fields/index.d.ts",
+      "import": "./dist/fields/index.js"
+    }
+  },
+  "scripts": {
+    "prepare-assets": "node scripts/prepare-assets.mjs",
+    "start:reader": "node scripts/start-local-reader.mjs",
+    "test": "node --disable-warning=ExperimentalWarning --experimental-strip-types --test 'tests/**/*.test.*'",
+    "test:formats:browser": "node tests/formats/browser.mjs",
+    "build": "node scripts/build.mjs",
+    "prepack": "npm run build",
+    "benchmark:browser": "node benchmarks/browser.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "4.3.1",
+    "@noble/hashes": "2.4.0",
+    "@tesseract.js-data/deu": "1.0.0",
+    "@tesseract.js-data/eng": "1.0.0",
+    "@tesseract.js-data/fra": "1.0.0",
+    "@tesseract.js-data/ita": "1.0.0",
+    "@tesseract.js-data/spa": "1.0.0",
+    "@xmldom/xmldom": "0.9.12",
+    "fflate": "0.8.3",
+    "onnxruntime-web": "1.31.1",
+    "parse5": "7.3.0",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.5.438",
+    "tesseract.js": "7.0.0",
+    "tesseract.js-core": "7.0.0",
+    "utif2": "4.1.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.61.1",
+    "typescript": "5.8.3",
+    "vite": "6.4.3"
+  },
+  "files": [
+    "dist",
+    "src",
+    "scripts",
+    "assets",
+    "examples",
+    "research",
+    "tests",
+    "training",
+    "README.md",
+    "tsconfig.build.json",
+    "benchmarks"
+  ]
+}

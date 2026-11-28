@@ -16,6 +16,7 @@ import { useAppearance } from "@/lib/useAppearance";
 import { GuidanceGoals } from "./GuidanceGoals";
 import { IntroTour } from "./IntroTour";
 import { ManufacturingReference } from "./ManufacturingReference";
+import { DocumentImport } from "./documents/DocumentImport";
 import { SampleDocumentSelect } from "./SampleDocumentSelect";
 import { SampleVideoSelect } from "./SampleVideoSelect";
 import { VideoLibraryLink } from "./VideoLibraryLink";
@@ -39,10 +40,12 @@ export function IntroPage() {
   const [busy, setBusy] = useState(false);
   const [referenceOpen, setReferenceOpen] = useState(false);
   const [dark, setDark] = useAppearance();
+  const selectedSource = a.deviceGuide.video ? 'video' : a.sourceKind;
   const camera = async (screen = false) => {
     setBusy(true);
     try {
       if (await a.startLiveVideo(screen ? "screen" : "camera")) {
+        a.deviceGuide.setVideo(null);
         a.setVideoUrl(null);
         a.resetSource(
           screen ? "screen" : "camera",
@@ -53,9 +56,15 @@ export function IntroPage() {
       setBusy(false);
     }
   };
-  const enter = () => {
+  const enter = async () => {
+    if (a.deviceGuide.open && a.deviceGuide.guide) { a.setIntroDone(true); return; }
+    const file = a.deviceGuide.video;
+    if (file) {
+      if (!await a.loadVideo(file)) return;
+      a.deviceGuide.setVideo(null);
+    }
     a.setIntroDone(true);
-    if (a.sourceKind) a.setRunning(true);
+    if (file || a.sourceKind) a.setRunning(true);
   };
   return (
     <div className="intro-page min-h-screen bg-background text-foreground">
@@ -75,7 +84,7 @@ export function IntroPage() {
         </div>
       </header>
       <main className="intro-main">
-        <BackendConnectionNotice />
+        {!a.deviceGuide.open && <BackendConnectionNotice />}
         <div className="intro-hero">
           <div className="intro-hero-copy">
             <div className="intro-eyebrow">
@@ -157,21 +166,21 @@ export function IntroPage() {
             ].map((card) => (
               <button
                 key={card.id}
-                aria-pressed={a.sourceKind === card.id}
+                aria-pressed={selectedSource === card.id}
                 disabled={
                   busy ||
                   (card.id === "screen" &&
                     !navigator.mediaDevices?.getDisplayMedia)
                 }
                 onClick={card.action}
-                className={`intro-source-card text-left border p-5 transition-colors hover:border-primary/60 hover:bg-primary/5 ${a.sourceKind === card.id ? "border-primary bg-primary/5" : "bg-card border-border"}`}
+                className={`intro-source-card text-left border p-5 transition-colors hover:border-primary/60 hover:bg-primary/5 ${selectedSource === card.id ? "border-primary bg-primary/5" : "bg-card border-border"}`}
               >
                 <span className="h-10 w-10 grid place-items-center rounded-xl bg-primary/10 text-primary mb-4">
                   {card.icon}
                 </span>
                 <div className="font-semibold text-sm flex items-center gap-2">
                   {card.title}
-                  {a.sourceKind === card.id && (
+                  {selectedSource === card.id && (
                     <Check className="h-4 w-4 text-primary" />
                   )}
                 </div>
@@ -192,7 +201,7 @@ export function IntroPage() {
             hidden
             onChange={(e) => {
               const f = e.target.files?.[0];
-              if (f) void a.loadVideo(f);
+              if (f) { a.stopLiveVideo(); a.deviceGuide.setVideo(f); }
               e.target.value = "";
             }}
           />
@@ -207,15 +216,15 @@ export function IntroPage() {
             hidden
             onChange={(e) => {
               const f = e.target.files?.[0];
-              if (f) void a.loadGuidance(f);
+              if (f) { a.deviceGuide.setOpen(false); void a.loadGuidance(f); }
               e.target.value = "";
             }}
           />
-          {a.sourceName && (
+          {(a.deviceGuide.video || a.sourceName) && (
             <div className="mt-3 text-xs text-primary flex items-start gap-2 min-w-0">
               <Check className="h-3.5 w-3.5 shrink-0" />
               <span className="intro-loaded-name min-w-0">
-                {a.sourceName}
+                {a.deviceGuide.video?.name || a.sourceName}
                 {a.uploading && (
                   <span className="text-muted-foreground">
                     {" "}· preparing server copy for clips
@@ -230,6 +239,8 @@ export function IntroPage() {
               Add your instructions <small>Optional</small>
             </h3>
           </div>
+          <DocumentImport />
+          <details className="doc-server-options"><summary>Use a sample or a text guide with server analysis</summary>
           <section className="intro-document border bg-card p-5 flex flex-col md:flex-row gap-5 items-start md:items-center">
             <div className="flex gap-3 flex-1 min-w-0 w-full">
               <div className="h-10 w-10 shrink-0 grid place-items-center bg-muted rounded-xl text-primary">
@@ -237,20 +248,15 @@ export function IntroPage() {
               </div>
               <div className="min-w-0 flex-1">
                 <h2 className="font-semibold text-sm">
-                  Add a guidance document{" "}
+                  Server guidance document{" "}
                   <span className="font-normal text-muted-foreground">
                     · optional
                   </span>
                 </h2>
                 <p className="text-xs text-muted-foreground mt-1.5 leading-relaxed">
-                  Key actions become editable steps on the right. Completion
-                  criteria and principles stay alongside your video.
+                  This option sends a text guide to the configured Cueveris server for provider-based video analysis.
                 </p>
-                {a.referenceName && (
-                  <p className="intro-loaded-name mt-2 text-xs font-medium text-primary">
-                    {a.referenceName} · {a.stages.length} steps extracted
-                  </p>
-                )}
+
               </div>
             </div>
             <div className="flex flex-col gap-2 w-full md:w-56">
@@ -267,10 +273,6 @@ export function IntroPage() {
                 )}
                 Upload guidance
               </Button>
-              <SampleDocumentSelect
-                label="Choose a sample guidance document"
-                placeholder="Choose a sample document"
-              />
               {a.referenceName && (
                 <button
                   className="text-xs text-muted-foreground hover:text-primary"
@@ -281,6 +283,16 @@ export function IntroPage() {
               )}
             </div>
           </section>
+          </details>
+          {!(a.deviceGuide.open && a.deviceGuide.guide) && <div className="mt-2 max-w-sm">
+            <SampleDocumentSelect label="Choose a sample guidance document" placeholder="Choose a sample document" />
+          </div>}
+                {a.referenceName && (
+                  <p className="intro-loaded-name mt-2 text-xs font-medium text-primary">
+                    {a.referenceName} · {a.stages.length} steps extracted
+                  </p>
+                )}
+          {!(a.deviceGuide.guide && a.deviceGuide.open) && <>
           <div className="intro-step-heading mt-7">
             <span>3</span>
             <h3>Set your guidance</h3>
@@ -333,6 +345,7 @@ export function IntroPage() {
             </div>
             <GuidanceGoals />
           </div>
+          </>}
           <div className="intro-launch mt-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
               <Plug className="h-3.5 w-3.5" />
@@ -341,7 +354,7 @@ export function IntroPage() {
             <Button
               className="h-11 px-6 gap-2 rounded-xl shrink-0 w-full sm:w-auto"
               onClick={enter}
-              disabled={busy || a.referenceLoading}
+              disabled={busy || a.referenceLoading || !!a.deviceGuide.progress}
             >
               Open workspace
               <ArrowRight className="h-4 w-4" />

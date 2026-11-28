@@ -1,3 +1,4 @@
+import { randomUuid } from "@/lib/uuid";
 import { apiFetch, sessionId } from "@/lib/api";
 import { appRoute } from "@/lib/deployment";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -245,10 +246,10 @@ export function ChatDock({ embedded = false }: { embedded?: boolean }) {
     const current = () => latestContext.current === context;
     const latestQuestion = () =>
       current() && questionGeneration.current === generation;
-    const id = crypto.randomUUID();
+    const id = randomUuid();
     a.pushChat({ id, role: "user", text: t, ts: Date.now() });
     setText("");
-    const aid = crypto.randomUUID();
+    const aid = randomUuid();
     a.pushChat({
       id: aid,
       role: "assistant",
@@ -474,7 +475,7 @@ export function ChatDock({ embedded = false }: { embedded?: boolean }) {
             // Full transparency record: the exact prompt + previews of the frames sent.
             if (payload.prompt) {
               a.pushPromptLog({
-                id: crypto.randomUUID(),
+                id: randomUuid(),
                 ts: Date.now(),
                 question: t,
                 prompt: payload.prompt,
@@ -705,11 +706,19 @@ export function ChatDock({ embedded = false }: { embedded?: boolean }) {
             </div>
 
             <div className="mt-2 min-h-[1.75rem]">
-              {listener.phase === "armed" ? (
+              {listener.phase === "armed" && listener.question ? (
                 <div className="rounded-lg bg-card border border-primary/30 px-2.5 py-1.5 text-sm shadow-sm animate-slide-up">
                   <span className="text-primary/60 mr-0.5">“</span>
                   {listener.question}
                   <span className="text-primary/60 ml-0.5">”</span>
+                </div>
+              ) : listener.phase === "armed" || listener.armed ? (
+                <div
+                  data-testid="listener-armed"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary animate-slide-up"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" aria-hidden />
+                  Armed — ask your question now
                 </div>
               ) : listener.interim ? (
                 <div className="text-sm text-muted-foreground italic line-clamp-2">
@@ -719,8 +728,22 @@ export function ChatDock({ embedded = false }: { embedded?: boolean }) {
                 <div className="text-[11px] text-muted-foreground">
                   Say <span className="text-primary font-medium">“Hey…”</span>{" "}
                   or <span className="text-primary font-medium">“Hi…”</span> to
-                  ask — I capture the question when you pause.
+                  ask — I capture the question when you pause. A bare “Hey”
+                  arms me for a few seconds.
                 </div>
+              )}
+            </div>
+            <div
+              data-testid="listener-heard"
+              aria-live="polite"
+              className="mt-1 truncate text-[11px] text-muted-foreground"
+              title={listener.heard || undefined}
+            >
+              Heard:{" "}
+              {listener.heard ? (
+                <span className="text-foreground/80">“{listener.heard}”</span>
+              ) : (
+                <span className="italic">nothing yet</span>
               )}
             </div>
             {listener.error && (

@@ -1,0 +1,3 @@
+Stage,Action,Tools,Criteria
+Scan blue barcode,Scan the incoming blue barcode,Barcode scanner,The readable lot matches the release card
+Attach green label,Attach the dispatch label,Green label,The green label is visible on the carton

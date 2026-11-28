@@ -17,6 +17,8 @@
     "noUnusedLocals": false,
     "noUnusedParameters": false,
     "paths": {
+      "@cueveris/document-intelligence": ["../packages/document-intelligence/src/index.ts"],
+      "@cueveris/document-intelligence/*": ["../packages/document-intelligence/src/*"],
       "@/*": [
         "./src/*"
       ]

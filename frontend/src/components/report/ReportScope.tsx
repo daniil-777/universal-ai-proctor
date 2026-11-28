@@ -8,7 +8,7 @@ export function ReportScope({ review, identity, sourceName, referenceName }: {
   const retention = review?.retention;
   const omitted = !!retention && (retention.dropped_events > 0 || retention.dropped_thumbnails > 0 || retention.dropped_exceptions > 0);
   return <aside className="report-scope" aria-label="Evidence scope and report identity">
-    <div className="report-section-heading"><div><span className="report-kicker">Evidence scope</span><h3>What this snapshot contains</h3></div>
+    <div className="report-section-heading"><div><span className="report-kicker">About this report</span><h3>What this snapshot contains</h3></div>
       {review && <span className="report-small-count">Review {review.review_version}</span>}</div>
     <p className="report-caption">Retained samples and operator records describe this source. They do not establish continuous coverage or certify the process.</p>
     {review ? <dl className="report-scope-counts">

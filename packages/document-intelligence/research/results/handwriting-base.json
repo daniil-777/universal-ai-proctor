@@ -1,0 +1,21 @@
+{
+  "runs": [
+    {
+      "ms": 1109,
+      "text": [
+        "Mr. Boun commented icily."
+      ],
+      "warnings": []
+    },
+    {
+      "ms": 85,
+      "text": [
+        "Mr. Boun commented icily."
+      ],
+      "warnings": []
+    }
+  ],
+  "status": "passed",
+  "foreignRequests": 0,
+  "modelLoads": 1
+}

@@ -1,0 +1,1355 @@
+{
+  "release": "0.3.0",
+  "date": "2026-11-28",
+  "runtime": "Chrome 158.0.8127.88",
+  "objective": "Exact document fields and ordered procedural stages. Precision and recall measured separately. Operator-confirmed video remains a downstream consumer.",
+  "stagePDF": {
+    "baseline": [
+      {
+        "id": 120635,
+        "revision": 1540463,
+        "pdfSha256": "562829a96b2d60aaf42d77d67e5a0a62ad060f629bdad89263442c11efc501e8",
+        "gold": 5,
+        "extracted": 0,
+        "matched": 0,
+        "inSourceOrder": true,
+        "elapsedMs": 4580
+      },
+      {
+        "id": 4758,
+        "revision": 856079,
+        "pdfSha256": "bf9312aa19e8a57c4799b989d63b538a45591c262e3249778f010ce3b2631a78",
+        "gold": 10,
+        "extracted": 0,
+        "matched": 0,
+        "inSourceOrder": true,
+        "elapsedMs": 6482
+      },
+      {
+        "id": 130572,
+        "revision": 1525458,
+        "pdfSha256": "53f1ce114bed65a48e615e9d3a1f0cfc1c1a10c1ed3c93dbaf5b5d25248f7b6e",
+        "gold": 7,
+        "extracted": 5,
+        "matched": 4,
+        "inSourceOrder": true,
+        "elapsedMs": 6484
+      },
+      {
+        "id": 183846,
+        "revision": 2144117,
+        "pdfSha256": "2b440ff6f7834335a3b8cc552af00e4bd311f036900e9a6174c6fb28c68a4db9",
+        "gold": 2,
+        "extracted": 0,
+        "matched": 0,
+        "inSourceOrder": true,
+        "elapsedMs": 2390
+      },
+      {
+        "id": 140354,
+        "revision": 1765712,
+        "pdfSha256": "e68237476b8b45308bbd779db74e5c7f374b7296cc726b6d2e201b20b3aa77ea",
+        "gold": 8,
+        "extracted": 8,
+        "matched": 8,
+        "inSourceOrder": true,
+        "elapsedMs": 4899
+      }
+    ],
+    "afterExactCoordinateDeduplication": [
+      {
+        "id": 120635,
+        "revision": 1540463,
+        "pdfSha256": "562829a96b2d60aaf42d77d67e5a0a62ad060f629bdad89263442c11efc501e8",
+        "gold": 5,
+        "extracted": 10,
+        "matched": 5,
+        "inSourceOrder": true,
+        "elapsedMs": 9346
+      },
+      {
+        "id": 4758,
+        "revision": 856079,
+        "pdfSha256": "bf9312aa19e8a57c4799b989d63b538a45591c262e3249778f010ce3b2631a78",
+        "gold": 10,
+        "extracted": 12,
+        "matched": 6,
+        "inSourceOrder": true,
+        "elapsedMs": 11517
+      },
+      {
+        "id": 130572,
+        "revision": 1525458,
+        "pdfSha256": "53f1ce114bed65a48e615e9d3a1f0cfc1c1a10c1ed3c93dbaf5b5d25248f7b6e",
+        "gold": 7,
+        "extracted": 5,
+        "matched": 4,
+        "inSourceOrder": true,
+        "elapsedMs": 10160
+      },
+      {
+        "id": 183846,
+        "revision": 2144117,
+        "pdfSha256": "2b440ff6f7834335a3b8cc552af00e4bd311f036900e9a6174c6fb28c68a4db9",
+        "gold": 2,
+        "extracted": 3,
+        "matched": 2,
+        "inSourceOrder": true,
+        "elapsedMs": 3654
+      },
+      {
+        "id": 140354,
+        "revision": 1765712,
+        "pdfSha256": "e68237476b8b45308bbd779db74e5c7f374b7296cc726b6d2e201b20b3aa77ea",
+        "gold": 8,
+        "extracted": 8,
+        "matched": 8,
+        "inSourceOrder": true,
+        "elapsedMs": 7231
+      }
+    ],
+    "release": [
+      {
+        "id": 120635,
+        "revision": 1540463,
+        "pdfSha256": "562829a96b2d60aaf42d77d67e5a0a62ad060f629bdad89263442c11efc501e8",
+        "gold": 5,
+        "extracted": 5,
+        "matched": 5,
+        "inSourceOrder": true,
+        "elapsedMs": 6034
+      },
+      {
+        "id": 4758,
+        "revision": 856079,
+        "pdfSha256": "bf9312aa19e8a57c4799b989d63b538a45591c262e3249778f010ce3b2631a78",
+        "gold": 10,
+        "extracted": 10,
+        "matched": 10,
+        "inSourceOrder": true,
+        "elapsedMs": 8647
+      },
+      {
+        "id": 130572,
+        "revision": 1525458,
+        "pdfSha256": "53f1ce114bed65a48e615e9d3a1f0cfc1c1a10c1ed3c93dbaf5b5d25248f7b6e",
+        "gold": 7,
+        "extracted": 7,
+        "matched": 7,
+        "inSourceOrder": true,
+        "elapsedMs": 8881
+      },
+      {
+        "id": 183846,
+        "revision": 2144117,
+        "pdfSha256": "2b440ff6f7834335a3b8cc552af00e4bd311f036900e9a6174c6fb28c68a4db9",
+        "gold": 2,
+        "extracted": 2,
+        "matched": 2,
+        "inSourceOrder": true,
+        "elapsedMs": 3150
+      },
+      {
+        "id": 140354,
+        "revision": 1765712,
+        "pdfSha256": "e68237476b8b45308bbd779db74e5c7f374b7296cc726b6d2e201b20b3aa77ea",
+        "gold": 8,
+        "extracted": 8,
+        "matched": 8,
+        "inSourceOrder": true,
+        "elapsedMs": 6497
+      }
+    ],
+    "heldOutRelease": [
+      {
+        "id": 143667,
+        "revision": 1985122,
+        "pdfSha256": "3d5c3ab939a5fc34d388d47c4c6af89d7d97704b2340770db3786ddaa12fb08e",
+        "gold": 11,
+        "extracted": 11,
+        "matched": 11,
+        "inSourceOrder": true,
+        "elapsedMs": 5183
+      },
+      {
+        "id": 169519,
+        "revision": 2026804,
+        "pdfSha256": "b9d2c6aa0b2b47cf586e031d9bd7572cb071e535756b83cc6c1cba1d5512f573",
+        "gold": 7,
+        "extracted": 7,
+        "matched": 7,
+        "inSourceOrder": true,
+        "elapsedMs": 3501
+      },
+      {
+        "id": 3677,
+        "revision": 354548,
+        "pdfSha256": "c0727797cb20a3027971f134118e2e376f27fe0283fccccc4e9029c17775ef32",
+        "gold": 4,
+        "extracted": 4,
+        "matched": 4,
+        "inSourceOrder": true,
+        "elapsedMs": 5463
+      }
+    ]
+  },
+  "dita": {
+    "source": "DITA-OT documentation, original task topics",
+    "archiveSha256": "19a1856e1dfef46ccc2ece2e1b938d26ef7454dd78ad661f208e915e95852016",
+    "documents": 40,
+    "authoredSteps": 136,
+    "commandsWithoutLocalText": 13,
+    "extracted": 123,
+    "exactMatched": 123,
+    "documentsWithAllLocalCommandsInOrder": 40
+  },
+  "fillablePDF": {
+    "baseline": [
+      {
+        "file": "fw9-filled.pdf",
+        "originalSha256": "2d420cbb4123dcf1fb82595b2359cfbb5d81f00b9df9d359fcc7af361d093f53",
+        "gold": 15,
+        "fieldsWithAuthoredLabels": 15,
+        "widgets": {
+          "extracted": 15,
+          "correct": 0
+        },
+        "allExportedFields": {
+          "extracted": 31,
+          "correct": 0
+        },
+        "review": 0
+      },
+      {
+        "file": "f8822-filled.pdf",
+        "originalSha256": "200ec0db82a1f8ea0c37f5ffdad562926dfe26c1d537ff701755989ce4197be6",
+        "gold": 22,
+        "fieldsWithAuthoredLabels": 22,
+        "widgets": {
+          "extracted": 22,
+          "correct": 0
+        },
+        "allExportedFields": {
+          "extracted": 25,
+          "correct": 0
+        },
+        "review": 0
+      }
+    ],
+    "captionsAlone": [
+      {
+        "file": "fw9-filled.pdf",
+        "originalSha256": "2d420cbb4123dcf1fb82595b2359cfbb5d81f00b9df9d359fcc7af361d093f53",
+        "gold": 15,
+        "fieldsWithAuthoredLabels": 15,
+        "widgets": {
+          "extracted": 15,
+          "correct": 15
+        },
+        "allExportedFields": {
+          "extracted": 32,
+          "correct": 15
+        },
+        "review": 0
+      },
+      {
+        "file": "f8822-filled.pdf",
+        "originalSha256": "200ec0db82a1f8ea0c37f5ffdad562926dfe26c1d537ff701755989ce4197be6",
+        "gold": 22,
+        "fieldsWithAuthoredLabels": 22,
+        "widgets": {
+          "extracted": 22,
+          "correct": 22
+        },
+        "allExportedFields": {
+          "extracted": 25,
+          "correct": 22
+        },
+        "review": 1
+      }
+    ],
+    "release": [
+      {
+        "file": "fw9-filled.pdf",
+        "originalSha256": "2d420cbb4123dcf1fb82595b2359cfbb5d81f00b9df9d359fcc7af361d093f53",
+        "gold": 15,
+        "fieldsWithAuthoredLabels": 15,
+        "widgets": {
+          "extracted": 15,
+          "correct": 15
+        },
+        "allExportedFields": {
+          "extracted": 15,
+          "correct": 15
+        },
+        "review": 17
+      },
+      {
+        "file": "f8822-filled.pdf",
+        "originalSha256": "200ec0db82a1f8ea0c37f5ffdad562926dfe26c1d537ff701755989ce4197be6",
+        "gold": 22,
+        "fieldsWithAuthoredLabels": 22,
+        "widgets": {
+          "extracted": 22,
+          "correct": 22
+        },
+        "allExportedFields": {
+          "extracted": 22,
+          "correct": 22
+        },
+        "review": 4
+      }
+    ],
+    "routingValidationBeforeFix": [
+      {
+        "file": "f4506t-filled.pdf",
+        "originalSha256": "4de7303eee766f31deb9afbb66aa538e8e04909d31307c494b328e69fbbe634e",
+        "gold": 22,
+        "fieldsWithAuthoredLabels": 22,
+        "widgets": {
+          "extracted": 22,
+          "correct": 22
+        },
+        "allExportedFields": {
+          "extracted": 33,
+          "correct": 22
+        },
+        "review": 3
+      },
+      {
+        "file": "f843-filled.pdf",
+        "originalSha256": "03ca49bde54cbde77b927968f632f459eb83506de5dde29e874fb59d4dd95bfc",
+        "gold": 42,
+        "fieldsWithAuthoredLabels": 42,
+        "widgets": {
+          "extracted": 42,
+          "correct": 42
+        },
+        "allExportedFields": {
+          "extracted": 42,
+          "correct": 42
+        },
+        "review": 2
+      }
+    ],
+    "routingValidationRelease": [
+      {
+        "file": "f4506t-filled.pdf",
+        "originalSha256": "4de7303eee766f31deb9afbb66aa538e8e04909d31307c494b328e69fbbe634e",
+        "gold": 22,
+        "fieldsWithAuthoredLabels": 22,
+        "widgets": {
+          "extracted": 22,
+          "correct": 22
+        },
+        "allExportedFields": {
+          "extracted": 22,
+          "correct": 22
+        },
+        "review": 14
+      },
+      {
+        "file": "f843-filled.pdf",
+        "originalSha256": "03ca49bde54cbde77b927968f632f459eb83506de5dde29e874fb59d4dd95bfc",
+        "gold": 42,
+        "fieldsWithAuthoredLabels": 42,
+        "widgets": {
+          "extracted": 42,
+          "correct": 42
+        },
+        "allExportedFields": {
+          "extracted": 42,
+          "correct": 42
+        },
+        "review": 2
+      }
+    ],
+    "heldOutRelease": [
+      {
+        "file": "f8821-filled.pdf",
+        "originalSha256": "8c9561c2059c30866d8e80e8db85e3847d68e6fa74cebf4062d6dadca372799c",
+        "gold": 33,
+        "fieldsWithAuthoredLabels": 33,
+        "widgets": {
+          "extracted": 33,
+          "correct": 33
+        },
+        "allExportedFields": {
+          "extracted": 33,
+          "correct": 33
+        },
+        "review": 1
+      },
+      {
+        "file": "f2848-filled.pdf",
+        "originalSha256": "14377021f95856c453d903aae6a178d8371b3a96e65c28418862394d9f8c2d8e",
+        "gold": 70,
+        "fieldsWithAuthoredLabels": 70,
+        "widgets": {
+          "extracted": 70,
+          "correct": 70
+        },
+        "allExportedFields": {
+          "extracted": 70,
+          "correct": 70
+        },
+        "review": 7
+      }
+    ]
+  },
+  "workcards": {
+    "baseline": {
+      "text": {
+        "stages": {
+          "gold": 18,
+          "extracted": 18,
+          "correct": 18
+        },
+        "fields": {
+          "gold": 30,
+          "extracted": 30,
+          "correct": 30
+        },
+        "documents": 6,
+        "ordered": 6
+      },
+      "html": {
+        "stages": {
+          "gold": 18,
+          "extracted": 0,
+          "correct": 0
+        },
+        "fields": {
+          "gold": 30,
+          "extracted": 0,
+          "correct": 0
+        },
+        "documents": 6,
+        "ordered": 0
+      },
+      "png": {
+        "stages": {
+          "gold": 18,
+          "extracted": 18,
+          "correct": 18
+        },
+        "fields": {
+          "gold": 30,
+          "extracted": 30,
+          "correct": 30
+        },
+        "documents": 6,
+        "ordered": 6
+      },
+      "jpeg": {
+        "stages": {
+          "gold": 18,
+          "extracted": 18,
+          "correct": 18
+        },
+        "fields": {
+          "gold": 30,
+          "extracted": 30,
+          "correct": 30
+        },
+        "documents": 6,
+        "ordered": 6
+      }
+    },
+    "release": {
+      "text": {
+        "stages": {
+          "gold": 18,
+          "extracted": 18,
+          "correct": 18
+        },
+        "fields": {
+          "gold": 30,
+          "extracted": 30,
+          "correct": 30
+        },
+        "documents": 6,
+        "ordered": 6
+      },
+      "html": {
+        "stages": {
+          "gold": 18,
+          "extracted": 18,
+          "correct": 18
+        },
+        "fields": {
+          "gold": 30,
+          "extracted": 30,
+          "correct": 30
+        },
+        "documents": 6,
+        "ordered": 6
+      },
+      "png": {
+        "stages": {
+          "gold": 18,
+          "extracted": 18,
+          "correct": 18
+        },
+        "fields": {
+          "gold": 30,
+          "extracted": 30,
+          "correct": 30
+        },
+        "documents": 6,
+        "ordered": 6
+      },
+      "jpeg": {
+        "stages": {
+          "gold": 18,
+          "extracted": 18,
+          "correct": 18
+        },
+        "fields": {
+          "gold": 30,
+          "extracted": 30,
+          "correct": 30
+        },
+        "documents": 6,
+        "ordered": 6
+      }
+    }
+  },
+  "geometry": {
+    "iterations": [
+      {
+        "method": "Greedy horizontal",
+        "pages": 50,
+        "pagesWithCorrectLink": 42,
+        "goldQuestionAnswerLinks": 837,
+        "linksWithRecognizedHeader": 72,
+        "correctLinks": 219,
+        "incorrectLinks": 50,
+        "precision": 0.8141263940520446,
+        "recallAll": 0.2616487455197133
+      },
+      {
+        "method": "Competing horizontal labels",
+        "pages": 50,
+        "pagesWithCorrectLink": 42,
+        "goldQuestionAnswerLinks": 837,
+        "linksWithRecognizedHeader": 72,
+        "correctLinks": 220,
+        "incorrectLinks": 48,
+        "precision": 0.8208955223880597,
+        "recallAll": 0.2628434886499403
+      },
+      {
+        "method": "Broad stacked proposals",
+        "pages": 50,
+        "pagesWithCorrectLink": 45,
+        "goldQuestionAnswerLinks": 837,
+        "linksWithRecognizedHeader": 72,
+        "correctLinks": 237,
+        "incorrectLinks": 55,
+        "precision": 0.8116438356164384,
+        "recallAll": 0.2831541218637993
+      },
+      {
+        "method": "Tighter stacked proposals",
+        "pages": 50,
+        "pagesWithCorrectLink": 45,
+        "goldQuestionAnswerLinks": 837,
+        "linksWithRecognizedHeader": 72,
+        "correctLinks": 232,
+        "incorrectLinks": 54,
+        "precision": 0.8111888111888111,
+        "recallAll": 0.27718040621266427
+      },
+      {
+        "method": "Column boundaries",
+        "pages": 50,
+        "pagesWithCorrectLink": 45,
+        "goldQuestionAnswerLinks": 837,
+        "linksWithRecognizedHeader": 72,
+        "correctLinks": 236,
+        "incorrectLinks": 54,
+        "precision": 0.8137931034482758,
+        "recallAll": 0.2819593787335723
+      },
+      {
+        "method": "Additional printed key punctuation",
+        "pages": 50,
+        "pagesWithCorrectLink": 45,
+        "goldQuestionAnswerLinks": 837,
+        "linksWithRecognizedHeader": 72,
+        "correctLinks": 239,
+        "incorrectLinks": 53,
+        "precision": 0.8184931506849316,
+        "recallAll": 0.2855436081242533
+      }
+    ],
+    "releaseDevelopment": {
+      "dictionary": {
+        "pages": 50,
+        "pagesWithCorrectLink": 21,
+        "goldQuestionAnswerLinks": 837,
+        "linksWithRecognizedHeader": 47,
+        "correctLinks": 25,
+        "incorrectLinks": 8,
+        "precision": 0.7575757575757576,
+        "recallAll": 0.02986857825567503,
+        "recallRecognizedHeaders": 0.5319148936170213
+      },
+      "hybrid": {
+        "pages": 50,
+        "pagesWithCorrectLink": 25,
+        "goldQuestionAnswerLinks": 837,
+        "linksWithRecognizedHeader": 72,
+        "correctLinks": 40,
+        "incorrectLinks": 17,
+        "precision": 0.7017543859649122,
+        "recallAll": 0.04778972520908005,
+        "recallRecognizedHeaders": 0.5555555555555556
+      },
+      "printed": {
+        "pages": 50,
+        "pagesWithCorrectLink": 42,
+        "goldQuestionAnswerLinks": 837,
+        "linksWithRecognizedHeader": 72,
+        "correctLinks": 222,
+        "incorrectLinks": 46,
+        "precision": 0.8283582089552238,
+        "recallAll": 0.26523297491039427
+      },
+      "withReview": {
+        "pages": 50,
+        "pagesWithCorrectLink": 45,
+        "goldQuestionAnswerLinks": 837,
+        "linksWithRecognizedHeader": 72,
+        "correctLinks": 239,
+        "incorrectLinks": 53,
+        "precision": 0.8184931506849316,
+        "recallAll": 0.2855436081242533
+      }
+    },
+    "releaseTransfer": {
+      "dictionary": {
+        "pages": 149,
+        "pagesWithCorrectLink": 71,
+        "goldQuestionAnswerLinks": 3129,
+        "linksWithRecognizedHeader": 140,
+        "correctLinks": 93,
+        "incorrectLinks": 18,
+        "precision": 0.8378378378378378,
+        "recallAll": 0.029721955896452542,
+        "recallRecognizedHeaders": 0.6642857142857143
+      },
+      "hybrid": {
+        "pages": 149,
+        "pagesWithCorrectLink": 94,
+        "goldQuestionAnswerLinks": 3129,
+        "linksWithRecognizedHeader": 215,
+        "correctLinks": 146,
+        "incorrectLinks": 38,
+        "precision": 0.7934782608695652,
+        "recallAll": 0.04666027484819431,
+        "recallRecognizedHeaders": 0.6790697674418604
+      },
+      "printed": {
+        "pages": 149,
+        "pagesWithCorrectLink": 129,
+        "goldQuestionAnswerLinks": 3129,
+        "linksWithRecognizedHeader": 215,
+        "correctLinks": 639,
+        "incorrectLinks": 95,
+        "precision": 0.8705722070844687,
+        "recallAll": 0.20421860019175456
+      },
+      "withReview": {
+        "pages": 149,
+        "pagesWithCorrectLink": 130,
+        "goldQuestionAnswerLinks": 3129,
+        "linksWithRecognizedHeader": 215,
+        "correctLinks": 652,
+        "incorrectLinks": 151,
+        "precision": 0.8119551681195517,
+        "recallAll": 0.20837328219878556
+      }
+    },
+    "baselineTransfer": {
+      "dictionary": {
+        "pages": 149,
+        "pagesWithCorrectLink": 71,
+        "goldQuestionAnswerLinks": 3129,
+        "linksWithRecognizedHeader": 140,
+        "correctLinks": 93,
+        "incorrectLinks": 19,
+        "precision": 0.8303571428571429,
+        "recallAll": 0.029721955896452542,
+        "recallRecognizedHeaders": 0.6642857142857143
+      },
+      "hybrid": {
+        "pages": 149,
+        "pagesWithCorrectLink": 94,
+        "goldQuestionAnswerLinks": 3129,
+        "linksWithRecognizedHeader": 215,
+        "correctLinks": 146,
+        "incorrectLinks": 41,
+        "precision": 0.7807486631016043,
+        "recallAll": 0.04666027484819431,
+        "recallRecognizedHeaders": 0.6790697674418604
+      },
+      "printed": {
+        "pages": 149,
+        "pagesWithCorrectLink": 129,
+        "goldQuestionAnswerLinks": 3129,
+        "linksWithRecognizedHeader": 215,
+        "correctLinks": 629,
+        "incorrectLinks": 111,
+        "precision": 0.85,
+        "recallAll": 0.20102269095557687
+      }
+    }
+  },
+  "scans": {
+    "baseline": {
+      "dataset": "FUNSD official testing images",
+      "sha256": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "metric": "Page-local exact label/value match after case and whitespace normalization and terminal label punctuation removal. Each annotated link can match once.",
+      "browser": "158.0.8127.88",
+      "blankPage": {
+        "elapsedMs": 855,
+        "ocrAssets": 2,
+        "external": 0,
+        "semanticAssets": 0
+      },
+      "scanMs": 7559,
+      "requests": {
+        "ocrAssets": 2,
+        "external": 0,
+        "semanticAssets": 0
+      },
+      "perPage": [
+        {
+          "sortedIndex": 0,
+          "gold": 9,
+          "exported": 4,
+          "matched": 0
+        },
+        {
+          "sortedIndex": 6,
+          "gold": 37,
+          "exported": 0,
+          "matched": 0
+        },
+        {
+          "sortedIndex": 12,
+          "gold": 4,
+          "exported": 5,
+          "matched": 2
+        },
+        {
+          "sortedIndex": 18,
+          "gold": 12,
+          "exported": 6,
+          "matched": 2
+        },
+        {
+          "sortedIndex": 25,
+          "gold": 10,
+          "exported": 5,
+          "matched": 0
+        },
+        {
+          "sortedIndex": 31,
+          "gold": 35,
+          "exported": 2,
+          "matched": 0
+        },
+        {
+          "sortedIndex": 37,
+          "gold": 54,
+          "exported": 0,
+          "matched": 0
+        },
+        {
+          "sortedIndex": 43,
+          "gold": 16,
+          "exported": 0,
+          "matched": 0
+        }
+      ],
+      "totals": {
+        "gold": 177,
+        "exported": 22,
+        "matched": 4
+      }
+    },
+    "twoPass": {
+      "dataset": "FUNSD official testing images",
+      "sha256": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "metric": "Page-local exact label/value match after case and whitespace normalization and terminal label punctuation removal. Each annotated link can match once.",
+      "browser": "158.0.8127.88",
+      "blankPage": {
+        "elapsedMs": 135,
+        "ocrAssets": 0,
+        "external": 0,
+        "semanticAssets": 0
+      },
+      "scanMs": 18131,
+      "requests": {
+        "ocrAssets": 2,
+        "external": 0,
+        "semanticAssets": 0
+      },
+      "perPage": [
+        {
+          "sortedIndex": 0,
+          "gold": 9,
+          "exported": 6,
+          "matched": 1
+        },
+        {
+          "sortedIndex": 6,
+          "gold": 37,
+          "exported": 3,
+          "matched": 0
+        },
+        {
+          "sortedIndex": 12,
+          "gold": 4,
+          "exported": 6,
+          "matched": 2
+        },
+        {
+          "sortedIndex": 18,
+          "gold": 12,
+          "exported": 10,
+          "matched": 3
+        },
+        {
+          "sortedIndex": 25,
+          "gold": 10,
+          "exported": 5,
+          "matched": 0
+        },
+        {
+          "sortedIndex": 31,
+          "gold": 35,
+          "exported": 6,
+          "matched": 0
+        },
+        {
+          "sortedIndex": 37,
+          "gold": 54,
+          "exported": 2,
+          "matched": 0
+        },
+        {
+          "sortedIndex": 43,
+          "gold": 16,
+          "exported": 3,
+          "matched": 0
+        }
+      ],
+      "totals": {
+        "gold": 177,
+        "exported": 41,
+        "matched": 6
+      }
+    },
+    "singlePass2xBeforeReview": {
+      "dataset": "FUNSD official testing images",
+      "sha256": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "metric": "Page-local exact label/value match after case and whitespace normalization and terminal label punctuation removal. Each annotated link can match once.",
+      "browser": "158.0.8127.88",
+      "blankPage": {
+        "elapsedMs": 128,
+        "ocrAssets": 0,
+        "external": 0,
+        "semanticAssets": 0
+      },
+      "scanMs": 14102,
+      "requests": {
+        "ocrAssets": 2,
+        "external": 0,
+        "semanticAssets": 0
+      },
+      "perPage": [
+        {
+          "sortedIndex": 0,
+          "gold": 9,
+          "exported": 8,
+          "matched": 0
+        },
+        {
+          "sortedIndex": 6,
+          "gold": 37,
+          "exported": 3,
+          "matched": 1
+        },
+        {
+          "sortedIndex": 12,
+          "gold": 4,
+          "exported": 3,
+          "matched": 0
+        },
+        {
+          "sortedIndex": 18,
+          "gold": 12,
+          "exported": 10,
+          "matched": 3
+        },
+        {
+          "sortedIndex": 25,
+          "gold": 10,
+          "exported": 2,
+          "matched": 0
+        },
+        {
+          "sortedIndex": 31,
+          "gold": 35,
+          "exported": 6,
+          "matched": 0
+        },
+        {
+          "sortedIndex": 37,
+          "gold": 54,
+          "exported": 3,
+          "matched": 1
+        },
+        {
+          "sortedIndex": 43,
+          "gold": 16,
+          "exported": 4,
+          "matched": 1
+        }
+      ],
+      "totals": {
+        "gold": 177,
+        "exported": 39,
+        "matched": 6
+      }
+    },
+    "singlePass1_5x": {
+      "dataset": "FUNSD official testing images",
+      "sha256": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "metric": "Page-local exact label/value match after case and whitespace normalization and terminal label punctuation removal. Each annotated link can match once.",
+      "browser": "158.0.8127.88",
+      "blankPage": {
+        "elapsedMs": 131,
+        "ocrAssets": 0,
+        "external": 0,
+        "semanticAssets": 0
+      },
+      "scanMs": 11579,
+      "requests": {
+        "ocrAssets": 2,
+        "external": 0,
+        "semanticAssets": 0
+      },
+      "perPage": [
+        {
+          "sortedIndex": 0,
+          "gold": 9,
+          "exported": 7,
+          "matched": 1,
+          "candidates": 0
+        },
+        {
+          "sortedIndex": 6,
+          "gold": 37,
+          "exported": 1,
+          "matched": 0,
+          "candidates": 2
+        },
+        {
+          "sortedIndex": 12,
+          "gold": 4,
+          "exported": 3,
+          "matched": 0,
+          "candidates": 0
+        },
+        {
+          "sortedIndex": 18,
+          "gold": 12,
+          "exported": 5,
+          "matched": 2,
+          "candidates": 1
+        },
+        {
+          "sortedIndex": 25,
+          "gold": 10,
+          "exported": 1,
+          "matched": 0,
+          "candidates": 1
+        },
+        {
+          "sortedIndex": 31,
+          "gold": 35,
+          "exported": 3,
+          "matched": 0,
+          "candidates": 2
+        },
+        {
+          "sortedIndex": 37,
+          "gold": 54,
+          "exported": 1,
+          "matched": 1,
+          "candidates": 1
+        },
+        {
+          "sortedIndex": 43,
+          "gold": 16,
+          "exported": 2,
+          "matched": 0,
+          "candidates": 1
+        }
+      ],
+      "totals": {
+        "gold": 177,
+        "exported": 23,
+        "matched": 4
+      },
+      "withReview": {
+        "gold": 177,
+        "exported": 31,
+        "matched": 5
+      }
+    },
+    "release": {
+      "dataset": "FUNSD official testing images",
+      "sha256": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "metric": "Page-local exact label/value match after case and whitespace normalization and terminal label punctuation removal. Each annotated link can match once.",
+      "browser": "158.0.8127.88",
+      "blankPage": {
+        "elapsedMs": 142,
+        "ocrAssets": 0,
+        "external": 0,
+        "semanticAssets": 0
+      },
+      "scanMs": 19832,
+      "requests": {
+        "ocrAssets": 2,
+        "external": 0,
+        "semanticAssets": 0
+      },
+      "perPage": [
+        {
+          "sortedIndex": 0,
+          "gold": 9,
+          "exported": 7,
+          "matched": 0,
+          "candidates": 1
+        },
+        {
+          "sortedIndex": 6,
+          "gold": 37,
+          "exported": 2,
+          "matched": 0,
+          "candidates": 1
+        },
+        {
+          "sortedIndex": 12,
+          "gold": 4,
+          "exported": 3,
+          "matched": 0,
+          "candidates": 0
+        },
+        {
+          "sortedIndex": 18,
+          "gold": 12,
+          "exported": 8,
+          "matched": 3,
+          "candidates": 3
+        },
+        {
+          "sortedIndex": 25,
+          "gold": 10,
+          "exported": 1,
+          "matched": 0,
+          "candidates": 1
+        },
+        {
+          "sortedIndex": 31,
+          "gold": 35,
+          "exported": 4,
+          "matched": 0,
+          "candidates": 2
+        },
+        {
+          "sortedIndex": 37,
+          "gold": 54,
+          "exported": 1,
+          "matched": 1,
+          "candidates": 2
+        },
+        {
+          "sortedIndex": 43,
+          "gold": 16,
+          "exported": 3,
+          "matched": 1,
+          "candidates": 1
+        }
+      ],
+      "totals": {
+        "gold": 177,
+        "exported": 29,
+        "matched": 5
+      },
+      "withReview": {
+        "gold": 177,
+        "exported": 40,
+        "matched": 6
+      }
+    },
+    "optionalLineModels": {
+      "dataset": "FUNSD official testing images",
+      "sha256": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "metric": "Page-local exact label/value match after case and whitespace normalization and terminal label punctuation removal. Each annotated link can match once.",
+      "browser": "158.0.8127.88",
+      "lineModels": true,
+      "blankPage": {
+        "elapsedMs": 138,
+        "ocrAssets": 0,
+        "external": 0,
+        "semanticAssets": 0
+      },
+      "scanMs": 57614,
+      "requests": {
+        "ocrAssets": 2,
+        "external": 0,
+        "semanticAssets": 0
+      },
+      "perPage": [
+        {
+          "sortedIndex": 0,
+          "gold": 9,
+          "exported": 7,
+          "matched": 0,
+          "candidates": 0
+        },
+        {
+          "sortedIndex": 6,
+          "gold": 37,
+          "exported": 5,
+          "matched": 1,
+          "candidates": 0
+        },
+        {
+          "sortedIndex": 12,
+          "gold": 4,
+          "exported": 4,
+          "matched": 0,
+          "candidates": 0
+        },
+        {
+          "sortedIndex": 18,
+          "gold": 12,
+          "exported": 11,
+          "matched": 5,
+          "candidates": 0
+        },
+        {
+          "sortedIndex": 25,
+          "gold": 10,
+          "exported": 1,
+          "matched": 0,
+          "candidates": 1
+        },
+        {
+          "sortedIndex": 31,
+          "gold": 35,
+          "exported": 6,
+          "matched": 0,
+          "candidates": 1
+        },
+        {
+          "sortedIndex": 37,
+          "gold": 54,
+          "exported": 3,
+          "matched": 1,
+          "candidates": 0
+        },
+        {
+          "sortedIndex": 43,
+          "gold": 16,
+          "exported": 3,
+          "matched": 1,
+          "candidates": 1
+        }
+      ],
+      "totals": {
+        "gold": 177,
+        "exported": 40,
+        "matched": 8
+      },
+      "withReview": {
+        "gold": 177,
+        "exported": 43,
+        "matched": 8
+      }
+    },
+    "transfer": {
+      "dataset": "FUNSD official training images",
+      "sha256": "c31735649e4f441bcbb4fd0f379574f7520b42286e80b01d80b445649d54761f",
+      "metric": "Page-local exact label/value match after case and whitespace normalization and terminal label punctuation removal. Each annotated link can match once.",
+      "browser": "158.0.8127.88",
+      "lineModels": false,
+      "blankPage": {
+        "elapsedMs": 158,
+        "ocrAssets": 0,
+        "external": 0,
+        "semanticAssets": 0
+      },
+      "scanMs": 14899,
+      "requests": {
+        "ocrAssets": 2,
+        "external": 0,
+        "semanticAssets": 0
+      },
+      "perPage": [
+        {
+          "sortedIndex": 0,
+          "gold": 8,
+          "exported": 4,
+          "matched": 2,
+          "candidates": 2
+        },
+        {
+          "sortedIndex": 18,
+          "gold": 38,
+          "exported": 1,
+          "matched": 0,
+          "candidates": 1
+        },
+        {
+          "sortedIndex": 37,
+          "gold": 2,
+          "exported": 3,
+          "matched": 0,
+          "candidates": 0
+        },
+        {
+          "sortedIndex": 55,
+          "gold": 12,
+          "exported": 0,
+          "matched": 0,
+          "candidates": 0
+        },
+        {
+          "sortedIndex": 74,
+          "gold": 10,
+          "exported": 2,
+          "matched": 0,
+          "candidates": 0
+        },
+        {
+          "sortedIndex": 93,
+          "gold": 11,
+          "exported": 0,
+          "matched": 0,
+          "candidates": 1
+        },
+        {
+          "sortedIndex": 111,
+          "gold": 2,
+          "exported": 0,
+          "matched": 0,
+          "candidates": 0
+        },
+        {
+          "sortedIndex": 130,
+          "gold": 6,
+          "exported": 5,
+          "matched": 2,
+          "candidates": 0
+        }
+      ],
+      "totals": {
+        "gold": 89,
+        "exported": 15,
+        "matched": 4
+      },
+      "withReview": {
+        "gold": 89,
+        "exported": 19,
+        "matched": 4
+      }
+    }
+  },
+  "denseLinking": {
+    "baseline": {
+      "blocks": 1152,
+      "gold": 576,
+      "medianMs": 9.45,
+      "classifierCalls": 8964,
+      "correct": 576
+    },
+    "release": {
+      "blocks": 1152,
+      "gold": 576,
+      "medianMs": 11.17,
+      "classifierCalls": 100,
+      "correct": 576
+    }
+  },
+  "portability": {
+    "firefox": {
+      "version": "155.0",
+      "nativeStages": 2,
+      "prerequisiteBlocked": true,
+      "scanText": true,
+      "foreignRequests": 0,
+      "errors": []
+    },
+    "webkit": {
+      "version": "26.5",
+      "nativeStages": 2,
+      "prerequisiteBlocked": true,
+      "scanText": true,
+      "foreignRequests": 0,
+      "errors": []
+    }
+  },
+  "formatBrowser": {
+    "chromium": "158.0.8127.88",
+    "elapsedMs": {
+      "calibration-card.png": 405,
+      "mixed-inspection-guide.pdf": 855,
+      "inspection-workcard.docx": 346,
+      "inspection-flow.pptx": 5,
+      "upward-packing-flow.png": 303,
+      "rotated-two-page.tif": 468
+    },
+    "blockedExternalRequests": 0,
+    "pageErrors": 0
+  },
+  "tests": {
+    "library": 106,
+    "frontend": 403,
+    "productionChrome": 14,
+    "lintErrors": 0,
+    "existingLintWarnings": 14,
+    "types": "pass",
+    "beforeAuditLibrary": 86,
+    "initialChallengeCases": 8,
+    "initialChallengeFailed": 8
+  },
+  "sources": {
+    "repairAPI": "https://www.ifixit.com/api/2.0/doc/Guides",
+    "repairPDF": "https://www.ifixit.com/Help/PDF_Export",
+    "ditaCorpus": "https://github.com/dita-ot/docs/tree/d3d6f54ab4b7c1755a6d67bbaf1692826d59fc0d",
+    "ditaSpec": "https://docs.oasis-open.org/dita/dita/v1.3/os/part3-all-inclusive/langRef/technicalContent/step.html",
+    "funsd": "https://guillaumejaume.github.io/FUNSD/",
+    "funsdTerms": "https://guillaumejaume.github.io/FUNSD/work/",
+    "html": "https://html.spec.whatwg.org/multipage/forms.html",
+    "csv": "https://www.rfc-editor.org/rfc/rfc4180",
+    "spreadsheet": "https://learn.microsoft.com/en-us/office/open-xml/spreadsheet/how-to-retrieve-the-values-of-cells-in-a-spreadsheet",
+    "ocr": "https://github.com/naptha/tesseract.js",
+    "forms": [
+      "https://www.irs.gov/pub/irs-pdf/fw9.pdf",
+      "https://www.irs.gov/pub/irs-pdf/f8822.pdf",
+      "https://www.irs.gov/pub/irs-pdf/f4506t.pdf",
+      "https://www.irs.gov/pub/irs-pdf/f843.pdf",
+      "https://www.irs.gov/pub/irs-pdf/f8821.pdf",
+      "https://www.irs.gov/pub/irs-pdf/f2848.pdf"
+    ]
+  }
+}

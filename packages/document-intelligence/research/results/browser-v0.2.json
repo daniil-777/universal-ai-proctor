@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "browser": "158.0.8127.88",
+  "runs": [
+    {
+      "nativeMs": 230,
+      "scanMs": 16992,
+      "figureMs": [
+        56,
+        33
+      ],
+      "inferenceCalls": 0,
+      "semanticRequests": 0
+    },
+    {
+      "nativeMs": 182,
+      "scanMs": 815,
+      "figureMs": [
+        56,
+        34
+      ],
+      "inferenceCalls": 0,
+      "semanticRequests": 0
+    },
+    {
+      "nativeMs": 196,
+      "scanMs": 811,
+      "figureMs": [
+        76,
+        50
+      ],
+      "inferenceCalls": 0,
+      "semanticRequests": 0
+    },
+    {
+      "nativeMs": 245,
+      "scanMs": 829,
+      "figureMs": [
+        54,
+        36
+      ],
+      "inferenceCalls": 0,
+      "semanticRequests": 0
+    },
+    {
+      "nativeMs": 218,
+      "scanMs": 828,
+      "figureMs": [
+        99,
+        48
+      ],
+      "inferenceCalls": 0,
+      "semanticRequests": 0
+    }
+  ]
+}

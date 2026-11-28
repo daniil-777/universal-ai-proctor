@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<task id="inspection">
+  <title>Receiving inspection</title>
+  <taskbody>
+    <prereq>The inspection desk is clear.</prereq>
+    <steps>
+      <step>
+        <cmd>Inspect the shipping seal</cmd>
+        <substeps><substep><cmd>Read the lot number on the tag.</cmd></substep></substeps>
+        <stepresult>The lot number matches the inspection record.</stepresult>
+      </step>
+      <step><cmd>Record the inspection result</cmd></step>
+    </steps>
+  </taskbody>
+</task>

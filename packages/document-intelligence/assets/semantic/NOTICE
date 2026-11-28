@@ -1,0 +1,14 @@
+Cueveris distributes the general HuggingFaceTB/SmolVLM-256M-Instruct checkpoint
+by the Hugging Face Smol Models team under Apache License 2.0. Its original
+quantized ONNX files, processor and tokenizer are served unmodified. The build
+verifies every model file against the byte length and SHA-256 in files.json.
+Source and model card:
+https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct/tree/d039ab0d4b9311b617e8ffec1d06c8464364aeb3
+
+Transformers.js 4.3.1 is licensed under Apache License 2.0.
+https://github.com/huggingface/transformers.js
+ONNX Runtime Web 1.31.0-dev.20260914-8d85527a0 is licensed under MIT.
+https://www.npmjs.com/package/onnxruntime-web/v/1.31.0-dev.20260914-8d85527a0
+The staged MIT license and third-party notices are from Microsoft's 1.31.1
+distribution. Transformers.js bundles the JavaScript bindings for its declared
+1.31.0-dev build. The matching WebAssembly files come from that exact npm dependency.
