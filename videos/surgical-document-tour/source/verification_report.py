@@ -9,7 +9,7 @@ from reportlab.pdfgen.canvas import Canvas
 from reportlab.lib.utils import ImageReader
 
 folder, output = map(Path, sys.argv[1:3])
-checks = sorted(folder.glob("*-verification.json"))
+checks = [folder / (engine + "-verification.json") for engine in ("chrome", "firefox", "webkit")]
 reports = [json.loads(p.read_text()) for p in checks]
 chrome = next(r for r in reports if r["engine"] == "chrome")
 release = chrome["release"]

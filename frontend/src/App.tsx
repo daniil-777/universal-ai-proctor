@@ -23,6 +23,8 @@ const App = () => {
         <Router basename={staticHosting ? "/" : appBasePath()}>
           <Routes>
             <Route path="/" element={<Index />} />
+            {staticHosting && <Route path="/surgical-case" element={<Index section="surgical-case" />} />}
+            {staticHosting && <Route path="/session-setup" element={<Index section="session-setup" />} />}
             <Route path="/share/:sessionId" element={<Share />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
