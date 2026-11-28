@@ -1,3 +1,4 @@
+import { ProcessingFilm } from '@/components/ProcessingFilm';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Citation, DocumentSource, DocumentBlock } from '@cueveris/document-intelligence';
 import { previewDocumentPage, READER_LIMITS } from '@cueveris/document-intelligence/formats';
@@ -82,6 +83,7 @@ export function SourceInspector({source, location, close}: Props) {
     }
   };
   const cancelReading=()=>{ job.current?.abort(); setReading(false); setProgress(null); setMessage('Reading canceled.'); };
+  const activity = (progress?.phase === 'loading' ? 'Loading the browser model' + (progress.total ? ' · ' + Math.round(100*(progress.loaded || 0)/progress.total) + '% of ' + (progress.file?.split('/').pop() || 'file') : '…') : progress?.phase === 'generating' ? 'Interpreting the evidence in this browser…' : 'Reading the source…');
   return <Dialog open onOpenChange={open => { if (!open) close(); }}><DialogContent className="doc-dialog">
     <DialogHeader><DialogTitle>{source.name}</DialogTitle><DialogDescription>Inspect the source and correct a reading to update the stages.</DialogDescription></DialogHeader>
     <div className="doc-page-nav"><label>Source {sourcePart(source.name)} <select value={page} onChange={e => {setPage(Number(e.target.value)); setSelected('');}}>{Array.from({length:Math.min(source.pages, READER_LIMITS.pages)},(_,i) => <option value={i+1} key={i}>{i+1}</option>)}</select> of {source.pages}</label></div>
@@ -126,7 +128,8 @@ export function SourceInspector({source, location, close}: Props) {
         </div>
         <ul className="doc-proposals">{proposals.map((item,i) => <li key={i}><small>{({'diagram':'Diagram connector','ocr':'Recognized text','structure':'Source structure','activity':'Activity classifier','browser-model':'Browser model','abstained':''})[item.method]}</small><p>{item.quote}</p><Button size="sm" variant="outline" onClick={() => { if (item.blockId) setSelected(item.blockId); edit(null, 'Stage: ' + item.quote, {method:item.method === 'browser-model' ? 'browser-model' : 'source-evidence',blockId:item.blockId,quote:item.quote}); }}>Review as a stage</Button></li>)}</ul>
       </details>
-      <p role="status">{reading ? (progress?.phase === 'loading' ? 'Loading the browser model' + (progress.total ? ' · ' + Math.round(100*(progress.loaded || 0)/progress.total) + '% of ' + (progress.file?.split('/').pop() || 'file') : '…') : progress?.phase === 'generating' ? 'Interpreting the evidence in this browser…' : 'Reading the source…') : message}</p>
+      {reading && <ProcessingFilm kind="document" title={activity} detail={source.name + ' · Page ' + page}/>}
+      <p role="status" className={reading ? 'sr-only' : undefined}>{reading ? activity : message}</p>
     </div>
   </DialogContent></Dialog>;
 }

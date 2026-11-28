@@ -1,3 +1,4 @@
+import { ProcessingFilm } from '@/components/ProcessingFilm';
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { ArrowUpRight, FileJson, Loader2, Play, Sparkles } from "lucide-react";
 import { useApp } from "@/lib/store";
@@ -10,11 +11,16 @@ import "./video-recap.css";
 
 const statusLabel: Record<VideoSummaryJob["status"], string> = { queued: "Waiting to analyze", planning: "Understanding the process", analyzing: "Analyzing video windows", synthesizing: "Writing the final recap", complete: "Analysis complete", partial: "Partial result", cancelled: "Analysis canceled", failed: "Analysis failed", stale: "Inputs changed" };
 
-export function VideoRecapProgress({ job }: { job: VideoSummaryJob }) {
+export function VideoRecapProgress({ job, showFilm = true }: { job: VideoSummaryJob; showFilm?: boolean }) {
   const processed = job.progress.completed_windows + job.progress.failed_windows;
-  return <div className="recap-progress" role="status" aria-live="polite">
-    <div><strong>{statusLabel[job.status]}</strong><span>{processed} / {job.progress.total_windows} windows processed</span></div>
-    <progress data-testid="video-recap-progress" aria-label="Video recap processing" max={Math.max(1, job.progress.total_windows)} value={job.progress.total_windows ? processed : undefined} />
+  const active = recapIsActive(job) && showFilm;
+  const count = job.progress.total_windows || !recapIsActive(job) ? processed + ' / ' + job.progress.total_windows + ' windows processed' : 'Waiting for the sampling plan';
+  return <div className="recap-progress">
+    {active && <ProcessingFilm kind="stages" title={statusLabel[job.status]} detail={count} />}
+    <div role="status" aria-live="polite" className={active ? 'sr-only' : 'recap-progress-label'}>
+      <strong>{statusLabel[job.status]}</strong><span>{count}</span>
+    </div>
+    <progress data-testid="video-recap-progress" aria-label="Video recap processing" max={Math.max(1, job.progress.total_windows)} value={job.progress.total_windows || !recapIsActive(job) ? processed : undefined} />
     <p>{job.progress.completed_windows} successful · {job.progress.failed_windows} failed · {job.progress.sampled_frames} sampled frames</p>
     <p>Latest processed time {recapTime(job.progress.analyzed_through_s)} / {recapTime(job.source.duration_s)}. Sampled windows do not establish continuous visual coverage.</p>
     <p>Analysis model: {job.model.model_id}. This job keeps its original model.</p>
@@ -29,7 +35,7 @@ export function VideoRecapPanel() {
     <h3>Understand what happened.</h3>
     <p>Domain-aware chapters, supported metrics and a playback narrator. Workflow confirmations stay separate.</p>
     {!recap.eligible && <p className="recap-notice">{a.useMock ? "Turn off Demo mode to create a real video recap." : "Upload a video to a connected backend. Camera and screen guidance remain available in Steps."}</p>}
-    {recap.job && <VideoRecapProgress job={recap.job} />}
+    {recap.job && <VideoRecapProgress job={recap.job} showFilm={!recap.open} />}
     {recap.awaitingSummary && <p className="recap-notice">Playback ended. The recap will open when analysis finishes.</p>}
     <Button variant="outline" className="recap-action" aria-label="Open video recap from guidance" onClick={recap.openRecap}><Sparkles aria-hidden="true" />{recapHasResult(recap.job) ? "View video recap" : "Create video recap"}</Button>
     <label className="recap-check"><input type="checkbox" checked={recap.narrationEnabled} disabled={!recap.job || !recap.eligible} onChange={event => recap.setNarrationEnabled(event.target.checked)} />Narrate during playback</label>

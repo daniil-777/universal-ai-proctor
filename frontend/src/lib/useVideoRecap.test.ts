@@ -23,6 +23,19 @@ const plan = { source_id: "source-A", reference_key: "reference-A", source_name:
 beforeEach(() => { Object.values(mocks).forEach(mock => mock.mockReset()); });
 
 describe("source-owned video recap", () => {
+  it.each([true, false])("opens before upload and loads the plan only if the dialog remains open (%s)", async (keepOpen) => {
+    mocks.fetch.mockImplementation(async (url: string) => url.includes("/plan?")
+      ? json({ ok: true, plan }) : json({ ok: true, job: null }));
+    const hook = renderHook(props => useVideoRecap(props), { initialProps: { ...inputs, serverVideoReady: false } });
+    act(() => hook.result.current.openRecap());
+    expect(mocks.fetch).not.toHaveBeenCalled();
+    if (!keepOpen) act(() => hook.result.current.setOpen(false));
+    await act(async () => { hook.rerender(inputs); });
+    expect(mocks.fetch.mock.calls.filter(([url]) => url.includes("/plan?"))).toHaveLength(keepOpen ? 1 : 0);
+    expect(hook.result.current.plan).toEqual(keepOpen ? plan : null);
+    expect(mocks.fetch.mock.calls.some(([, init]) => init?.method === "POST")).toBe(false);
+    hook.unmount();
+  });
   it("preflights without starting work, and sends explicit domain/audio choices only at Start", async () => {
     mocks.fetch.mockImplementation(async (url: string, init?: RequestInit) => url.includes("/plan?") ? json({ ok: true, plan }) : init?.method === "POST" ? json({ ok: true, job: recapFixture({ status: "queued" }) }) : json({ ok: true, job: null }));
     const hook = renderHook(() => useVideoRecap(inputs));

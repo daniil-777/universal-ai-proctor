@@ -319,10 +319,16 @@ for (const mode of ["invalid_refs", "invalid_time", "foreign_metric", "foreign_f
   expect(JSON.stringify(result.windows.flatMap(window => window.events))).not.toContain("foreign-source-frame");
 });
 test("cancel aborts the active model request and does not publish a completed download", async ({ page }) => {
-  await setup(page); await qa(page, "control", { mode: "slow", delay_ms: 3000 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await setup(page); await qa(page, "control", { mode: "slow", delay_ms: 5000 });
   const dialog = await recap(page), submitted = await start(page, dialog);
   await expect.poll(async () => (await qa(page, "audit")).calls.length).toBeGreaterThan(0);
+  const film = dialog.locator('[data-film="stages"]');
+  await film.scrollIntoViewIfNeeded();
+  await expect.poll(() => film.locator('video').evaluate(v => v.currentTime)).toBeGreaterThan(.1);
+  await expect(film).toContainText(/windows processed|Waiting for the sampling plan/);
   await dialog.getByRole("button", { name: "Cancel video recap", exact: true }).click();
+  await expect(film).toHaveCount(0);
   const result = await terminal(page, submitted.id, "cancelled"); expect(result.summary).toBeNull();
   await expect.poll(async () => (await qa(page, "audit")).calls.some((call: { outcome: string }) => call.outcome === "cancelled")).toBe(true);
   const file = await page.request.get(`/api/video-summary/jobs/${submitted.id}/report.json`, { headers: await headers(page) }); expect(file.status()).toBe(409);

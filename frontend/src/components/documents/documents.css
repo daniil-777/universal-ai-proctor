@@ -33,7 +33,7 @@
 .doc-card-title h2, .doc-sources h2 { display:flex; align-items:center; gap:8px; font-size:1rem; font-weight:650; }
 .doc-card-title h2 svg { width:17px; color:hsl(var(--primary)); }
 .doc-card-title > span { text-align:right; overflow-wrap:anywhere; }
-.doc-video video, .doc-video-empty { display:block; width:100%; aspect-ratio:16/9; background:#18201f; object-fit:contain; }
+.doc-video > video, .doc-video-empty { display:block; width:100%; aspect-ratio:16/9; background:#18201f; object-fit:contain; }
 .doc-video-empty { display:grid; place-content:center; justify-items:center; gap:12px; padding:20px; text-align:center; color:#d9e8e4; font-size:.9rem; }
 .doc-video-tools, .doc-sources, .doc-stage-body { padding:20px 22px; }
 .doc-actions, .doc-confirm { flex-wrap:wrap; }

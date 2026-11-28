@@ -45,3 +45,5 @@ frontend/public/document-readers/
 
 # Narrated film for the homepage surgical document case.
 !frontend/src/assets/surgical-case/case-walkthrough.mp4
+!frontend/src/assets/processing/document-scan.mp4
+!frontend/src/assets/processing/stage-analysis.mp4

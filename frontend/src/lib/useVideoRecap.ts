@@ -49,6 +49,7 @@ export function useVideoRecap(inputs: Inputs) {
   const narrationFloor = useRef(-1);
   const endedSource = useRef<string | null>(null);
   const planGeneration = useRef(0);
+  const planAfterUpload = useRef(false);
 
   const request = useCallback(async <T,>(route: string, consume: (response: Response) => Promise<T>, init: RequestInit = {}) => {
     const owner = context;
@@ -100,7 +101,12 @@ export function useVideoRecap(inputs: Inputs) {
     finally { if (contextRef.current === owner && generation === planGeneration.current) setPlanLoading(false); }
   }, [context, eligible, inputs.sourceId, mode, request]);
 
-  const openRecap = useCallback(() => { setOpen(true); void refresh(); void loadPlan(); }, [loadPlan, refresh]);
+  const openRecap = useCallback(() => {
+    setOpen(true);
+    planAfterUpload.current = !eligible;
+    void refresh();
+    if (eligible) void loadPlan();
+  }, [eligible, loadPlan, refresh]);
   const setMode = (value: RecapMode) => { setModeState(value); void loadPlan(value); };
   const setNarrationEnabled = useCallback((value: boolean) => {
     current.current.narrationEnabled = value;
@@ -147,6 +153,15 @@ export function useVideoRecap(inputs: Inputs) {
     return () => { controllers.forEach(controller => controller.abort()); controllers.clear(); stopNarration(); };
   }, [context, inputs.sourceId, inputs.apiBase]);
   useEffect(() => { void refresh(); }, [refresh]);
+  // Local playback can be ready before the server has accepted the upload.
+  // Honor that first opening once, while the visitor still has the recap open.
+  useEffect(() => {
+    if (!open) planAfterUpload.current = false;
+    if (open && eligible && planAfterUpload.current) {
+      planAfterUpload.current = false;
+      void loadPlan();
+    }
+  }, [open, eligible, loadPlan]);
   useEffect(() => { if (!narrationEligible) { stopNarration(); setNarrationState(false); activeNarration.current = null; setNarratingWindow(null); } }, [narrationEligible]);
   useEffect(() => { notifyPlayback(playback.current); }, [job, narrationEnabled, notifyPlayback]);
   useEffect(() => {

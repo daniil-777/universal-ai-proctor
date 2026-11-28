@@ -1,3 +1,4 @@
+import { ProcessingFilm } from '@/components/ProcessingFilm';
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowDownToLine,
@@ -23,6 +24,8 @@ const sourceIcons = { brief: BookOpenText, scan: ScanLine, form: ClipboardList }
 export function SurgicalCase({ onWatchChange }: { onWatchChange: (open: boolean) => void }) {
   const app = useApp();
   const d = app.deviceGuide;
+  const activity = useRef<HTMLDivElement>(null);
+  const revealOnStart = useRef(false);
   const picker = useRef<HTMLInputElement>(null);
   const request = useRef<AbortController | null>(null);
   const [fetching, setFetching] = useState(false);
@@ -50,6 +53,20 @@ export function SurgicalCase({ onWatchChange }: { onWatchChange: (open: boolean)
     d.setOpen(true);
     app.setIntroDone(true);
   }
+  // Reveal only the import the visitor just started, once, without stealing keyboard focus.
+  useEffect(() => {
+    if (revealOnStart.current && (fetching || receipt)) {
+      revealOnStart.current = false;
+      const panel = activity.current;
+      if (
+        panel &&
+        (panel.getBoundingClientRect().top < 0 ||
+          panel.getBoundingClientRect().top > window.innerHeight * 0.6)
+      )
+        panel.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+  }, [fetching, receipt]);
+
   async function read(files: File[]) {
     if (!files.length) return;
     setError('');
@@ -64,6 +81,7 @@ export function SurgicalCase({ onWatchChange }: { onWatchChange: (open: boolean)
     if (busy || request.current) return;
     const job = new AbortController();
     request.current = job;
+    revealOnStart.current = true;
     setFetching(true);
     setError('');
     setNames([]);
@@ -145,6 +163,7 @@ export function SurgicalCase({ onWatchChange }: { onWatchChange: (open: boolean)
               onChange={(e) => {
                 const files = Array.from(e.currentTarget.files ?? []);
                 e.currentTarget.value = '';
+                revealOnStart.current = files.length > 0;
                 void read(files);
               }}
             />
@@ -167,7 +186,9 @@ export function SurgicalCase({ onWatchChange }: { onWatchChange: (open: boolean)
                   <span className="surgical-play">
                     <Play fill="currentColor" aria-hidden="true" />
                   </span>
-                  <span>Watch the walkthrough<small>1 min 47 sec</small></span>
+                  <span>
+                    Watch the walkthrough<small>1 min 47 sec</small>
+                  </span>
                 </span>
               </button>
             </DialogTrigger>
@@ -185,41 +206,59 @@ export function SurgicalCase({ onWatchChange }: { onWatchChange: (open: boolean)
           </p>
         </div>
       </div>
-      {fetching && (
-        <div className="surgical-loading" role="status">
-          Opening the case documents… <button onClick={() => request.current?.abort()}>Cancel</button>
-        </div>
-      )}
-      {error && (
-        <p className="surgical-error" role="alert">
-          {error}
-        </p>
-      )}
-      {receipt && (
-        <div className="surgical-receipt">
-          <ImportProgress
-            progress={d.progress}
-            receipt={receipt}
-            cancel={d.cancelImport}
-            compact={false}
-            stageLimit={6}
-          />
-          {!!d.notices.length && (
-            <ul aria-label="Case import notes">
-              {d.notices.map((notice, i) => (
-                <li key={i}>
-                  {notice.name} · {notice.message}
-                </li>
-              ))}
-            </ul>
-          )}
-          {added && !d.progress && (
-            <button type="button" className="surgical-result" onClick={openGuide}>
-              Review extracted stages <ArrowRight size={16} />
-            </button>
-          )}
-        </div>
-      )}
+      <div ref={activity}>
+        {fetching && (
+          <div className="surgical-receipt">
+            <ProcessingFilm
+              kind="document"
+              title="Opening the case documents"
+              detail="Loading the original case files."
+              action={
+                <button
+                  type="button"
+                  className="processing-film-action"
+                  onClick={() => request.current?.abort()}
+                >
+                  Cancel
+                </button>
+              }
+            />
+            <span role="status" className="sr-only">
+              Opening the case documents…
+            </span>
+          </div>
+        )}
+        {error && (
+          <p className="surgical-error" role="alert">
+            {error}
+          </p>
+        )}
+        {receipt && (
+          <div className="surgical-receipt">
+            <ImportProgress
+              progress={d.progress}
+              receipt={receipt}
+              cancel={d.cancelImport}
+              compact={false}
+              stageLimit={6}
+            />
+            {!!d.notices.length && (
+              <ul aria-label="Case import notes">
+                {d.notices.map((notice, i) => (
+                  <li key={i}>
+                    {notice.name} · {notice.message}
+                  </li>
+                ))}
+              </ul>
+            )}
+            {added && !d.progress && (
+              <button type="button" className="surgical-result" onClick={openGuide}>
+                Review extracted stages <ArrowRight size={16} />
+              </button>
+            )}
+          </div>
+        )}
+      </div>
     </section>
   );
 }
