@@ -6,6 +6,11 @@ import type { ExtractedDocument, ExtractOptions } from './formats/types.ts';
 import { READER_LIMITS, checkSignal } from './formats/types.ts';
 import { buildProcessGraph } from './workflow/index.js';
 import type { ProcessGraph, WorkflowBlock } from './workflow/index.js';
+import type { DocumentKeyFindings } from './findings/types.ts';
+import {
+  analyzeDocumentPipeline,
+  type PipelineDiagnosticsSummary,
+} from './pipeline/intelligence.ts';
 
 import { COLLECTION_LIMITS } from './limits.ts';
 export { COLLECTION_LIMITS };
@@ -26,13 +31,27 @@ export interface DocumentSource {
   blocks: DocumentBlock[];
   warnings: string[];
 }
-export interface DocumentGuide { version: 1; sources: DocumentSource[]; graph: ProcessGraph }
+export interface DocumentGuide {
+  version: 1;
+  sources: DocumentSource[];
+  graph: ProcessGraph;
+  /** Grounded 8-section Key Findings & Proctor Supervision Brief synthesized across Layers 1–5. */
+  keyFindings?: DocumentKeyFindings;
+  /** Compact structuredClone-safe telemetry across cascade routing, ML core, and faithfulness. */
+  pipelineDiagnostics?: PipelineDiagnosticsSummary;
+}
 export interface ImportNotice { name: string; message: string }
 export type ImportProgress = { name: string; index: number; total: number; page?: number; pages?: number; phase: 'reading' | 'recognizing' | 'extracted' | 'structuring' | 'ready'; blocks?: number; stages?: {id:string;title:string}[] };
 export type ImportOptions = Omit<ExtractOptions, 'onProgress'> & { previous?: DocumentGuide; onProgress?: (progress: ImportProgress) => void };
 
 export function assembleGuide(sources: DocumentSource[]): DocumentGuide {
-  return { version: 1, sources, graph: buildProcessGraph(sources) };
+  const baseGuide: DocumentGuide = { version: 1, sources, graph: buildProcessGraph(sources) };
+  const { keyFindings, diagnostics } = analyzeDocumentPipeline(baseGuide);
+  return {
+    ...baseGuide,
+    keyFindings,
+    pipelineDiagnostics: diagnostics,
+  };
 }
 
 function usage(sources: DocumentSource[]) {

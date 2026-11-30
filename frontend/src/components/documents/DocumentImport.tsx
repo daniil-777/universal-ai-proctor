@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from 'react';
+import { useId, useMemo, useRef, useState } from 'react';
 import { Files, FolderPlus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useApp } from '@/lib/store';
@@ -7,6 +7,7 @@ import { COLLECTION_LIMITS } from '@cueveris/document-intelligence/limits';
 import type { OcrLanguage } from '@cueveris/document-intelligence';
 import { DocumentCapture } from './DocumentCapture';
 import { ImportProgress } from './ImportProgress';
+import { resolveKeyFindings, summarizeFindingsHighlights } from './findingsBridge';
 import './documents.css';
 
 const languages: [OcrLanguage, string][] = [['eng','English'], ['deu','German'], ['fra','French'], ['ita','Italian'], ['spa','Spanish']];
@@ -21,6 +22,13 @@ export function DocumentImport({ compact = false }: { compact?: boolean }) {
   const sources = d.guide?.sources.length ?? 0;
   const [openingExample, setOpeningExample] = useState(false);
   const [exampleError, setExampleError] = useState('');
+  const findingsHighlights = useMemo(
+    () =>
+      d.receipt && d.receipt.outcome !== 'working'
+        ? summarizeFindingsHighlights(resolveKeyFindings(d.guide))
+        : null,
+    [d.guide, d.receipt],
+  );
   const addFiles = (files: File[]) => {
     if (!files.length) return;
     setExampleError('');
@@ -65,7 +73,7 @@ export function DocumentImport({ compact = false }: { compact?: boolean }) {
       <div><label>Printed text language <select value={d.language} disabled={!!status} onChange={e => d.setLanguage(e.target.value as OcrLanguage)}>{languages.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
       <label><input type="checkbox" checked={d.handwriting} disabled={!!status} onChange={e => d.setHandwriting(e.target.checked)}/> Read English handwriting</label></div>
     </details>
-    {d.receipt && <ImportProgress receipt={d.receipt} progress={status} cancel={d.cancelImport} compact={compact}/>}
+    {d.receipt && <ImportProgress receipt={d.receipt} progress={status} cancel={d.cancelImport} compact={compact} findingsHighlights={findingsHighlights}/>}
     <div className="doc-import-status">
       {exampleError && !sources && <span>{exampleError}</span>}
       {!status && !compact && sources > 0 && <span>{sources} {sources === 1 ? 'source' : 'sources'} · {d.guide.graph.stages.length} {d.guide.graph.stages.length === 1 ? 'stage' : 'stages'}</span>}

@@ -1,13 +1,13 @@
 # Cueveris Document Intelligence
 
-Turn a collection of work instructions, scans and diagrams into a cited process graph on the operator's device. Each stage retains its actions, objective, instruments, acceptance criteria, source passages, prerequisites and branch conditions. The graph can be reviewed and corrected before anyone uses it to guide a video.
+Turn a collection of work instructions, forms, tables, scans and diagrams into a cited process graph and grounded **Key Findings & Proctor Supervision Brief** on the operator's device. Each stage retains its actions, objective, instruments, acceptance criteria, source passages, prerequisites and branch conditions, alongside a 5-layer local ML/layout analysis covering multi-column reading order, borderless/multi-page table recovery, procedural sequence & assertion classification, anomaly detection, calibrated HITL routing, and faithfulness-checked supervision summaries. The guide can be reviewed and corrected before anyone uses it to guide a video.
 
 ## Use it in Cueveris
 
-1. Choose **Add documents** or **Scan pages** in session setup or **Sources & setup**. Select several files together, or use the rear-camera preview to capture, review and retake pages. The processing history shows which files needed recognition and which stages were found. Recognition settings let you select a printed language and enable English handwriting. **Try packing example** opens a two-document guide with its recording.
-2. Open **Review document guide**. Select a stage, expand **Source evidence**, and follow a citation to its original page, slide, sheet or text section. For PDF and raster sources the inspector displays the page and highlights an available bounding box. Correct a reading or add a stage from a page. A correction rebuilds the graph and clears confirmations based on the earlier version.
+1. Choose **Add documents** or **Scan pages** in session setup or **Sources & setup**. Select several files together, or use the rear-camera preview to capture, review and retake pages. The processing history shows which files needed recognition, which stages were found, and key findings highlights. Recognition settings let you select a printed language and enable English handwriting. **Try packing example** opens a two-document guide with its recording.
+2. Open **Review document guide**. Review the grounded **Key Findings** supervision brief (executive summary, supervision checkpoints with Boolean pass/fail criteria trees, safety hazards & negated prohibitions, requirements inventory, cross-document conflicts/anomalies, and prioritized HITL checklist) alongside the stage graph. Select a stage or citation pill, expand **Source evidence**, and follow a citation to its original page, slide, sheet or text section. For PDF and raster sources the inspector displays the page and highlights an available bounding box. Correct a reading or add a stage from a page. A correction rebuilds the graph, refreshes `keyFindings` and `pipelineDiagnostics`, and clears confirmations based on the earlier version.
 3. Choose a local video or camera. **Check current frame** matches distinctive printed labels, optional stage reference photos and local visual evidence. The ranking includes an evidence summary. **Check during playback** samples at eight-second intervals when the reader is free. A suggestion links to the candidate stage. Review its conditions and confirm it manually when the work has been observed.
-4. **Export guide** downloads cited form fields, the graph, evidence, review decisions and timestamped manual confirmations as JSON. Files and the session live in tab memory. Export before closing the tab.
+4. **Export guide** downloads cited form fields, the graph, grounded `keyFindings`, `pipelineDiagnostics`, evidence, review decisions and timestamped manual confirmations as JSON; the Key Findings panel also supports copying or downloading an audit-ready Markdown Proctor Supervision Brief (`formatKeyFindingsMarkdown`). Files and the session live in tab memory. Export before closing the tab.
 
 The on-device workspace runs without the Cueveris API or a provider key after the app and reader assets are available. The app's server-analysis workspace is an explicit alternative in setup. A recording selected during setup stays in the browser until the workspace is chosen.
 
@@ -60,7 +60,15 @@ try {
 }
 ```
 
-Keep one engine per open workspace and dispose it when the workspace closes. Imports, OCR and model jobs accept an AbortSignal. An interrupted job releases its worker. Subsequent queued requests can start a fresh worker. `processDocuments`, `createDocumentSession`, `correctBlock`, `buildProcessGraph` and `assessStageReadiness` are available through the package root. `decideVideoStage` is a pure API under `/decision`. `/fields` exposes the trainable field classifier and cited form-value extractor. `/limits` has the collection caps for a lightweight upload screen.
+Keep one engine per open workspace and dispose it when the workspace closes. Imports, OCR and model jobs accept an AbortSignal. An interrupted job releases its worker. Subsequent queued requests can start a fresh worker. `processDocuments`, `createDocumentSession`, `assembleGuide`, `correctBlock`, `buildProcessGraph`, `assessStageReadiness`, `analyzeDocumentPipeline`, `generateKeyFindings`, and `formatKeyFindingsMarkdown` are available through the package root. Dedicated ESM subpaths provide focused imports:
+
+- `/layout` — `[0, 1000]` spatial features (`extractSpatialBlockFeatures`), multi-column XY-Cut++ (`orderBlocksXyCutPlus`, `detectRunningHeadersFooters`), Split-and-Merge borderless/multi-page table recovery & arithmetic auditing (`recoverTables`, `validateTableArithmetic`), and quadrant k-NN spatial graphs (`buildSpatialGraph`, `extractSpatialKeyValueLinks`).
+- `/pipeline` — 4-tier cascade quality & reference-free CER estimation (`assessDocumentCascade`, `assessPageQuality`, `estimateRasterQuality`) and the unified 5-layer orchestrator (`analyzeDocumentPipeline`).
+- `/ml` — 15-state BIO Linear-Chain CRF (`extractCrfSpans`, `viterbiDecode`, `forwardBackward`), clause-scoped Assertion Status (`classifyAssertion`), canonical SI unit & heterogeneous entity graph (`buildHeterogeneousEntityGraph`), seeded Isolation Forest + Local-DIFFI (`detectBundleAnomalies`), and Platt/PAVA calibration + cost-sensitive 3-way HITL routing (`calibrateConfidence`, `routeHitlDecision`, `computeECE`).
+- `/findings` — Hybrid BM25+dense RRF retrieval (`HybridEvidenceIndex`, `hybridRetrieve`), Boolean Criteria Decision Trees (`buildStageCriteriaTree`, `evaluateCriteriaTree`), 4-check Faithfulness/NLI Guardrail (`verifyClaimFaithfulness`, `enforceFaithfulnessGuardrail`), and the 8-section Proctor Supervision Brief (`generateKeyFindings`, `validateKeyFindingsSchema`, `formatKeyFindingsMarkdown`).
+- `/fields` — Trainable field classifier and cited form-value extractor (`analyzeDocumentFields` returning `fields`, `reviewCandidates`, and distant `headerLinks`, plus multi-line wrapped value continuations).
+- `/decision` — Pure video-stage decision API (`decideVideoStage`).
+- `/limits` — Collection caps for a lightweight upload screen.
 
 ## Photographed paper
 
@@ -102,4 +110,4 @@ npm run test:documents
 CUEVERIS_TEST_BROWSER_MODEL=1 npm run test:documents
 ```
 
-The [research and validation report](research/README.md) explains the implementation sequence, model choices, measurements, and remaining field-validation work.
+The [research and validation report](research/README.md) explains the implementation sequence, model choices, measurements, and remaining field-validation work. The [5-layer ML & DL pipeline technical reference](research/ML_DL_DOCUMENT_PIPELINE.md) details the spatial layout, CRF/assertion/entity-graph/anomaly/calibration layers, and the grounded Key Findings & Proctor Supervision Brief engine.

@@ -1,5 +1,5 @@
 import { ProcessingFilm } from '@/components/ProcessingFilm';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDownToLine,
   ArrowRight,
@@ -17,6 +17,7 @@ import { loadSurgicalFile, surgicalFiles, surgicalSourceId } from '@/lib/deviceG
 import poster from '@/assets/surgical-case/case-poster.jpg?url&no-inline';
 import { SurgicalWalkthrough } from './SurgicalWalkthrough';
 import { ImportProgress } from './ImportProgress';
+import { resolveKeyFindings, summarizeFindingsHighlights } from './findingsBridge';
 import './surgical-case.css';
 
 const sourceIcons = { brief: BookOpenText, scan: ScanLine, form: ClipboardList };
@@ -42,6 +43,13 @@ export function SurgicalCase({ onWatchChange }: { onWatchChange: (open: boolean)
       ? d.receipt
       : null;
   const added = receipt?.files.some((file) => file.added);
+  const findingsHighlights = useMemo(
+    () =>
+      receipt && receipt.outcome !== 'working'
+        ? summarizeFindingsHighlights(resolveKeyFindings(d.guide))
+        : null,
+    [d.guide, receipt],
+  );
   useEffect(() => () => request.current?.abort(), []);
 
   // A selection started elsewhere takes precedence over a still-downloading example.
@@ -241,6 +249,7 @@ export function SurgicalCase({ onWatchChange }: { onWatchChange: (open: boolean)
               cancel={d.cancelImport}
               compact={false}
               stageLimit={6}
+              findingsHighlights={findingsHighlights}
             />
             {!!d.notices.length && (
               <ul aria-label="Case import notes">

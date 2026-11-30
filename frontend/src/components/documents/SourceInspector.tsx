@@ -4,17 +4,26 @@ import type { Citation, DocumentSource, DocumentBlock } from '@cueveris/document
 import { previewDocumentPage, READER_LIMITS } from '@cueveris/document-intelligence/formats';
 import type {PageProposal, ModelProgress} from '@cueveris/document-intelligence/browser';
 import { analyzeDocumentFields } from '@cueveris/document-intelligence/fields';
+import type { DocumentKeyFindings } from '@cueveris/document-intelligence/findings';
 import './field-review.css';
+import './key-findings.css';
 import { assetBase, getDeviceEngine } from '@/lib/deviceGuide/import';
 import { sourcePart } from '@/lib/deviceGuide/session';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useApp } from '@/lib/store';
+import {
+  extractBlockDiagnostics,
+  extractPageDiagnostics,
+  resolveKeyFindings,
+  type BlockAnomalySummary,
+  type BlockDiagnostics,
+} from './findingsBridge';
 
 export type SourceLocation = {sourceId: string; page?: number; blockId?: string};
-type Props = {source: DocumentSource; location: SourceLocation; close: () => void};
+type Props = {source: DocumentSource; location: SourceLocation; findings?: DocumentKeyFindings | null; close: () => void};
 
-export function SourceInspector({source, location, close}: Props) {
+export function SourceInspector({source, location, findings, close}: Props) {
   const d = useApp().deviceGuide;
   const file = d.original(source.id);
   const [page, setPage] = useState(location.page ?? 1);
@@ -33,9 +42,33 @@ export function SourceInspector({source, location, close}: Props) {
   const [progress, setProgress] = useState<ModelProgress | null>(null);
   const job = useRef<AbortController | null>(null);
   const list = useRef<HTMLDivElement>(null);
-  const blocks = source.blocks.filter(block => block.page === page);
+  const blocks = useMemo(() => source.blocks.filter(block => block.page === page), [source.blocks, page]);
   const {fields,reviewCandidates}=useMemo(()=>analyzeDocumentFields(source,{page}),[source,page]);
+  const activeFindings = useMemo(() => findings ?? resolveKeyFindings(d.guide), [findings, d.guide]);
+  const blockDiagnostics = useMemo(() => {
+    const map = new Map<string, BlockDiagnostics>();
+    for (const block of blocks) {
+      const diag = extractBlockDiagnostics(source, page, block, activeFindings);
+      if (diag) map.set(block.id, diag);
+    }
+    return map;
+  }, [blocks, source, page, activeFindings]);
+  const pageDiagnostics = useMemo(
+    () => extractPageDiagnostics(source, page, activeFindings),
+    [source, page, activeFindings],
+  );
   const current = blocks.find(block => block.id === selected);
+  const currentDiag = current ? blockDiagnostics.get(current.id) ?? null : null;
+  const combinedAnomalies = useMemo(() => {
+    const seen = new Set<string>();
+    const out: BlockAnomalySummary[] = [];
+    for (const item of [...(currentDiag?.anomalies ?? []), ...(pageDiagnostics?.pageAnomalies ?? [])]) {
+      if (seen.has(item.id)) continue;
+      seen.add(item.id);
+      out.push(item);
+    }
+    return out;
+  }, [currentDiag, pageDiagnostics]);
   const widget = editing ? blocks.find(block => block.id === editing)?.formField : undefined;
   const box = current?.bbox;
   useEffect(() => {
@@ -53,7 +86,7 @@ export function SourceInspector({source, location, close}: Props) {
     setProposals([]); setDeferred(null); setUnresolved(0); setReading(false); setProgress(null); setAdditionalVisual(false);
   }, [source.blocks]);
   useEffect(() => {
-    if (selected) list.current?.querySelector<HTMLElement>('[aria-current="true"]')?.scrollIntoView({block:'nearest'});
+    if (selected) list.current?.querySelector<HTMLElement>('[aria-current="true"]')?.scrollIntoView?.({block:'nearest'});
   }, [selected]);
   const edit = (id: string | null, text: string, proposal?: DocumentBlock['derivedFrom']) => { setEditing(id); setOrigin(proposal); setDraft(text); setMessage(''); };
   const save = async () => {
@@ -101,13 +134,101 @@ export function SourceInspector({source, location, close}: Props) {
           <dd><button type="button" onClick={()=>{setSelected(field.valueBlockId);setEditing(undefined);}}>{field.value}</button><small>{{'uncertain-ocr':'Check transcription','vertical-layout':'Value below label','missing-label':'Check printed label','printed-on-form':'Printed outside a saved control'}[field.reviewReason!]}</small></dd>
         </div>)}</dl></details>}
       <div className="doc-source-blocks" ref={list}>
-        {blocks.map(block => <button type="button" key={block.id} aria-current={block.id === selected ? 'true' : undefined}
-          onClick={() => {setSelected(block.id); setEditing(undefined);}}>
-          <small>{block.kind} · {block.method}{block.confidence === undefined ? '' : ' · recognition score ' + Math.round(block.confidence*100) + '%'}</small>
-          <span>{block.text}</span>
-        </button>)}
+        {blocks.map(block => {
+          const diag = blockDiagnostics.get(block.id);
+          return <button type="button" key={block.id} aria-current={block.id === selected ? 'true' : undefined}
+            onClick={() => {setSelected(block.id); setEditing(undefined);}}>
+            <span className="doc-block-head">
+              <small>{block.kind} · {block.method}{block.confidence === undefined ? '' : ' · recognition score ' + Math.round(block.confidence*100) + '%'}</small>
+              {diag && <span className="doc-diag-pills">
+                {diag.assertionLabel && <span className={'doc-diag-pill doc-diag-pill--' + diag.assertionLabel.toLowerCase()}>{diag.assertionLabel}</span>}
+                {diag.calibratedConfidence !== undefined && <span className="doc-diag-pill">Calibrated {Math.round(diag.calibratedConfidence * 100)}%</span>}
+                {diag.anomalies.length > 0 && <span className="doc-diag-pill doc-diag-pill--alert">Anomaly</span>}
+                {diag.conflicts.length > 0 && <span className="doc-diag-pill doc-diag-pill--alert">Conflict</span>}
+              </span>}
+            </span>
+            <span>{block.text}</span>
+          </button>;
+        })}
         {!blocks.length && <p>No readable text on this page. Inspect the image and add a stage if you can identify one.</p>}
       </div>
+      {(currentDiag || combinedAnomalies.length > 0) && (
+        <section className="doc-diag-panel" aria-label="Block pipeline diagnostics">
+          <div className="doc-diag-panel-head">
+            <strong>{currentDiag ? 'Block diagnostics' : 'Page anomaly diagnostics'}</strong>
+            <span className="doc-diag-pills">
+              {currentDiag?.assertionLabel && (
+                <span className={'doc-diag-pill doc-diag-pill--' + currentDiag.assertionLabel.toLowerCase()}>
+                  {currentDiag.assertionLabel}
+                </span>
+              )}
+              {currentDiag?.calibratedConfidence !== undefined && (
+                <span className="doc-diag-pill">
+                  Calibrated confidence {Math.round(currentDiag.calibratedConfidence * 100)}%
+                </span>
+              )}
+              {pageDiagnostics?.qualityGrade && (
+                <span className="doc-diag-pill">
+                  Quality: {pageDiagnostics.qualityGrade}
+                </span>
+              )}
+            </span>
+          </div>
+          {currentDiag && currentDiag.conflicts.length > 0 && (
+            <ul className="doc-diag-items" aria-label="Detected conflicts">
+              {currentDiag.conflicts.map(conflict => (
+                <li key={conflict.id}>
+                  <span className="doc-diag-pill doc-diag-pill--alert">{conflict.code.replace(/-/g, ' ')}</span>{' '}
+                  {conflict.message}
+                </li>
+              ))}
+            </ul>
+          )}
+          {combinedAnomalies.length > 0 && (
+            <ul className="doc-diag-items" aria-label="Detected anomalies">
+              {combinedAnomalies.map(anomaly => (
+                <li key={anomaly.id}>
+                  <div>
+                    <span className="doc-diag-pill doc-diag-pill--alert">
+                      {anomaly.severity} anomaly · {anomaly.score.toFixed(2)}
+                    </span>{' '}
+                    {anomaly.summary}
+                  </div>
+                  {anomaly.attributions.length > 0 && (
+                    <div className="kf-diffi-list">
+                      {anomaly.attributions.map(attr => (
+                        <div key={attr.feature} className="kf-diffi-row">
+                          <div className="kf-diffi-top">
+                            <span>{attr.feature}</span>
+                            <span className="kf-num">{Math.round(attr.importance * 100)}% · z={attr.zScore.toFixed(1)}</span>
+                          </div>
+                          <span>{attr.message}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )}
+          {currentDiag && currentDiag.reasonCodes.length > 0 && (
+            <div className="kf-reason-list" aria-label="Feature attribution reason codes">
+              {currentDiag.reasonCodes.map(reason => {
+                const sign = reason.contribution >= 0 ? '+' : '';
+                const tone = reason.direction === 'negative' ? 'negative' : reason.direction === 'positive' ? 'positive' : 'neutral';
+                return (
+                  <span key={reason.code} className="kf-reason-chip" title={reason.code}>
+                    <span>{reason.label}</span>
+                    <span className={'kf-reason-delta kf-reason-delta--' + tone}>
+                      {sign}{reason.contribution.toFixed(2)}
+                    </span>
+                  </span>
+                );
+              })}
+            </div>
+          )}
+        </section>
+      )}
       {current?.derivedFrom && <p>{current.derivedFrom.method === 'source-evidence' ? 'Reviewed source passage' : 'Reviewed model suggestion'} · {current.derivedFrom.quote}</p>}
       {current?.originalText && <details><summary>Original reading</summary><p>{current.originalText}</p></details>}
       <div className="doc-actions">

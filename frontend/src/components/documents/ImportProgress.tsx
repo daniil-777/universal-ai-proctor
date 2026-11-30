@@ -11,6 +11,8 @@ import {
   X,
 } from 'lucide-react';
 import type { ImportReceipt, IntakeProgress } from '@/lib/deviceGuide/useDeviceGuide';
+import type { KeyFindingsHighlights } from './findingsBridge';
+import './key-findings.css';
 
 const phaseInfo = {
   reading: { label: 'Read files', short: 'Read', icon: FileText },
@@ -49,12 +51,14 @@ export function ImportProgress({
   cancel,
   compact,
   stageLimit = 4,
+  findingsHighlights,
 }: {
   receipt: ImportReceipt;
   progress: IntakeProgress | null;
   cancel: () => void;
   compact: boolean;
   stageLimit?: number;
+  findingsHighlights?: KeyFindingsHighlights | null;
 }) {
   const working = receipt.outcome === 'working';
   const added = receipt.files.filter((file) => file.added);
@@ -212,6 +216,31 @@ export function ImportProgress({
         ))}
       {!working && !!added.length && !receipt.stages.length && (
         <p className="doc-no-stage">No stages identified in this guide.</p>
+      )}
+      {!working && !!added.length && findingsHighlights && (
+        <div className="doc-findings-strip" aria-label="Key findings summary">
+          <span className="doc-findings-strip-label">Key findings</span>
+          {findingsHighlights.checkpoints > 0 && (
+            <span className="kf-pill kf-pill--primary">
+              {count(findingsHighlights.checkpoints, 'checkpoint')}
+            </span>
+          )}
+          {findingsHighlights.hazards > 0 && (
+            <span className="kf-pill kf-pill--danger">
+              {count(findingsHighlights.hazards, 'hazard')}
+            </span>
+          )}
+          {findingsHighlights.hitlCount > 0 ? (
+            <span className="kf-pill kf-pill--warning">
+              {count(findingsHighlights.hitlCount, 'HITL review')}
+            </span>
+          ) : (
+            <span className="kf-pill kf-pill--success">Auto-accept ready</span>
+          )}
+          <span className="kf-pill kf-pill--muted">
+            {Math.round(findingsHighlights.calibratedConfidence * 100)}% conf.
+          </span>
+        </div>
       )}
     </section>
   );

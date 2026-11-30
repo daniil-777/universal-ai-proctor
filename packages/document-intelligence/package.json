@@ -1,6 +1,6 @@
 {
   "name": "@cueveris/document-intelligence",
-  "version": "0.4.1",
+  "version": "0.5.0",
   "description": "Browser-native document processing and evidence-based video stage decisions for Cueveris",
   "type": "module",
   "exports": {
@@ -54,6 +54,22 @@
     "./fields": {
       "types": "./dist/fields/index.d.ts",
       "import": "./dist/fields/index.js"
+    },
+    "./layout": {
+      "types": "./dist/layout/index.d.ts",
+      "import": "./dist/layout/index.js"
+    },
+    "./ml": {
+      "types": "./dist/ml/index.d.ts",
+      "import": "./dist/ml/index.js"
+    },
+    "./findings": {
+      "types": "./dist/findings/index.d.ts",
+      "import": "./dist/findings/index.js"
+    },
+    "./pipeline": {
+      "types": "./dist/pipeline/index.d.ts",
+      "import": "./dist/pipeline/index.js"
     }
   },
   "scripts": {

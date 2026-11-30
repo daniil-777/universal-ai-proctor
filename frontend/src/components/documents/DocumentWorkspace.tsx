@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { ArrowLeft, ArrowUpRight, Check, ChevronRight, Download, FileText, ListChecks, ScanEye, Trash2 } from 'lucide-react';
 import { assessStageReadiness, retainEligibleConfirmations, type DocumentGuide } from '@cueveris/document-intelligence';
 import {analyzeDocumentFields} from '@cueveris/document-intelligence/fields';
+import type { DocumentKeyFindings } from '@cueveris/document-intelligence/findings';
 import {sourcePart, type Confirmation} from '@/lib/deviceGuide/session';
 import { Button } from '@/components/ui/button';
 import { Brand } from '@/components/Brand';
@@ -9,12 +10,31 @@ import { useApp } from '@/lib/store';
 import { DocumentImport } from './DocumentImport';
 import { CitationLink, SourceInspector, type SourceLocation } from './SourceInspector';
 import { GuideVideo, type FrameSuggestion } from './GuideVideo';
+import { KeyFindingsBanner, KeyFindingsPanel } from './KeyFindingsPanel';
+import { resolveKeyFindings, type GuideWithDiagnostics } from './findingsBridge';
 
-function saveGuide(guide: DocumentGuide, confirmations: Confirmation[], videoName: string, acceptedConditions: string[], reviewed: string[]) {
+function saveGuide(
+  guide: DocumentGuide,
+  confirmations: Confirmation[],
+  videoName: string,
+  acceptedConditions: string[],
+  reviewed: string[],
+  findings: DocumentKeyFindings | null,
+) {
   const readings = guide.sources.map(source => analyzeDocumentFields(source));
-  const data = new Blob([JSON.stringify({ ...guide, documentFields: readings.flatMap(r => r.fields),
-    fieldReviewCandidates: readings.flatMap(r => r.reviewCandidates), video:videoName || null,
-    confirmations, acceptedConditions, reviewedStageIds:reviewed }, null, 2)], {type:'application/json'});
+  const enriched = guide as GuideWithDiagnostics;
+  const payload = {
+    ...guide,
+    ...(findings ? { keyFindings: findings } : {}),
+    ...(enriched.pipelineDiagnostics ? { pipelineDiagnostics: enriched.pipelineDiagnostics } : {}),
+    documentFields: readings.flatMap(r => r.fields),
+    fieldReviewCandidates: readings.flatMap(r => r.reviewCandidates),
+    video: videoName || null,
+    confirmations,
+    acceptedConditions,
+    reviewedStageIds: reviewed,
+  };
+  const data = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
   const url = URL.createObjectURL(data);
   const link = document.createElement('a');
   link.href = url; link.download = 'cueveris-document-guide.json';
@@ -27,6 +47,7 @@ export default function DocumentWorkspace() {
   const d = app.deviceGuide;
   const guide = d.guide;
   const [inspected, setInspected] = useState<SourceLocation | null>(null);
+  const findings = useMemo(() => resolveKeyFindings(guide), [guide]);
   const file = d.video ?? app.sourceFile;
   const mediaIdentity = app.liveStream?.id || (file ? [file.name, file.size, file.lastModified].join('/') : app.videoUrl || '');
   // Even a replacement with identical file metadata is a new observation context.
@@ -36,12 +57,12 @@ export default function DocumentWorkspace() {
   if (!guide) return null;
   const source = guide.sources.find(item => item.id === inspected?.sourceId);
   return <div className="doc-workspace"><div className="doc-header"><Brand/><Button variant="ghost" onClick={() => app.setIntroDone(false)}><ArrowLeft/>Session setup</Button></div>
-    <GuideSession key={d.revision + ':' + mediaIdentity + ':' + fileVersion.current} guide={guide} inspect={setInspected}/>
-    {source && <SourceInspector key={source.id + ':' + (inspected.page ?? 1) + ':' + (inspected.blockId ?? '')} source={source} location={inspected} close={() => setInspected(null)}/>}
+    <GuideSession key={d.revision + ':' + mediaIdentity + ':' + fileVersion.current} guide={guide} findings={findings} inspect={setInspected}/>
+    {source && <SourceInspector key={source.id + ':' + (inspected.page ?? 1) + ':' + (inspected.blockId ?? '')} source={source} location={inspected} findings={findings} close={() => setInspected(null)}/>}
   </div>;
 }
 
-function GuideSession({guide, inspect}: {guide:DocumentGuide; inspect:(where:SourceLocation) => void}) {
+function GuideSession({guide, findings, inspect}: {guide:DocumentGuide; findings:DocumentKeyFindings | null; inspect:(where:SourceLocation) => void}) {
   const a = useApp(), d = a.deviceGuide;
   const file = d.video ?? a.sourceFile;
   const media = a.liveStream?.id || (file ? '' : a.videoUrl || '');
@@ -57,8 +78,10 @@ function GuideSession({guide, inspect}: {guide:DocumentGuide; inspect:(where:Sou
   const [now, setNow] = useState(saved?.seconds ?? 0);
   const [showStages, setShowStages] = useState(true);
   const stageList = useId();
+  const briefId = useId();
   const [announcement, setAnnouncement] = useState('');
   const title = useRef<HTMLHeadingElement>(null);
+  const stageIdSet = useMemo(() => new Set(guide.graph.stages.map(s => s.id)), [guide.graph.stages]);
   useEffect(() => { d.session.current = {revision:d.revision, file, media, selected, confirmations, reviewed, accepted, seconds:now}; },
     [d.session, d.revision, file, media, selected, confirmations, reviewed, accepted, now]);
   useEffect(() => { title.current?.focus({preventScroll:true}); }, []);
@@ -86,8 +109,10 @@ function GuideSession({guide, inspect}: {guide:DocumentGuide; inspect:(where:Sou
   return <main className="doc-main">
     <header className="doc-heading"><div><h1 tabIndex={-1} ref={title}>Document guide</h1>
       <p>{guide.sources.length} {guide.sources.length === 1 ? 'source' : 'sources'} · {total} {total === 1 ? 'stage' : 'stages'} · {completed.size} confirmed</p></div>
-      <Button variant="outline" onClick={() => saveGuide(guide, confirmations, file?.name || a.sourceName, accepted, reviewed)}><Download/>Export guide</Button>
+      <Button variant="outline" onClick={() => saveGuide(guide, confirmations, file?.name || a.sourceName, accepted, reviewed, findings)}><Download/>Export guide</Button>
     </header>
+    {findings && total > 0 && <KeyFindingsBanner findings={findings} targetId={briefId}/>}
+    {findings && total === 0 && <KeyFindingsPanel id={briefId} findings={findings} inspect={inspect} prominent/>}
     <div className="doc-layout"><div className="doc-media-column">
       <GuideVideo guide={guide} file={file} fallbackUrl={a.videoUrl} completedIds={completedIds} selectedStageId={selected} resumeAt={saved?.seconds ?? 0} onTime={setNow} onSuggest={onSuggest}/>
       {activeSuggestion && <section className="doc-match" aria-label="Suggested stage" aria-live="polite"><div><span className="doc-match-label"><ScanEye aria-hidden="true"/>Frame suggestion · {clock(suggestion.seconds)}</span>
@@ -139,5 +164,6 @@ function GuideSession({guide, inspect}: {guide:DocumentGuide; inspect:(where:Sou
       {!!guide.graph.principleEvidence.length && <details className="doc-general"><summary>Guidance principles</summary>{guide.graph.principleEvidence.map((p,i) => <div key={i}><b>{p.text}</b>{p.citations[0] && <CitationLink citation={p.citations[0]} inspect={inspect}/>}</div>)}</details>}
       {!!guide.graph.issues.filter(i => !i.stageIds.length).length && <details className="doc-general"><summary>Guide review notes</summary>{guide.graph.issues.filter(i => !i.stageIds.length).map((i,n) => <p key={n}>{i.message}</p>)}</details>}
     </section></div>
+    {findings && total > 0 && <KeyFindingsPanel id={briefId} findings={findings} inspect={inspect} onSelectStage={setSelected} availableStageIds={stageIdSet}/>}
   </main>;
 }
