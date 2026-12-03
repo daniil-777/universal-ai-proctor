@@ -1,0 +1,180 @@
+/*
+ * Maps the design tokens (tokens.css) into Tailwind CSS 4's theme.
+ * Tailwind's own palette, radii, shadows, type sizes and fonts are removed first, so a utility can only
+ * ever name a token of this design system: bg-primary, text-on-surface-variant, rounded-md, shadow-2,
+ * text-body-md, font-mono, duration-short4, ease-standard ...
+ */
+
+@theme inline {
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --text-*: initial;
+  --font-*: initial;
+  --ease-*: initial;
+  --tracking-*: initial;
+  --leading-*: initial;
+
+  /* colour roles */
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --color-primary: var(--md-sys-color-primary);
+  --color-on-primary: var(--md-sys-color-on-primary);
+  --color-primary-container: var(--md-sys-color-primary-container);
+  --color-on-primary-container: var(--md-sys-color-on-primary-container);
+  --color-secondary: var(--md-sys-color-secondary);
+  --color-on-secondary: var(--md-sys-color-on-secondary);
+  --color-secondary-container: var(--md-sys-color-secondary-container);
+  --color-on-secondary-container: var(--md-sys-color-on-secondary-container);
+  --color-tertiary: var(--md-sys-color-tertiary);
+  --color-on-tertiary: var(--md-sys-color-on-tertiary);
+  --color-tertiary-container: var(--md-sys-color-tertiary-container);
+  --color-on-tertiary-container: var(--md-sys-color-on-tertiary-container);
+  --color-error: var(--md-sys-color-error);
+  --color-on-error: var(--md-sys-color-on-error);
+  --color-error-container: var(--md-sys-color-error-container);
+  --color-on-error-container: var(--md-sys-color-on-error-container);
+  --color-background: var(--md-sys-color-background);
+  --color-surface: var(--md-sys-color-surface);
+  --color-surface-container-lowest: var(--md-sys-color-surface-container-lowest);
+  --color-surface-container-low: var(--md-sys-color-surface-container-low);
+  --color-surface-container: var(--md-sys-color-surface-container);
+  --color-surface-container-high: var(--md-sys-color-surface-container-high);
+  --color-surface-container-highest: var(--md-sys-color-surface-container-highest);
+  --color-on-surface: var(--md-sys-color-on-surface);
+  --color-on-surface-variant: var(--md-sys-color-on-surface-variant);
+  --color-outline: var(--md-sys-color-outline);
+  --color-outline-variant: var(--md-sys-color-outline-variant);
+  --color-inverse-surface: var(--md-sys-color-inverse-surface);
+  --color-inverse-on-surface: var(--md-sys-color-inverse-on-surface);
+  --color-inverse-primary: var(--md-sys-color-inverse-primary);
+  --color-scrim: var(--md-sys-color-scrim);
+  --color-success: var(--md-sys-color-success);
+  --color-on-success: var(--md-sys-color-on-success);
+  --color-success-container: var(--md-sys-color-success-container);
+  --color-on-success-container: var(--md-sys-color-on-success-container);
+  --color-warning: var(--md-sys-color-warning);
+  --color-on-warning: var(--md-sys-color-on-warning);
+  --color-warning-container: var(--md-sys-color-warning-container);
+  --color-on-warning-container: var(--md-sys-color-on-warning-container);
+  --color-info: var(--md-sys-color-info);
+  --color-on-info: var(--md-sys-color-on-info);
+  --color-info-container: var(--md-sys-color-info-container);
+  --color-on-info-container: var(--md-sys-color-on-info-container);
+
+  /* type scale */
+  --text-display-lg: var(--md-sys-typescale-display-large-size);
+  --text-display-lg--line-height: var(--md-sys-typescale-display-large-line-height);
+  --text-display-lg--font-weight: var(--md-sys-typescale-display-large-weight);
+  --text-display-lg--letter-spacing: var(--md-sys-typescale-display-large-tracking);
+  --text-display-md: var(--md-sys-typescale-display-medium-size);
+  --text-display-md--line-height: var(--md-sys-typescale-display-medium-line-height);
+  --text-display-md--font-weight: var(--md-sys-typescale-display-medium-weight);
+  --text-display-md--letter-spacing: var(--md-sys-typescale-display-medium-tracking);
+  --text-display-sm: var(--md-sys-typescale-display-small-size);
+  --text-display-sm--line-height: var(--md-sys-typescale-display-small-line-height);
+  --text-display-sm--font-weight: var(--md-sys-typescale-display-small-weight);
+  --text-display-sm--letter-spacing: var(--md-sys-typescale-display-small-tracking);
+  --text-headline-lg: var(--md-sys-typescale-headline-large-size);
+  --text-headline-lg--line-height: var(--md-sys-typescale-headline-large-line-height);
+  --text-headline-lg--font-weight: var(--md-sys-typescale-headline-large-weight);
+  --text-headline-lg--letter-spacing: var(--md-sys-typescale-headline-large-tracking);
+  --text-headline-md: var(--md-sys-typescale-headline-medium-size);
+  --text-headline-md--line-height: var(--md-sys-typescale-headline-medium-line-height);
+  --text-headline-md--font-weight: var(--md-sys-typescale-headline-medium-weight);
+  --text-headline-md--letter-spacing: var(--md-sys-typescale-headline-medium-tracking);
+  --text-headline-sm: var(--md-sys-typescale-headline-small-size);
+  --text-headline-sm--line-height: var(--md-sys-typescale-headline-small-line-height);
+  --text-headline-sm--font-weight: var(--md-sys-typescale-headline-small-weight);
+  --text-headline-sm--letter-spacing: var(--md-sys-typescale-headline-small-tracking);
+  --text-title-lg: var(--md-sys-typescale-title-large-size);
+  --text-title-lg--line-height: var(--md-sys-typescale-title-large-line-height);
+  --text-title-lg--font-weight: var(--md-sys-typescale-title-large-weight);
+  --text-title-lg--letter-spacing: var(--md-sys-typescale-title-large-tracking);
+  --text-title-md: var(--md-sys-typescale-title-medium-size);
+  --text-title-md--line-height: var(--md-sys-typescale-title-medium-line-height);
+  --text-title-md--font-weight: var(--md-sys-typescale-title-medium-weight);
+  --text-title-md--letter-spacing: var(--md-sys-typescale-title-medium-tracking);
+  --text-title-sm: var(--md-sys-typescale-title-small-size);
+  --text-title-sm--line-height: var(--md-sys-typescale-title-small-line-height);
+  --text-title-sm--font-weight: var(--md-sys-typescale-title-small-weight);
+  --text-title-sm--letter-spacing: var(--md-sys-typescale-title-small-tracking);
+  --text-body-lg: var(--md-sys-typescale-body-large-size);
+  --text-body-lg--line-height: var(--md-sys-typescale-body-large-line-height);
+  --text-body-lg--font-weight: var(--md-sys-typescale-body-large-weight);
+  --text-body-lg--letter-spacing: var(--md-sys-typescale-body-large-tracking);
+  --text-body-md: var(--md-sys-typescale-body-medium-size);
+  --text-body-md--line-height: var(--md-sys-typescale-body-medium-line-height);
+  --text-body-md--font-weight: var(--md-sys-typescale-body-medium-weight);
+  --text-body-md--letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+  --text-body-sm: var(--md-sys-typescale-body-small-size);
+  --text-body-sm--line-height: var(--md-sys-typescale-body-small-line-height);
+  --text-body-sm--font-weight: var(--md-sys-typescale-body-small-weight);
+  --text-body-sm--letter-spacing: var(--md-sys-typescale-body-small-tracking);
+  --text-label-lg: var(--md-sys-typescale-label-large-size);
+  --text-label-lg--line-height: var(--md-sys-typescale-label-large-line-height);
+  --text-label-lg--font-weight: var(--md-sys-typescale-label-large-weight);
+  --text-label-lg--letter-spacing: var(--md-sys-typescale-label-large-tracking);
+  --text-label-md: var(--md-sys-typescale-label-medium-size);
+  --text-label-md--line-height: var(--md-sys-typescale-label-medium-line-height);
+  --text-label-md--font-weight: var(--md-sys-typescale-label-medium-weight);
+  --text-label-md--letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+  --text-label-sm: var(--md-sys-typescale-label-small-size);
+  --text-label-sm--line-height: var(--md-sys-typescale-label-small-line-height);
+  --text-label-sm--font-weight: var(--md-sys-typescale-label-small-weight);
+  --text-label-sm--letter-spacing: var(--md-sys-typescale-label-small-tracking);
+  --text-dense: var(--ds-typescale-dense-size);
+  --text-dense--line-height: var(--ds-typescale-dense-line-height);
+  --text-dense--font-weight: var(--ds-typescale-dense-weight);
+  --text-dense--letter-spacing: var(--ds-typescale-dense-tracking);
+  --text-code: var(--ds-typescale-code-size);
+  --text-code--line-height: var(--ds-typescale-code-line-height);
+  --text-code--font-weight: var(--ds-typescale-code-weight);
+  --text-code--letter-spacing: var(--ds-typescale-code-tracking);
+
+  --font-sans: var(--md-ref-typeface-plain);
+  --font-mono: var(--md-ref-typeface-mono);
+  --font-weight-regular: var(--md-ref-typeface-weight-regular);
+  --font-weight-medium: var(--md-ref-typeface-weight-medium);
+
+  /* shape scale: 4, 8, 12, 16, 28, full */
+  --radius-xs: var(--md-sys-shape-corner-extra-small);
+  --radius-sm: var(--md-sys-shape-corner-small);
+  --radius-md: var(--md-sys-shape-corner-medium);
+  --radius-lg: var(--md-sys-shape-corner-large);
+  --radius-xl: var(--md-sys-shape-corner-extra-large);
+  --radius-full: var(--md-sys-shape-corner-full);
+
+  /* elevation */
+  --shadow-0: var(--md-sys-elevation-level0);
+  --shadow-1: var(--md-sys-elevation-level1);
+  --shadow-2: var(--md-sys-elevation-level2);
+  --shadow-3: var(--md-sys-elevation-level3);
+
+  /* motion */
+  --ease-standard: var(--md-sys-motion-easing-standard);
+  --ease-decelerate: var(--md-sys-motion-easing-standard-decelerate);
+  --ease-accelerate: var(--md-sys-motion-easing-standard-accelerate);
+  --ease-emphasized: var(--md-sys-motion-easing-emphasized);
+  --ease-emphasized-decelerate: var(--md-sys-motion-easing-emphasized-decelerate);
+  --ease-emphasized-accelerate: var(--md-sys-motion-easing-emphasized-accelerate);
+
+  /* density and layout */
+  --spacing-row: var(--ds-density-row);
+  --spacing-row-comfortable: var(--ds-density-row-comfortable);
+  --spacing-field: var(--ds-density-field);
+  --spacing-app-bar: var(--ds-layout-app-bar);
+  --spacing-rail: var(--ds-layout-rail);
+  --spacing-bottom-bar: var(--ds-layout-bottom-bar);
+}
+
+/* Motion durations as utilities: duration-short2, duration-short4, duration-medium2. */
+@utility duration-short2 {
+  transition-duration: var(--md-sys-motion-duration-short2);
+}
+@utility duration-short4 {
+  transition-duration: var(--md-sys-motion-duration-short4);
+}
+@utility duration-medium2 {
+  transition-duration: var(--md-sys-motion-duration-medium2);
+}

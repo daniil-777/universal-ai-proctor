@@ -1,0 +1,145 @@
+/*
+ * Chips and status chips, and the tones they share with banners, bars and cells.
+ * Skins only: the React half of each component owns behaviour, semantics and accessible names.
+ * Only tokens are used here: no literal colours, radii, durations or shadows.
+ */
+
+@layer components {
+  /* ── Chip ───────────────────────────────────────────────────────────────────────────────────────── */
+  .ds-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    max-width: 100%;
+    height: 32px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-small);
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant);
+    color: var(--md-sys-color-on-surface);
+    font-family: inherit;
+    font-size: var(--md-sys-typescale-label-large-size);
+    line-height: var(--md-sys-typescale-label-large-line-height);
+    font-weight: var(--md-sys-typescale-label-large-weight);
+    letter-spacing: var(--md-sys-typescale-label-large-tracking);
+    white-space: nowrap;
+    user-select: none;
+  }
+  .ds-chip > .ds-chip__label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ds-chip .ds-icon {
+    width: 18px;
+    height: 18px;
+  }
+  .ds-chip[data-leading='true'] {
+    padding-left: 8px;
+  }
+  .ds-chip[data-trailing='true'] {
+    padding-right: 8px;
+  }
+  .ds-chip[data-kind='assist'] > .ds-icon:first-child,
+  .ds-chip[data-kind='input'] > .ds-icon:first-child {
+    color: var(--md-sys-color-primary);
+  }
+  .ds-chip[data-kind='filter'] {
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .ds-chip[data-kind='filter'][aria-pressed='true'] {
+    background-color: var(--md-sys-color-secondary-container);
+    box-shadow: none;
+    color: var(--md-sys-color-on-secondary-container);
+  }
+  .ds-chip:disabled,
+  .ds-chip[aria-disabled='true'] {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
+    color: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+  }
+  .ds-chip__remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-right: -4px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-full);
+    background: transparent;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  /* Status chip: never colour alone. Always an icon and a word. */
+  .ds-status {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 4px;
+    height: 24px;
+    padding: 0 8px 0 6px;
+    border-radius: var(--md-sys-shape-corner-small);
+    background-color: var(--ds-status-container);
+    color: var(--ds-status-on-container);
+    font-size: var(--md-sys-typescale-label-medium-size);
+    line-height: var(--md-sys-typescale-label-medium-line-height);
+    font-weight: var(--md-sys-typescale-label-medium-weight);
+    letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+    white-space: nowrap;
+  }
+  .ds-status .ds-icon {
+    width: 16px;
+    height: 16px;
+  }
+  .ds-status[data-variant='plain'] {
+    height: auto;
+    padding: 0;
+    background-color: transparent;
+    color: var(--ds-status-color);
+  }
+  .ds-status[data-variant='icon'] {
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    justify-content: center;
+    background-color: transparent;
+    color: var(--ds-status-color);
+  }
+  .ds-status[data-variant='icon'] .ds-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* Tones shared by status chips, banners, confidence bars and result cells. */
+  [data-tone='success'] {
+    --ds-status-color: var(--md-sys-color-success);
+    --ds-status-container: var(--md-sys-color-success-container);
+    --ds-status-on-container: var(--md-sys-color-on-success-container);
+  }
+  [data-tone='warning'] {
+    --ds-status-color: var(--md-sys-color-warning);
+    --ds-status-container: var(--md-sys-color-warning-container);
+    --ds-status-on-container: var(--md-sys-color-on-warning-container);
+  }
+  [data-tone='error'] {
+    --ds-status-color: var(--md-sys-color-error);
+    --ds-status-container: var(--md-sys-color-error-container);
+    --ds-status-on-container: var(--md-sys-color-on-error-container);
+  }
+  [data-tone='info'] {
+    --ds-status-color: var(--md-sys-color-info);
+    --ds-status-container: var(--md-sys-color-info-container);
+    --ds-status-on-container: var(--md-sys-color-on-info-container);
+  }
+  [data-tone='primary'] {
+    --ds-status-color: var(--md-sys-color-primary);
+    --ds-status-container: var(--md-sys-color-primary-container);
+    --ds-status-on-container: var(--md-sys-color-on-primary-container);
+  }
+  [data-tone='neutral'] {
+    --ds-status-color: var(--md-sys-color-on-surface-variant);
+    --ds-status-container: var(--md-sys-color-surface-container-highest);
+    --ds-status-on-container: var(--md-sys-color-on-surface-variant);
+  }
+}

@@ -1,0 +1,113 @@
+/*
+ * Loading and progress: skeleton, linear and circular progress, and what they do under reduced motion.
+ * Skins only: the React half of each component owns behaviour, semantics and accessible names.
+ * Only tokens are used here: no literal colours, radii, durations or shadows.
+ */
+
+@layer components {
+  /* ── Skeleton ───────────────────────────────────────────────────────────────────────────────────── */
+  .ds-skeleton {
+    display: block;
+    border-radius: var(--md-sys-shape-corner-extra-small);
+    background-color: var(--md-sys-color-surface-container-high);
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--md-sys-color-surface) 60%, transparent) 50%,
+      transparent 100%
+    );
+    background-size: 200% 100%;
+    background-repeat: no-repeat;
+    animation: ds-skeleton 1.4s var(--md-sys-motion-easing-linear) infinite;
+  }
+  .ds-skeleton[data-shape='circle'] {
+    border-radius: var(--md-sys-shape-corner-full);
+  }
+  .ds-skeleton[data-shape='pill'] {
+    border-radius: var(--md-sys-shape-corner-full);
+  }
+  @keyframes ds-skeleton {
+    from {
+      background-position: 200% 0;
+    }
+    to {
+      background-position: -100% 0;
+    }
+  }
+
+  /* ── Progress ───────────────────────────────────────────────────────────────────────────────────── */
+  .ds-linear {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 4px;
+    overflow: hidden;
+    border-radius: var(--md-sys-shape-corner-full);
+    background-color: var(--md-sys-color-secondary-container);
+  }
+  .ds-linear__bar {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: inherit;
+    background-color: var(--md-sys-color-primary);
+    transition: width var(--md-sys-motion-duration-medium1) var(--md-sys-motion-easing-standard);
+  }
+  .ds-linear[data-indeterminate='true'] .ds-linear__bar {
+    width: 40%;
+    animation: ds-linear 1.6s var(--md-sys-motion-easing-standard) infinite;
+  }
+  @keyframes ds-linear {
+    0% {
+      left: -40%;
+    }
+    100% {
+      left: 100%;
+    }
+  }
+  .ds-circular {
+    display: inline-block;
+    flex: none;
+    color: var(--md-sys-color-primary);
+  }
+  .ds-circular__track {
+    stroke: var(--md-sys-color-secondary-container);
+  }
+  .ds-circular__arc {
+    stroke: currentColor;
+    stroke-linecap: round;
+    transform-origin: center;
+    transform: rotate(-90deg);
+    transition: stroke-dashoffset var(--md-sys-motion-duration-medium1) var(--md-sys-motion-easing-standard);
+  }
+  .ds-circular[data-indeterminate='true'] {
+    animation: ds-spin 1.4s linear infinite;
+  }
+  .ds-circular[data-indeterminate='true'] .ds-circular__track {
+    stroke: transparent;
+  }
+
+  /* ── Motion that carries meaning keeps moving, gently, under reduced motion ──────────────────────── */
+  @media (prefers-reduced-motion: reduce) {
+    .ds-spin[data-essential-motion],
+    .ds-circular[data-indeterminate='true'][data-essential-motion] {
+      animation: ds-pulse 1.6s ease-in-out infinite;
+    }
+    .ds-linear[data-indeterminate='true'] .ds-linear__bar[data-essential-motion] {
+      left: 0;
+      width: 100%;
+      animation: ds-pulse 1.6s ease-in-out infinite;
+    }
+    .ds-skeleton {
+      background-image: none;
+    }
+  }
+  @keyframes ds-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
+}

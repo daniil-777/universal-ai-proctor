@@ -30,6 +30,7 @@ jobs:
             packages/document-intelligence/package-lock.json
             backend/package-lock.json
             frontend/package-lock.json
+            docsight-studio/package-lock.json
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Install on-device document readers
@@ -38,10 +39,16 @@ jobs:
         run: npm ci --prefix backend
       - name: Install frontend dependencies
         run: npm ci --prefix frontend
+      - name: Install docsight Studio dependencies
+        run: npm ci --prefix docsight-studio
       - name: Check frontend types
         run: npm run typecheck --prefix frontend
+      - name: Check the docsight Studio (types, lint, unit tests)
+        run: |
+          npm run lint --prefix docsight-studio
+          npm test --prefix docsight-studio
       - name: Verify preview packaging
-        run: node --test scripts/build-pages.test.mjs
+        run: node --test scripts/build-pages.test.mjs scripts/build-docsight.test.mjs
       - name: Build the public preview
         env:
           VITE_BASE_PATH: /universal-ai-proctor/

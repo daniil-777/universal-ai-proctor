@@ -1,0 +1,2584 @@
+{
+ "numbers": [
+  {
+   "input": "1,234.56",
+   "hints": null,
+   "expected": {
+    "value": "1234.56",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 2,
+    "group_mark": ",",
+    "decimal_mark": ".",
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "1.234,56",
+   "hints": null,
+   "expected": {
+    "value": "1234.56",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 2,
+    "group_mark": ".",
+    "decimal_mark": ",",
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "1'234.56",
+   "hints": null,
+   "expected": {
+    "value": "1234.56",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 2,
+    "group_mark": "'",
+    "decimal_mark": ".",
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "1 234,56",
+   "hints": null,
+   "expected": {
+    "value": "1234.56",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 2,
+    "group_mark": " ",
+    "decimal_mark": ",",
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "1 234,56",
+   "hints": null,
+   "expected": {
+    "value": "1234.56",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 2,
+    "group_mark": " ",
+    "decimal_mark": ",",
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "1.234",
+   "hints": null,
+   "expected": {
+    "value": "1.234",
+    "alternative": "1234",
+    "others": [],
+    "ambiguous": true,
+    "resolved_by": null,
+    "note": "'1.234' can be read as 1.234 or as 1234; nothing says which",
+    "decimals": 3,
+    "group_mark": null,
+    "decimal_mark": ".",
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "1,234",
+   "hints": null,
+   "expected": {
+    "value": "1234",
+    "alternative": "1.234",
+    "others": [],
+    "ambiguous": true,
+    "resolved_by": null,
+    "note": "'1,234' can be read as 1234 or as 1.234; nothing says which",
+    "decimals": 0,
+    "group_mark": ",",
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "1.234",
+   "hints": {
+    "language": "de"
+   },
+   "expected": {
+    "value": "1234",
+    "alternative": "1.234",
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": "language",
+    "note": "read as 1234 because documents in 'de' use ',' as the decimal mark; the other reading is 1.234",
+    "decimals": 0,
+    "group_mark": ".",
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "1,234",
+   "hints": {
+    "language": "de"
+   },
+   "expected": {
+    "value": "1.234",
+    "alternative": "1234",
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": "language",
+    "note": "read as 1.234 because documents in 'de' use ',' as the decimal mark; the other reading is 1234",
+    "decimals": 3,
+    "group_mark": null,
+    "decimal_mark": ",",
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "1.234",
+   "hints": {
+    "language": "de-CH"
+   },
+   "expected": {
+    "value": "1.234",
+    "alternative": "1234",
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": "language",
+    "note": "read as 1.234 because documents in 'de-CH' use '.' as the decimal mark; the other reading is 1234",
+    "decimals": 3,
+    "group_mark": null,
+    "decimal_mark": ".",
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "1,234",
+   "hints": {
+    "language": "fr"
+   },
+   "expected": {
+    "value": "1.234",
+    "alternative": "1234",
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": "language",
+    "note": "read as 1.234 because documents in 'fr' use ',' as the decimal mark; the other reading is 1234",
+    "decimals": 3,
+    "group_mark": null,
+    "decimal_mark": ",",
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "1.234",
+   "hints": {
+    "decimal_mark": ","
+   },
+   "expected": {
+    "value": "1234",
+    "alternative": "1.234",
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": "decimal_mark",
+    "note": "read as 1234 because the decimal mark is known to be ','; the other reading is 1.234",
+    "decimals": 0,
+    "group_mark": ".",
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "1.234",
+   "hints": {
+    "siblings": [
+     "12,50",
+     "3,00"
+    ]
+   },
+   "expected": {
+    "value": "1234",
+    "alternative": "1.234",
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": "siblings",
+    "note": "read as 1234 because the other numbers of the record use ',' as the decimal mark; the other reading is 1.234",
+    "decimals": 0,
+    "group_mark": ".",
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "1,234",
+   "hints": {
+    "currency": "EUR"
+   },
+   "expected": {
+    "value": "1234",
+    "alternative": "1.234",
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": "currency",
+    "note": "read as 1234 because EUR has 2 decimal places, not three; the other reading is 1.234",
+    "decimals": 0,
+    "group_mark": ",",
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "1.234",
+   "hints": {
+    "currency": "KWD"
+   },
+   "expected": {
+    "value": "1.234",
+    "alternative": "1234",
+    "others": [],
+    "ambiguous": true,
+    "resolved_by": null,
+    "note": "'1.234' can be read as 1.234 or as 1234; nothing says which",
+    "decimals": 3,
+    "group_mark": null,
+    "decimal_mark": ".",
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "1.234",
+   "hints": {
+    "currency": "JPY"
+   },
+   "expected": {
+    "value": "1234",
+    "alternative": "1.234",
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": "currency",
+    "note": "read as 1234 because JPY has 0 decimal places, not three; the other reading is 1.234",
+    "decimals": 0,
+    "group_mark": ".",
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "12,5 %",
+   "hints": null,
+   "expected": {
+    "value": "12.5",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 1,
+    "group_mark": null,
+    "decimal_mark": ",",
+    "sign_form": null,
+    "percent": true
+   }
+  },
+  {
+   "input": "8.1%",
+   "hints": null,
+   "expected": {
+    "value": "8.1",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 1,
+    "group_mark": null,
+    "decimal_mark": ".",
+    "sign_form": null,
+    "percent": true
+   }
+  },
+  {
+   "input": "(1,234.56)",
+   "hints": null,
+   "expected": {
+    "value": "-1234.56",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 2,
+    "group_mark": ",",
+    "decimal_mark": ".",
+    "sign_form": "parentheses",
+    "percent": false
+   }
+  },
+  {
+   "input": "-12.50",
+   "hints": null,
+   "expected": {
+    "value": "-12.50",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 2,
+    "group_mark": null,
+    "decimal_mark": ".",
+    "sign_form": "leading_minus",
+    "percent": false
+   }
+  },
+  {
+   "input": "12.50-",
+   "hints": null,
+   "expected": {
+    "value": "-12.50",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 2,
+    "group_mark": null,
+    "decimal_mark": ".",
+    "sign_form": "trailing_minus",
+    "percent": false
+   }
+  },
+  {
+   "input": "−12.50",
+   "hints": null,
+   "expected": {
+    "value": "-12.50",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 2,
+    "group_mark": null,
+    "decimal_mark": ".",
+    "sign_form": "leading_minus",
+    "percent": false
+   }
+  },
+  {
+   "input": "+3",
+   "hints": null,
+   "expected": {
+    "value": "3",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 0,
+    "group_mark": null,
+    "decimal_mark": null,
+    "sign_form": "plus",
+    "percent": false
+   }
+  },
+  {
+   "input": "12.50 DR",
+   "hints": null,
+   "expected": {
+    "value": "-12.50",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "'DR' is read as negative: it is listed in debit_markers of the configuration",
+    "decimals": 2,
+    "group_mark": null,
+    "decimal_mark": ".",
+    "sign_form": "debit",
+    "percent": false
+   }
+  },
+  {
+   "input": "12.50 CR",
+   "hints": null,
+   "expected": {
+    "value": "12.50",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "'CR' is read as positive: it is listed in credit_markers of the configuration",
+    "decimals": 2,
+    "group_mark": null,
+    "decimal_mark": ".",
+    "sign_form": "credit",
+    "percent": false
+   }
+  },
+  {
+   "input": "12.-",
+   "hints": null,
+   "expected": {
+    "value": "12",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 0,
+    "group_mark": null,
+    "decimal_mark": ".",
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "1'200.—",
+   "hints": null,
+   "expected": {
+    "value": "1200",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 0,
+    "group_mark": "'",
+    "decimal_mark": ".",
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "1.200,-",
+   "hints": null,
+   "expected": {
+    "value": "1200",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 0,
+    "group_mark": ".",
+    "decimal_mark": ",",
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "--5",
+   "hints": null,
+   "expected": {
+    "value": null,
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "not a number: the digits and separators fit no known convention",
+    "decimals": 0,
+    "group_mark": null,
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "(-5)",
+   "hints": null,
+   "expected": {
+    "value": null,
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "not a number: it carries more than one sign",
+    "decimals": 0,
+    "group_mark": null,
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "1,2,3",
+   "hints": null,
+   "expected": {
+    "value": null,
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "not a number: the digits and separators fit no known convention",
+    "decimals": 0,
+    "group_mark": null,
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "0012",
+   "hints": null,
+   "expected": {
+    "value": "12",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 0,
+    "group_mark": null,
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "1.234.567",
+   "hints": null,
+   "expected": {
+    "value": "1234567",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 0,
+    "group_mark": ".",
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "1,234,567.89",
+   "hints": null,
+   "expected": {
+    "value": "1234567.89",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 2,
+    "group_mark": ",",
+    "decimal_mark": ".",
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "12 345 678",
+   "hints": null,
+   "expected": {
+    "value": "12345678",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 0,
+    "group_mark": " ",
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "1 23",
+   "hints": null,
+   "expected": {
+    "value": null,
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "not a number: the digits and separators fit no known convention",
+    "decimals": 0,
+    "group_mark": null,
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": ".5",
+   "hints": null,
+   "expected": {
+    "value": "0.5",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 1,
+    "group_mark": null,
+    "decimal_mark": ".",
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": ",75",
+   "hints": null,
+   "expected": {
+    "value": "0.75",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 2,
+    "group_mark": null,
+    "decimal_mark": ",",
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "",
+   "hints": null,
+   "expected": {
+    "value": null,
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "not a number: the text is empty",
+    "decimals": 0,
+    "group_mark": null,
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "abc",
+   "hints": null,
+   "expected": {
+    "value": null,
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "not a number: the digits and separators fit no known convention",
+    "decimals": 0,
+    "group_mark": null,
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "1111111111111111111111111111111",
+   "hints": null,
+   "expected": {
+    "value": null,
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "not a number: it has more than 30 digits",
+    "decimals": 0,
+    "group_mark": null,
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "1.2.3,4",
+   "hints": null,
+   "expected": {
+    "value": null,
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "not a number: the digits and separators fit no known convention",
+    "decimals": 0,
+    "group_mark": null,
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "1’234.50",
+   "hints": null,
+   "expected": {
+    "value": "1234.50",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 2,
+    "group_mark": "'",
+    "decimal_mark": ".",
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "(12%)",
+   "hints": null,
+   "expected": {
+    "value": "-12",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 0,
+    "group_mark": null,
+    "decimal_mark": null,
+    "sign_form": "parentheses",
+    "percent": true
+   }
+  },
+  {
+   "input": "12.345,678",
+   "hints": null,
+   "expected": {
+    "value": "12345.678",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 3,
+    "group_mark": ".",
+    "decimal_mark": ",",
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "0,001",
+   "hints": null,
+   "expected": {
+    "value": "0.001",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 3,
+    "group_mark": null,
+    "decimal_mark": ",",
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "1.000",
+   "hints": {
+    "language": "en"
+   },
+   "expected": {
+    "value": "1.000",
+    "alternative": "1000",
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": "language",
+    "note": "read as 1.000 because documents in 'en' use '.' as the decimal mark; the other reading is 1000",
+    "decimals": 3,
+    "group_mark": null,
+    "decimal_mark": ".",
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "100",
+   "hints": null,
+   "expected": {
+    "value": "100",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 0,
+    "group_mark": null,
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "1,5",
+   "hints": null,
+   "expected": {
+    "value": "1.5",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 1,
+    "group_mark": null,
+    "decimal_mark": ",",
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "12.3456",
+   "hints": null,
+   "expected": {
+    "value": "12.3456",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 4,
+    "group_mark": null,
+    "decimal_mark": ".",
+    "sign_form": null,
+    "percent": false
+   }
+  },
+  {
+   "input": "²",
+   "hints": null,
+   "expected": {
+    "value": null,
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "not a number: the digits and separators fit no known convention",
+    "decimals": 0,
+    "group_mark": null,
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false
+   }
+  }
+ ],
+ "money": [
+  {
+   "input": "CHF 1'200.50",
+   "hints": null,
+   "expected": {
+    "value": "1200.50",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 2,
+    "group_mark": "'",
+    "decimal_mark": ".",
+    "sign_form": null,
+    "percent": false,
+    "currency": "CHF",
+    "symbol": "CHF",
+    "minor_units": 2,
+    "candidates": []
+   }
+  },
+  {
+   "input": "12,50 EUR",
+   "hints": null,
+   "expected": {
+    "value": "12.50",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 2,
+    "group_mark": null,
+    "decimal_mark": ",",
+    "sign_form": null,
+    "percent": false,
+    "currency": "EUR",
+    "symbol": "EUR",
+    "minor_units": 2,
+    "candidates": []
+   }
+  },
+  {
+   "input": "€ 1.234,56",
+   "hints": null,
+   "expected": {
+    "value": "1234.56",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 2,
+    "group_mark": ".",
+    "decimal_mark": ",",
+    "sign_form": null,
+    "percent": false,
+    "currency": "EUR",
+    "symbol": "€",
+    "minor_units": 2,
+    "candidates": []
+   }
+  },
+  {
+   "input": "$1,234.56",
+   "hints": null,
+   "expected": {
+    "value": "1234.56",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "'$' is read as USD; it also stands for CAD, AUD, NZD, SGD, HKD, MXN",
+    "decimals": 2,
+    "group_mark": ",",
+    "decimal_mark": ".",
+    "sign_form": null,
+    "percent": false,
+    "currency": "USD",
+    "symbol": "$",
+    "minor_units": 2,
+    "candidates": [
+     "CAD",
+     "AUD",
+     "NZD",
+     "SGD",
+     "HKD",
+     "MXN"
+    ]
+   }
+  },
+  {
+   "input": "$1,234.56",
+   "hints": {
+    "currency": "CAD"
+   },
+   "expected": {
+    "value": "1234.56",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 2,
+    "group_mark": ",",
+    "decimal_mark": ".",
+    "sign_form": null,
+    "percent": false,
+    "currency": "CAD",
+    "symbol": "$",
+    "minor_units": 2,
+    "candidates": []
+   }
+  },
+  {
+   "input": "US$ 99",
+   "hints": null,
+   "expected": {
+    "value": "99",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 0,
+    "group_mark": null,
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false,
+    "currency": "USD",
+    "symbol": "US$",
+    "minor_units": 2,
+    "candidates": []
+   }
+  },
+  {
+   "input": "£ 3,608.43",
+   "hints": null,
+   "expected": {
+    "value": "3608.43",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 2,
+    "group_mark": ",",
+    "decimal_mark": ".",
+    "sign_form": null,
+    "percent": false,
+    "currency": "GBP",
+    "symbol": "£",
+    "minor_units": 2,
+    "candidates": []
+   }
+  },
+  {
+   "input": "EUR 1.234",
+   "hints": null,
+   "expected": {
+    "value": "1234",
+    "alternative": "1.234",
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": "currency",
+    "note": "read as 1234 because EUR has 2 decimal places, not three; the other reading is 1.234",
+    "decimals": 0,
+    "group_mark": ".",
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false,
+    "currency": "EUR",
+    "symbol": "EUR",
+    "minor_units": 2,
+    "candidates": []
+   }
+  },
+  {
+   "input": "1.234 KWD",
+   "hints": null,
+   "expected": {
+    "value": "1.234",
+    "alternative": "1234",
+    "others": [],
+    "ambiguous": true,
+    "resolved_by": null,
+    "note": "'1.234' can be read as 1.234 or as 1234; nothing says which",
+    "decimals": 3,
+    "group_mark": null,
+    "decimal_mark": ".",
+    "sign_form": null,
+    "percent": false,
+    "currency": "KWD",
+    "symbol": "KWD",
+    "minor_units": 3,
+    "candidates": []
+   }
+  },
+  {
+   "input": "JPY 1,234",
+   "hints": null,
+   "expected": {
+    "value": "1234",
+    "alternative": "1.234",
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": "currency",
+    "note": "read as 1234 because JPY has 0 decimal places, not three; the other reading is 1.234",
+    "decimals": 0,
+    "group_mark": ",",
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false,
+    "currency": "JPY",
+    "symbol": "JPY",
+    "minor_units": 0,
+    "candidates": []
+   }
+  },
+  {
+   "input": "kr 1.234,50",
+   "hints": null,
+   "expected": {
+    "value": "1234.50",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "'kr' is read as SEK; it also stands for NOK, DKK, ISK",
+    "decimals": 2,
+    "group_mark": ".",
+    "decimal_mark": ",",
+    "sign_form": null,
+    "percent": false,
+    "currency": "SEK",
+    "symbol": "kr",
+    "minor_units": 2,
+    "candidates": [
+     "NOK",
+     "DKK",
+     "ISK"
+    ]
+   }
+  },
+  {
+   "input": "12 kr.",
+   "hints": null,
+   "expected": {
+    "value": "12",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "'kr.' is read as SEK; it also stands for NOK, DKK, ISK",
+    "decimals": 0,
+    "group_mark": null,
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false,
+    "currency": "SEK",
+    "symbol": "kr.",
+    "minor_units": 2,
+    "candidates": [
+     "NOK",
+     "DKK",
+     "ISK"
+    ]
+   }
+  },
+  {
+   "input": "SFr. 12.50",
+   "hints": null,
+   "expected": {
+    "value": "12.50",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 2,
+    "group_mark": null,
+    "decimal_mark": ".",
+    "sign_form": null,
+    "percent": false,
+    "currency": "CHF",
+    "symbol": "SFr.",
+    "minor_units": 2,
+    "candidates": []
+   }
+  },
+  {
+   "input": "Fr. 12.-",
+   "hints": null,
+   "expected": {
+    "value": "12",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 0,
+    "group_mark": null,
+    "decimal_mark": ".",
+    "sign_form": null,
+    "percent": false,
+    "currency": "CHF",
+    "symbol": "Fr.",
+    "minor_units": 2,
+    "candidates": []
+   }
+  },
+  {
+   "input": "CHF 12 EUR",
+   "hints": null,
+   "expected": {
+    "value": null,
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "not an amount: more than one currency is written",
+    "decimals": 0,
+    "group_mark": null,
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false,
+    "currency": null,
+    "symbol": null,
+    "minor_units": null,
+    "candidates": []
+   }
+  },
+  {
+   "input": "1 CHF 2",
+   "hints": null,
+   "expected": {
+    "value": null,
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "not an amount: the currency stands inside the number",
+    "decimals": 0,
+    "group_mark": null,
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false,
+    "currency": null,
+    "symbol": null,
+    "minor_units": null,
+    "candidates": []
+   }
+  },
+  {
+   "input": "12.5 %",
+   "hints": null,
+   "expected": {
+    "value": null,
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "not an amount: a percentage is no amount of money",
+    "decimals": 0,
+    "group_mark": null,
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false,
+    "currency": null,
+    "symbol": null,
+    "minor_units": null,
+    "candidates": []
+   }
+  },
+  {
+   "input": "(EUR 1,234.56)",
+   "hints": null,
+   "expected": {
+    "value": "-1234.56",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 2,
+    "group_mark": ",",
+    "decimal_mark": ".",
+    "sign_form": "parentheses",
+    "percent": false,
+    "currency": "EUR",
+    "symbol": "EUR",
+    "minor_units": 2,
+    "candidates": []
+   }
+  },
+  {
+   "input": "-€12.00",
+   "hints": null,
+   "expected": {
+    "value": "-12.00",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 2,
+    "group_mark": null,
+    "decimal_mark": ".",
+    "sign_form": "leading_minus",
+    "percent": false,
+    "currency": "EUR",
+    "symbol": "€",
+    "minor_units": 2,
+    "candidates": []
+   }
+  },
+  {
+   "input": "12.00",
+   "hints": {
+    "currency": "GBP"
+   },
+   "expected": {
+    "value": "12.00",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 2,
+    "group_mark": null,
+    "decimal_mark": ".",
+    "sign_form": null,
+    "percent": false,
+    "currency": "GBP",
+    "symbol": null,
+    "minor_units": 2,
+    "candidates": []
+   }
+  },
+  {
+   "input": "¥ 1,234",
+   "hints": null,
+   "expected": {
+    "value": "1234",
+    "alternative": "1.234",
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": "currency",
+    "note": "read as 1234 because JPY has 0 decimal places, not three; the other reading is 1.234; '¥' is read as JPY; it also stands for CNY",
+    "decimals": 0,
+    "group_mark": ",",
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false,
+    "currency": "JPY",
+    "symbol": "¥",
+    "minor_units": 0,
+    "candidates": [
+     "CNY"
+    ]
+   }
+  },
+  {
+   "input": "ABC 12.00",
+   "hints": null,
+   "expected": {
+    "value": null,
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "not an amount: the digits and separators fit no known convention",
+    "decimals": 0,
+    "group_mark": null,
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false,
+    "currency": null,
+    "symbol": null,
+    "minor_units": null,
+    "candidates": []
+   }
+  },
+  {
+   "input": "zł 12,50",
+   "hints": null,
+   "expected": {
+    "value": "12.50",
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "",
+    "decimals": 2,
+    "group_mark": null,
+    "decimal_mark": ",",
+    "sign_form": null,
+    "percent": false,
+    "currency": "PLN",
+    "symbol": "zł",
+    "minor_units": 2,
+    "candidates": []
+   }
+  },
+  {
+   "input": "Total EUR 12",
+   "hints": null,
+   "expected": {
+    "value": null,
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "not an amount: the digits and separators fit no known convention",
+    "decimals": 0,
+    "group_mark": null,
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false,
+    "currency": "EUR",
+    "symbol": "EUR",
+    "minor_units": 2,
+    "candidates": []
+   }
+  },
+  {
+   "input": "12 EURO",
+   "hints": null,
+   "expected": {
+    "value": null,
+    "alternative": null,
+    "others": [],
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "not an amount: the digits and separators fit no known convention",
+    "decimals": 0,
+    "group_mark": null,
+    "decimal_mark": null,
+    "sign_form": null,
+    "percent": false,
+    "currency": null,
+    "symbol": null,
+    "minor_units": null,
+    "candidates": []
+   }
+  }
+ ],
+ "runs": [
+  {
+   "input": "Total due 1'234.50 CHF",
+   "hints": null,
+   "expected": [
+    {
+     "value": "1234.50",
+     "alternative": null,
+     "others": [],
+     "ambiguous": false,
+     "resolved_by": null,
+     "note": "",
+     "decimals": 2,
+     "group_mark": "'",
+     "decimal_mark": ".",
+     "sign_form": null,
+     "percent": false,
+     "raw": "1'234.50"
+    }
+   ]
+  },
+  {
+   "input": "Pos 3 120.00",
+   "hints": null,
+   "expected": [
+    {
+     "value": "3120.00",
+     "alternative": null,
+     "others": [
+      "3",
+      "120.00"
+     ],
+     "ambiguous": true,
+     "resolved_by": null,
+     "note": "'3 120.00' can be read as 3120.00 or, where a space parts numbers, as 3 and 120.00; nothing says which",
+     "decimals": 2,
+     "group_mark": " ",
+     "decimal_mark": ".",
+     "sign_form": null,
+     "percent": false,
+     "raw": "3 120.00"
+    }
+   ]
+  },
+  {
+   "input": "Pos 3 120.00",
+   "hints": {
+    "language": "fr"
+   },
+   "expected": [
+    {
+     "value": "3120.00",
+     "alternative": null,
+     "others": [
+      "3",
+      "120.00"
+     ],
+     "ambiguous": false,
+     "resolved_by": "language",
+     "note": "read as 3120.00 because documents in 'fr' group thousands with a space; with a space that parts numbers it reads 3 and 120.00",
+     "decimals": 2,
+     "group_mark": " ",
+     "decimal_mark": ".",
+     "sign_form": null,
+     "percent": false,
+     "raw": "3 120.00"
+    }
+   ]
+  },
+  {
+   "input": "Pos 3 120.00",
+   "hints": {
+    "language": "en"
+   },
+   "expected": [
+    {
+     "value": "3",
+     "alternative": null,
+     "others": [
+      "3120.00"
+     ],
+     "ambiguous": false,
+     "resolved_by": "language",
+     "note": "read as a number of its own because documents in 'en' do not group thousands with a space; with a space that groups it is part of 3120.00",
+     "decimals": 0,
+     "group_mark": null,
+     "decimal_mark": null,
+     "sign_form": null,
+     "percent": false,
+     "raw": "3"
+    },
+    {
+     "value": "120.00",
+     "alternative": null,
+     "others": [
+      "3120.00"
+     ],
+     "ambiguous": false,
+     "resolved_by": "language",
+     "note": "read as a number of its own because documents in 'en' do not group thousands with a space; with a space that groups it is part of 3120.00",
+     "decimals": 2,
+     "group_mark": null,
+     "decimal_mark": ".",
+     "sign_form": null,
+     "percent": false,
+     "raw": "120.00"
+    }
+   ]
+  },
+  {
+   "input": "Pos 3 120.00",
+   "hints": {
+    "siblings": [
+     "1 234,00"
+    ]
+   },
+   "expected": [
+    {
+     "value": "3120.00",
+     "alternative": null,
+     "others": [
+      "3",
+      "120.00"
+     ],
+     "ambiguous": false,
+     "resolved_by": "siblings",
+     "note": "read as 3120.00 because the other numbers of the record group thousands with a space; with a space that parts numbers it reads 3 and 120.00",
+     "decimals": 2,
+     "group_mark": " ",
+     "decimal_mark": ".",
+     "sign_form": null,
+     "percent": false,
+     "raw": "3 120.00"
+    }
+   ]
+  },
+  {
+   "input": "VAT 20% 3,608.43",
+   "hints": null,
+   "expected": [
+    {
+     "value": "20",
+     "alternative": null,
+     "others": [],
+     "ambiguous": false,
+     "resolved_by": null,
+     "note": "",
+     "decimals": 0,
+     "group_mark": null,
+     "decimal_mark": null,
+     "sign_form": null,
+     "percent": true,
+     "raw": "20%"
+    },
+    {
+     "value": "3608.43",
+     "alternative": null,
+     "others": [],
+     "ambiguous": false,
+     "resolved_by": null,
+     "note": "",
+     "decimals": 2,
+     "group_mark": ",",
+     "decimal_mark": ".",
+     "sign_form": null,
+     "percent": false,
+     "raw": "3,608.43"
+    }
+   ]
+  },
+  {
+   "input": "Net amount 18,042.16",
+   "hints": null,
+   "expected": [
+    {
+     "value": "18042.16",
+     "alternative": null,
+     "others": [],
+     "ambiguous": false,
+     "resolved_by": null,
+     "note": "",
+     "decimals": 2,
+     "group_mark": ",",
+     "decimal_mark": ".",
+     "sign_form": null,
+     "percent": false,
+     "raw": "18,042.16"
+    }
+   ]
+  },
+  {
+   "input": "Total - 12",
+   "hints": null,
+   "expected": [
+    {
+     "value": "12",
+     "alternative": null,
+     "others": [],
+     "ambiguous": false,
+     "resolved_by": null,
+     "note": "",
+     "decimals": 0,
+     "group_mark": null,
+     "decimal_mark": null,
+     "sign_form": null,
+     "percent": false,
+     "raw": "12"
+    }
+   ]
+  },
+  {
+   "input": "(1,234.56) and -5 and 7-",
+   "hints": null,
+   "expected": [
+    {
+     "value": "-1234.56",
+     "alternative": null,
+     "others": [],
+     "ambiguous": false,
+     "resolved_by": null,
+     "note": "",
+     "decimals": 2,
+     "group_mark": ",",
+     "decimal_mark": ".",
+     "sign_form": "parentheses",
+     "percent": false,
+     "raw": "(1,234.56)"
+    },
+    {
+     "value": "-5",
+     "alternative": null,
+     "others": [],
+     "ambiguous": false,
+     "resolved_by": null,
+     "note": "",
+     "decimals": 0,
+     "group_mark": null,
+     "decimal_mark": null,
+     "sign_form": "leading_minus",
+     "percent": false,
+     "raw": "-5"
+    },
+    {
+     "value": "-7",
+     "alternative": null,
+     "others": [],
+     "ambiguous": false,
+     "resolved_by": null,
+     "note": "",
+     "decimals": 0,
+     "group_mark": null,
+     "decimal_mark": null,
+     "sign_form": "trailing_minus",
+     "percent": false,
+     "raw": "7-"
+    }
+   ]
+  },
+  {
+   "input": "1 234 567,89 EUR",
+   "hints": {
+    "language": "fr"
+   },
+   "expected": [
+    {
+     "value": "1234567.89",
+     "alternative": null,
+     "others": [
+      "1",
+      "234",
+      "567.89",
+      "1234",
+      "234567.89"
+     ],
+     "ambiguous": false,
+     "resolved_by": "language",
+     "note": "read as 1234567.89 because documents in 'fr' group thousands with a space; with a space that parts numbers it reads 1 and 234 and 567.89 or groups of them",
+     "decimals": 2,
+     "group_mark": " ",
+     "decimal_mark": ",",
+     "sign_form": null,
+     "percent": false,
+     "raw": "1 234 567,89"
+    }
+   ]
+  },
+  {
+   "input": "12 345 678",
+   "hints": null,
+   "expected": [
+    {
+     "value": "12345678",
+     "alternative": null,
+     "others": [
+      "12",
+      "345",
+      "678",
+      "12345",
+      "345678"
+     ],
+     "ambiguous": true,
+     "resolved_by": null,
+     "note": "'12 345 678' can be read as 12345678 or, where a space parts numbers, as 12 and 345 and 678 or groups of them; nothing says which",
+     "decimals": 0,
+     "group_mark": " ",
+     "decimal_mark": null,
+     "sign_form": null,
+     "percent": false,
+     "raw": "12 345 678"
+    }
+   ]
+  },
+  {
+   "input": "Rabatt 12.50 DR",
+   "hints": null,
+   "expected": [
+    {
+     "value": "-12.50",
+     "alternative": null,
+     "others": [],
+     "ambiguous": false,
+     "resolved_by": null,
+     "note": "'DR' is read as negative: it is listed in debit_markers of the configuration",
+     "decimals": 2,
+     "group_mark": null,
+     "decimal_mark": ".",
+     "sign_form": "debit",
+     "percent": false,
+     "raw": "12.50 DR"
+    }
+   ]
+  },
+  {
+   "input": "Preis 12.- CHF",
+   "hints": null,
+   "expected": [
+    {
+     "value": "12",
+     "alternative": null,
+     "others": [],
+     "ambiguous": false,
+     "resolved_by": null,
+     "note": "",
+     "decimals": 0,
+     "group_mark": null,
+     "decimal_mark": ".",
+     "sign_form": null,
+     "percent": false,
+     "raw": "12.-"
+    }
+   ]
+  },
+  {
+   "input": "Invoice number F2026-7887",
+   "hints": null,
+   "expected": [
+    {
+     "value": "2026",
+     "alternative": null,
+     "others": [],
+     "ambiguous": false,
+     "resolved_by": null,
+     "note": "",
+     "decimals": 0,
+     "group_mark": null,
+     "decimal_mark": null,
+     "sign_form": null,
+     "percent": false,
+     "raw": "2026"
+    },
+    {
+     "value": "7887",
+     "alternative": null,
+     "others": [],
+     "ambiguous": false,
+     "resolved_by": null,
+     "note": "",
+     "decimals": 0,
+     "group_mark": null,
+     "decimal_mark": null,
+     "sign_form": null,
+     "percent": false,
+     "raw": "7887"
+    }
+   ]
+  },
+  {
+   "input": "3 x 120.00 = 360.00",
+   "hints": null,
+   "expected": [
+    {
+     "value": "3",
+     "alternative": null,
+     "others": [],
+     "ambiguous": false,
+     "resolved_by": null,
+     "note": "",
+     "decimals": 0,
+     "group_mark": null,
+     "decimal_mark": null,
+     "sign_form": null,
+     "percent": false,
+     "raw": "3"
+    },
+    {
+     "value": "120.00",
+     "alternative": null,
+     "others": [],
+     "ambiguous": false,
+     "resolved_by": null,
+     "note": "",
+     "decimals": 2,
+     "group_mark": null,
+     "decimal_mark": ".",
+     "sign_form": null,
+     "percent": false,
+     "raw": "120.00"
+    },
+    {
+     "value": "360.00",
+     "alternative": null,
+     "others": [],
+     "ambiguous": false,
+     "resolved_by": null,
+     "note": "",
+     "decimals": 2,
+     "group_mark": null,
+     "decimal_mark": ".",
+     "sign_form": null,
+     "percent": false,
+     "raw": "360.00"
+    }
+   ]
+  }
+ ],
+ "dates": [
+  {
+   "input": "2026-06-21",
+   "hints": null,
+   "expected": {
+    "value": "2026-06-21",
+    "alternative": null,
+    "others": [],
+    "format": "iso",
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": ""
+   }
+  },
+  {
+   "input": "2026-06-21T10:30:00Z",
+   "hints": null,
+   "expected": {
+    "value": "2026-06-21",
+    "alternative": null,
+    "others": [],
+    "format": "iso",
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": ""
+   }
+  },
+  {
+   "input": "2026.06.21",
+   "hints": null,
+   "expected": {
+    "value": "2026-06-21",
+    "alternative": null,
+    "others": [],
+    "format": "ymd",
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": ""
+   }
+  },
+  {
+   "input": "2026/6/1",
+   "hints": null,
+   "expected": {
+    "value": "2026-06-01",
+    "alternative": null,
+    "others": [],
+    "format": "ymd",
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": ""
+   }
+  },
+  {
+   "input": "21.06.2026",
+   "hints": null,
+   "expected": {
+    "value": "2026-06-21",
+    "alternative": null,
+    "others": [],
+    "format": "dmy",
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": ""
+   }
+  },
+  {
+   "input": "03/04/2026",
+   "hints": null,
+   "expected": {
+    "value": "2026-04-03",
+    "alternative": "2026-03-04",
+    "others": [],
+    "format": "dmy",
+    "ambiguous": true,
+    "resolved_by": null,
+    "note": "'03/04/2026' can be read as 2026-04-03 or as 2026-03-04; nothing says which"
+   }
+  },
+  {
+   "input": "03/04/2026",
+   "hints": {
+    "language": "en-US"
+   },
+   "expected": {
+    "value": "2026-03-04",
+    "alternative": "2026-04-03",
+    "others": [],
+    "format": "mdy",
+    "ambiguous": false,
+    "resolved_by": "language",
+    "note": "read as 2026-03-04 because documents in 'en-US' write the month first; the other reading is 2026-04-03"
+   }
+  },
+  {
+   "input": "03/04/2026",
+   "hints": {
+    "language": "de"
+   },
+   "expected": {
+    "value": "2026-04-03",
+    "alternative": "2026-03-04",
+    "others": [],
+    "format": "dmy",
+    "ambiguous": false,
+    "resolved_by": "language",
+    "note": "read as 2026-04-03 because documents in 'de' write the day first; the other reading is 2026-03-04"
+   }
+  },
+  {
+   "input": "03/04/2026",
+   "hints": {
+    "day_first": false
+   },
+   "expected": {
+    "value": "2026-03-04",
+    "alternative": "2026-04-03",
+    "others": [],
+    "format": "mdy",
+    "ambiguous": false,
+    "resolved_by": "day_first",
+    "note": "read as 2026-03-04 because dates are known to be written with the month first; the other reading is 2026-04-03"
+   }
+  },
+  {
+   "input": "03/04/2026",
+   "hints": {
+    "siblings": [
+     "25/12/2025"
+    ]
+   },
+   "expected": {
+    "value": "2026-04-03",
+    "alternative": "2026-03-04",
+    "others": [],
+    "format": "dmy",
+    "ambiguous": false,
+    "resolved_by": "siblings",
+    "note": "read as 2026-04-03 because the other dates of the record are written with the day first; the other reading is 2026-03-04"
+   }
+  },
+  {
+   "input": "13/04/2026",
+   "hints": null,
+   "expected": {
+    "value": "2026-04-13",
+    "alternative": null,
+    "others": [],
+    "format": "dmy",
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": ""
+   }
+  },
+  {
+   "input": "04/13/2026",
+   "hints": null,
+   "expected": {
+    "value": "2026-04-13",
+    "alternative": null,
+    "others": [],
+    "format": "mdy",
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "read with the month first: with the day first it is no calendar date"
+   }
+  },
+  {
+   "input": "03.04.26",
+   "hints": null,
+   "expected": {
+    "value": "2026-04-03",
+    "alternative": "1926-04-03",
+    "others": [],
+    "format": "dmy",
+    "ambiguous": true,
+    "resolved_by": null,
+    "note": "the year is written with two digits; read as 2026; '03.04.26' can be read as 2026-04-03 or as 1926-04-03; nothing says which"
+   }
+  },
+  {
+   "input": "01.02.69",
+   "hints": null,
+   "expected": {
+    "value": "2069-02-01",
+    "alternative": "1969-02-01",
+    "others": [],
+    "format": "dmy",
+    "ambiguous": true,
+    "resolved_by": null,
+    "note": "the year is written with two digits; read as 2069; '01.02.69' can be read as 2069-02-01 or as 1969-02-01; nothing says which"
+   }
+  },
+  {
+   "input": "01.02.69",
+   "hints": {
+    "earliest": "1900-01-01",
+    "latest": "2026-12-31"
+   },
+   "expected": {
+    "value": "1969-02-01",
+    "alternative": "2069-02-01",
+    "others": [],
+    "format": "dmy",
+    "ambiguous": false,
+    "resolved_by": "range",
+    "note": "the year is written with two digits; read as 1969; read as 1969-02-01 because a reading outside the range of this date is none; the other reading is 2069-02-01"
+   }
+  },
+  {
+   "input": "21 June 2026",
+   "hints": null,
+   "expected": {
+    "value": "2026-06-21",
+    "alternative": null,
+    "others": [],
+    "format": "day_month_name",
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": ""
+   }
+  },
+  {
+   "input": "June 21, 2026",
+   "hints": null,
+   "expected": {
+    "value": "2026-06-21",
+    "alternative": null,
+    "others": [],
+    "format": "month_name_day",
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": ""
+   }
+  },
+  {
+   "input": "21st June 2026",
+   "hints": null,
+   "expected": {
+    "value": "2026-06-21",
+    "alternative": null,
+    "others": [],
+    "format": "day_month_name",
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": ""
+   }
+  },
+  {
+   "input": "1er avril 2026",
+   "hints": null,
+   "expected": {
+    "value": "2026-04-01",
+    "alternative": null,
+    "others": [],
+    "format": "day_month_name",
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": ""
+   }
+  },
+  {
+   "input": "5. März 2026",
+   "hints": null,
+   "expected": {
+    "value": "2026-03-05",
+    "alternative": null,
+    "others": [],
+    "format": "day_month_name",
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": ""
+   }
+  },
+  {
+   "input": "Montag, 5. März 2026",
+   "hints": null,
+   "expected": {
+    "value": "2026-03-05",
+    "alternative": null,
+    "others": [],
+    "format": "day_month_name",
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": ""
+   }
+  },
+  {
+   "input": "21 giugno 2026",
+   "hints": null,
+   "expected": {
+    "value": "2026-06-21",
+    "alternative": null,
+    "others": [],
+    "format": "day_month_name",
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": ""
+   }
+  },
+  {
+   "input": "21 juin 2026",
+   "hints": null,
+   "expected": {
+    "value": "2026-06-21",
+    "alternative": null,
+    "others": [],
+    "format": "day_month_name",
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": ""
+   }
+  },
+  {
+   "input": "2026 June 21",
+   "hints": null,
+   "expected": {
+    "value": "2026-06-21",
+    "alternative": null,
+    "others": [],
+    "format": "year_month_name_day",
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": ""
+   }
+  },
+  {
+   "input": "31 February 2026",
+   "hints": null,
+   "expected": {
+    "value": null,
+    "alternative": null,
+    "others": [],
+    "format": null,
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "not a date: there is no such day in the calendar"
+   }
+  },
+  {
+   "input": "21 Foo 2026",
+   "hints": null,
+   "expected": {
+    "value": null,
+    "alternative": null,
+    "others": [],
+    "format": null,
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "not a date: 'Foo' is no month in English, German, French or Italian"
+   }
+  },
+  {
+   "input": "21-Jun-26",
+   "hints": null,
+   "expected": {
+    "value": "2026-06-21",
+    "alternative": "1926-06-21",
+    "others": [],
+    "format": "day_month_name",
+    "ambiguous": true,
+    "resolved_by": null,
+    "note": "the year is written with two digits; read as 2026; '21-Jun-26' can be read as 2026-06-21 or as 1926-06-21; nothing says which"
+   }
+  },
+  {
+   "input": "the 3rd of May 2026",
+   "hints": null,
+   "expected": {
+    "value": "2026-05-03",
+    "alternative": null,
+    "others": [],
+    "format": "day_month_name",
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": ""
+   }
+  },
+  {
+   "input": "12/11/10",
+   "hints": null,
+   "expected": {
+    "value": "2010-11-12",
+    "alternative": "2010-12-11",
+    "others": [
+     "1910-11-12",
+     "1910-12-11",
+     "2012-11-10",
+     "1912-11-10"
+    ],
+    "format": "dmy",
+    "ambiguous": true,
+    "resolved_by": null,
+    "note": "the year is written with two digits; read as 2010; '12/11/10' can be read as 2010-11-12 or as 2010-12-11 or as 1910-11-12 or as 1910-12-11; nothing says which; set aside because the year stands first only where nothing else is a date; the other readings are 2012-11-10 and 1912-11-10"
+   }
+  },
+  {
+   "input": "99/99/99",
+   "hints": null,
+   "expected": {
+    "value": null,
+    "alternative": null,
+    "others": [],
+    "format": null,
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "not a date: there is no such day in the calendar"
+   }
+  },
+  {
+   "input": "",
+   "hints": null,
+   "expected": {
+    "value": null,
+    "alternative": null,
+    "others": [],
+    "format": null,
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "not a date: the text is empty"
+   }
+  },
+  {
+   "input": "5 July 2026!",
+   "hints": null,
+   "expected": {
+    "value": null,
+    "alternative": null,
+    "others": [],
+    "format": null,
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "not a date: it holds characters that belong to no date"
+   }
+  },
+  {
+   "input": "21. Februar 2026",
+   "hints": null,
+   "expected": {
+    "value": "2026-02-21",
+    "alternative": null,
+    "others": [],
+    "format": "day_month_name",
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": ""
+   }
+  },
+  {
+   "input": "3 février 2026",
+   "hints": null,
+   "expected": {
+    "value": "2026-02-03",
+    "alternative": null,
+    "others": [],
+    "format": "day_month_name",
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": ""
+   }
+  },
+  {
+   "input": "Dec. 3, 2026",
+   "hints": null,
+   "expected": {
+    "value": "2026-12-03",
+    "alternative": null,
+    "others": [],
+    "format": "month_name_day",
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": ""
+   }
+  },
+  {
+   "input": "29.02.2024",
+   "hints": null,
+   "expected": {
+    "value": "2024-02-29",
+    "alternative": null,
+    "others": [],
+    "format": "dmy",
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": ""
+   }
+  },
+  {
+   "input": "29.02.2023",
+   "hints": null,
+   "expected": {
+    "value": null,
+    "alternative": null,
+    "others": [],
+    "format": null,
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "not a date: there is no such day in the calendar"
+   }
+  },
+  {
+   "input": "1 2 3 2026",
+   "hints": null,
+   "expected": {
+    "value": null,
+    "alternative": null,
+    "others": [],
+    "format": null,
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": "not a date: it is not a day, a month and a year"
+   }
+  },
+  {
+   "input": "lunedi 3 agosto 2026",
+   "hints": null,
+   "expected": {
+    "value": "2026-08-03",
+    "alternative": null,
+    "others": [],
+    "format": "day_month_name",
+    "ambiguous": false,
+    "resolved_by": null,
+    "note": ""
+   }
+  }
+ ],
+ "find_dates": [
+  {
+   "input": "Invoice date 21 June 2026\nDue date 5 July 2026",
+   "hints": null,
+   "expected": [
+    {
+     "value": "2026-06-21",
+     "alternative": null,
+     "others": [],
+     "format": "day_month_name",
+     "ambiguous": false,
+     "resolved_by": null,
+     "note": "",
+     "raw": "21 June 2026"
+    },
+    {
+     "value": "2026-07-05",
+     "alternative": null,
+     "others": [],
+     "format": "day_month_name",
+     "ambiguous": false,
+     "resolved_by": null,
+     "note": "",
+     "raw": "5 July 2026"
+    }
+   ],
+   "spans": [
+    [
+     13,
+     25
+    ],
+    [
+     35,
+     46
+    ]
+   ]
+  },
+  {
+   "input": "Period 01.03.2026 - 31.03.2026",
+   "hints": null,
+   "expected": [
+    {
+     "value": "2026-03-01",
+     "alternative": null,
+     "others": [],
+     "format": "dmy",
+     "ambiguous": false,
+     "resolved_by": null,
+     "note": "",
+     "raw": "01.03.2026"
+    },
+    {
+     "value": "2026-03-31",
+     "alternative": null,
+     "others": [],
+     "format": "dmy",
+     "ambiguous": false,
+     "resolved_by": null,
+     "note": "",
+     "raw": "31.03.2026"
+    }
+   ],
+   "spans": [
+    [
+     7,
+     17
+    ],
+    [
+     20,
+     30
+    ]
+   ]
+  },
+  {
+   "input": "from 03/04/2026 to 25/04/2026",
+   "hints": null,
+   "expected": [
+    {
+     "value": "2026-04-03",
+     "alternative": "2026-03-04",
+     "others": [],
+     "format": "dmy",
+     "ambiguous": false,
+     "resolved_by": "siblings",
+     "note": "read as 2026-04-03 because the other dates of the record are written with the day first; the other reading is 2026-03-04",
+     "raw": "03/04/2026"
+    },
+    {
+     "value": "2026-04-25",
+     "alternative": null,
+     "others": [],
+     "format": "dmy",
+     "ambiguous": false,
+     "resolved_by": null,
+     "note": "",
+     "raw": "25/04/2026"
+    }
+   ],
+   "spans": [
+    [
+     5,
+     15
+    ],
+    [
+     19,
+     29
+    ]
+   ]
+  },
+  {
+   "input": "Datum: 5. März 2026, Ort",
+   "hints": null,
+   "expected": [
+    {
+     "value": "2026-03-05",
+     "alternative": null,
+     "others": [],
+     "format": "day_month_name",
+     "ambiguous": false,
+     "resolved_by": null,
+     "note": "",
+     "raw": "5. März 2026"
+    }
+   ],
+   "spans": [
+    [
+     7,
+     19
+    ]
+   ]
+  },
+  {
+   "input": "no dates here 12.50",
+   "hints": null,
+   "expected": [],
+   "spans": []
+  },
+  {
+   "input": "Invoice number F2026-7887",
+   "hints": null,
+   "expected": [],
+   "spans": []
+  },
+  {
+   "input": "Due 2026-07-05 or June 30, 2026",
+   "hints": null,
+   "expected": [
+    {
+     "value": "2026-07-05",
+     "alternative": null,
+     "others": [],
+     "format": "iso",
+     "ambiguous": false,
+     "resolved_by": null,
+     "note": "",
+     "raw": "2026-07-05"
+    },
+    {
+     "value": "2026-06-30",
+     "alternative": null,
+     "others": [],
+     "format": "month_name_day",
+     "ambiguous": false,
+     "resolved_by": null,
+     "note": "",
+     "raw": "June 30, 2026"
+    }
+   ],
+   "spans": [
+    [
+     4,
+     14
+    ],
+    [
+     18,
+     31
+    ]
+   ]
+  }
+ ]
+}

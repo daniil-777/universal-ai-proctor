@@ -1,0 +1,1935 @@
+{
+ "field": [
+  {
+   "check": "finance.iban_mod97",
+   "name": "iban",
+   "type": "string",
+   "value": "GB82WEST12345698765432",
+   "raw": "GB82 WEST 1234 5698 7654 32",
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "finance.iban_mod97",
+     "status": "pass",
+     "message": "The check digits of the IBAN hold (ISO 7064 mod 97).",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "check": "finance.iban_mod97",
+   "name": "iban",
+   "type": "string",
+   "value": "GB82WEST12345698765433",
+   "raw": "GB82 WEST 1234 5698 7654 33",
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "finance.iban_mod97",
+     "status": "fail",
+     "message": "The check digits of the IBAN do not hold (ISO 7064 mod 97).",
+     "data": {
+      "raw_passes": false
+     }
+    }
+   ]
+  },
+  {
+   "check": "finance.iban_mod97",
+   "name": "iban",
+   "type": "string",
+   "value": "GB82WEST12345698765433",
+   "raw": "GB82 WEST 1234 5698 7654 32",
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "finance.iban_mod97",
+     "status": "fail",
+     "message": "The check digits of the IBAN do not hold (ISO 7064 mod 97). The text on the page passes: the value was changed after it was read.",
+     "data": {
+      "raw_passes": true
+     }
+    }
+   ]
+  },
+  {
+   "check": "finance.iban_mod97",
+   "name": "iban",
+   "type": "string",
+   "value": "  ",
+   "raw": null,
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "finance.iban_mod97",
+     "status": "skip",
+     "message": "There is no IBAN to check.",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "check": "finance.iban_mod97",
+   "name": "iban",
+   "type": "string",
+   "value": true,
+   "raw": "yes",
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "finance.iban_mod97",
+     "status": "skip",
+     "message": "There is no IBAN to check.",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "check": "finance.iban_mod97",
+   "name": "iban",
+   "type": "string",
+   "value": 12345,
+   "raw": "12345",
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "finance.iban_mod97",
+     "status": "fail",
+     "message": "The check digits of the IBAN do not hold (ISO 7064 mod 97).",
+     "data": {
+      "raw_passes": false
+     }
+    }
+   ]
+  },
+  {
+   "check": "finance.creditor_reference",
+   "name": "reference",
+   "type": "string",
+   "value": "RF18539007547034",
+   "raw": "RF18 5390 0754 7034",
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "finance.creditor_reference",
+     "status": "pass",
+     "message": "The check digits of the creditor reference hold (ISO 11649).",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "check": "finance.creditor_reference",
+   "name": "reference",
+   "type": "string",
+   "value": "RF19539007547034",
+   "raw": null,
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "finance.creditor_reference",
+     "status": "fail",
+     "message": "The check digits of the creditor reference do not hold (ISO 11649).",
+     "data": {
+      "raw_passes": false
+     }
+    }
+   ]
+  },
+  {
+   "check": "finance.qr_reference",
+   "name": "reference",
+   "type": "string",
+   "value": "210000000003139471430009017",
+   "raw": null,
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "finance.qr_reference",
+     "status": "pass",
+     "message": "The check digits of the QR reference hold (modulo 10, recursive).",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "check": "finance.qr_reference",
+   "name": "reference",
+   "type": "string",
+   "value": "210000000003139471430009018",
+   "raw": null,
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "finance.qr_reference",
+     "status": "fail",
+     "message": "The check digits of the QR reference do not hold (modulo 10, recursive).",
+     "data": {
+      "raw_passes": false
+     }
+    }
+   ]
+  },
+  {
+   "check": "finance.ahv_ean13",
+   "name": "ahv_number",
+   "type": "string",
+   "value": "756.9217.0769.85",
+   "raw": null,
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "finance.ahv_ean13",
+     "status": "pass",
+     "message": "The check digits of the AHV number hold (EAN-13).",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "check": "finance.ahv_ean13",
+   "name": "ahv_number",
+   "type": "string",
+   "value": "756.9217.0769.86",
+   "raw": null,
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "finance.ahv_ean13",
+     "status": "fail",
+     "message": "The check digits of the AHV number do not hold (EAN-13).",
+     "data": {
+      "raw_passes": false
+     }
+    }
+   ]
+  },
+  {
+   "check": "finance.luhn",
+   "name": "card_number",
+   "type": "string",
+   "value": "4111 1111 1111 1111",
+   "raw": null,
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "finance.luhn",
+     "status": "pass",
+     "message": "The check digits of the number hold (Luhn).",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "check": "finance.luhn",
+   "name": "card_number",
+   "type": "string",
+   "value": "4111 1111 1111 1112",
+   "raw": null,
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "finance.luhn",
+     "status": "fail",
+     "message": "The check digits of the number do not hold (Luhn).",
+     "data": {
+      "raw_passes": false
+     }
+    }
+   ]
+  },
+  {
+   "check": "chemistry.cas_checksum",
+   "name": "cas_number",
+   "type": "string",
+   "value": "64-17-5",
+   "raw": null,
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "chemistry.cas_checksum",
+     "status": "pass",
+     "message": "The check digits of the CAS number hold (CAS check digit).",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "check": "chemistry.cas_checksum",
+   "name": "cas_number",
+   "type": "string",
+   "value": "64-17-6",
+   "raw": null,
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "chemistry.cas_checksum",
+     "status": "fail",
+     "message": "The check digits of the CAS number do not hold (CAS check digit).",
+     "data": {
+      "raw_passes": false
+     }
+    }
+   ]
+  },
+  {
+   "check": "finance.vat_id",
+   "name": "supplier_vat_id",
+   "type": "string",
+   "value": "DE136695976",
+   "raw": "DE 136 695 976",
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "finance.vat_id",
+     "status": "pass",
+     "message": "The VAT number passes the validator of its country.",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "check": "finance.vat_id",
+   "name": "supplier_vat_id",
+   "type": "string",
+   "value": "DE136695977",
+   "raw": null,
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "finance.vat_id",
+     "status": "fail",
+     "message": "The VAT number does not pass its validator: InvalidChecksum.",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "check": "finance.vat_id",
+   "name": "supplier_vat_id",
+   "type": "string",
+   "value": "GB980780684",
+   "raw": null,
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "finance.vat_id",
+     "status": "pass",
+     "message": "The VAT number passes the validator of its country.",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "check": "finance.vat_id",
+   "name": "supplier_vat_id",
+   "type": "string",
+   "value": "GB980780685",
+   "raw": null,
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "finance.vat_id",
+     "status": "fail",
+     "message": "The VAT number does not pass its validator: InvalidChecksum.",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "check": "finance.vat_id",
+   "name": "supplier_vat_id",
+   "type": "string",
+   "value": "CHE-109.322.551 MWST",
+   "raw": null,
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "finance.vat_id",
+     "status": "pass",
+     "message": "The VAT number passes the validator of its country.",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "check": "finance.vat_id",
+   "name": "supplier_vat_id",
+   "type": "string",
+   "value": "CHE-109.322.552",
+   "raw": null,
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "finance.vat_id",
+     "status": "fail",
+     "message": "The VAT number does not pass its validator: InvalidChecksum.",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "check": "finance.vat_id",
+   "name": "supplier_vat_id",
+   "type": "string",
+   "value": "FR40303265045",
+   "raw": null,
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "finance.vat_id",
+     "status": "pass",
+     "message": "The VAT number passes the validator of its country.",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "check": "finance.vat_id",
+   "name": "supplier_vat_id",
+   "type": "string",
+   "value": "IT00743110157",
+   "raw": null,
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "finance.vat_id",
+     "status": "pass",
+     "message": "The VAT number passes the validator of its country.",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "check": "finance.vat_id",
+   "name": "supplier_vat_id",
+   "type": "string",
+   "value": "NL004495445B01",
+   "raw": null,
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "finance.vat_id",
+     "status": "pass",
+     "message": "The VAT number passes the validator of its country.",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "check": "finance.vat_id",
+   "name": "supplier_vat_id",
+   "type": "string",
+   "value": "US123456789",
+   "raw": null,
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "finance.vat_id",
+     "status": "fail",
+     "message": "The VAT number does not pass its validator: InvalidComponent.",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "check": "finance.vat_id",
+   "name": "supplier_vat_id",
+   "type": "string",
+   "value": "ATU1358562",
+   "raw": null,
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "finance.vat_id",
+     "status": "fail",
+     "message": "The VAT number does not pass its validator: InvalidLength.",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "check": "finance.vat_id",
+   "name": "supplier_vat_id",
+   "type": "string",
+   "value": "",
+   "raw": null,
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "finance.vat_id",
+     "status": "skip",
+     "message": "There is no VAT number to check.",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "check": "generic.date_plausible",
+   "name": "invoice_date",
+   "type": "date",
+   "value": "2026-03-14",
+   "raw": "14 March 2026",
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "generic.date_plausible",
+     "status": "pass",
+     "message": "The date 2026-03-14 parses and lies in its range.",
+     "data": {
+      "date": "2026-03-14"
+     }
+    }
+   ]
+  },
+  {
+   "check": "generic.date_plausible",
+   "name": "invoice_date",
+   "type": "date",
+   "value": "2026-03-14",
+   "raw": "14.03.2026",
+   "others": {},
+   "language": "de",
+   "expected": [
+    {
+     "check": "generic.date_plausible",
+     "status": "pass",
+     "message": "The date 2026-03-14 parses and lies in its range.",
+     "data": {
+      "date": "2026-03-14"
+     }
+    }
+   ]
+  },
+  {
+   "check": "generic.date_plausible",
+   "name": "invoice_date",
+   "type": "date",
+   "value": "2026-04-03",
+   "raw": "03/04/2026",
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "generic.date_plausible",
+     "status": "warn",
+     "message": "The date can be read two ways: '03/04/2026' can be read as 2026-04-03 or as 2026-03-04; nothing says which.",
+     "data": {
+      "date": "2026-04-03"
+     }
+    }
+   ]
+  },
+  {
+   "check": "generic.date_plausible",
+   "name": "invoice_date",
+   "type": "date",
+   "value": "2026-04-03",
+   "raw": "03/04/2026",
+   "others": {
+    "due_date": [
+     "2026-04-17",
+     "17/04/2026"
+    ]
+   },
+   "language": null,
+   "expected": [
+    {
+     "check": "generic.date_plausible",
+     "status": "pass",
+     "message": "The date 2026-04-03 parses and lies in its range.",
+     "data": {
+      "date": "2026-04-03"
+     }
+    }
+   ]
+  },
+  {
+   "check": "generic.date_plausible",
+   "name": "invoice_date",
+   "type": "date",
+   "value": "2026-03-04",
+   "raw": "03/04/2026",
+   "others": {},
+   "language": "en-us",
+   "expected": [
+    {
+     "check": "generic.date_plausible",
+     "status": "pass",
+     "message": "The date 2026-03-04 parses and lies in its range.",
+     "data": {
+      "date": "2026-03-04"
+     }
+    }
+   ]
+  },
+  {
+   "check": "generic.date_plausible",
+   "name": "invoice_date",
+   "type": "date",
+   "value": "2026-03-15",
+   "raw": "14 March 2026",
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "generic.date_plausible",
+     "status": "fail",
+     "message": "The text '14 March 2026' reads 2026-03-14; the value is 2026-03-15.",
+     "data": {
+      "date": "2026-03-15",
+      "readings": [
+       "2026-03-14"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "check": "generic.date_plausible",
+   "name": "invoice_date",
+   "type": "date",
+   "value": "2026-03-14",
+   "raw": "no date here",
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "generic.date_plausible",
+     "status": "fail",
+     "message": "The text 'no date here' is not a date in any form the library knows.",
+     "data": {
+      "date": "2026-03-14",
+      "readings": []
+     }
+    }
+   ]
+  },
+  {
+   "check": "generic.date_plausible",
+   "name": "invoice_date",
+   "type": "date",
+   "value": "2026-03-14",
+   "raw": "Invoice of 14 March 2026, due 13 April 2026",
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "generic.date_plausible",
+     "status": "pass",
+     "message": "The date 2026-03-14 parses and lies in its range.",
+     "data": {
+      "date": "2026-03-14"
+     }
+    }
+   ]
+  },
+  {
+   "check": "generic.date_plausible",
+   "name": "invoice_date",
+   "type": "date",
+   "value": "1850-01-01",
+   "raw": "1 January 1850",
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "generic.date_plausible",
+     "status": "fail",
+     "message": "The date 1850-01-01 lies outside the range set for this field: 1900-01-01 to 2100-12-31.",
+     "data": {
+      "date": "1850-01-01",
+      "earliest": "1900-01-01",
+      "latest": "2100-12-31"
+     }
+    }
+   ]
+  },
+  {
+   "check": "generic.date_plausible",
+   "name": "invoice_date",
+   "type": "date",
+   "value": "14 March 2026",
+   "raw": null,
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "generic.date_plausible",
+     "status": "pass",
+     "message": "The date 2026-03-14 parses and lies in its range.",
+     "data": {
+      "date": "2026-03-14"
+     }
+    }
+   ]
+  },
+  {
+   "check": "generic.date_plausible",
+   "name": "invoice_date",
+   "type": "date",
+   "value": "next week",
+   "raw": null,
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "generic.date_plausible",
+     "status": "fail",
+     "message": "The value 'next week' is not a date.",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "check": "generic.date_plausible",
+   "name": "invoice_date",
+   "type": "date",
+   "value": "2026-02-30",
+   "raw": null,
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "generic.date_plausible",
+     "status": "fail",
+     "message": "The value '2026-02-30' is not a date.",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "check": "generic.date_plausible",
+   "name": "invoice_date",
+   "type": "date",
+   "value": "2026-03-14",
+   "raw": null,
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "generic.date_plausible",
+     "status": "pass",
+     "message": "The date 2026-03-14 parses and lies in its range.",
+     "data": {
+      "date": "2026-03-14"
+     }
+    }
+   ]
+  },
+  {
+   "check": "generic.date_plausible",
+   "name": "invoice_date",
+   "type": "date",
+   "value": "03/04/26",
+   "raw": null,
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "generic.date_plausible",
+     "status": "warn",
+     "message": "The date can be read two ways: the year is written with two digits; read as 2026; '03/04/26' can be read as 2026-04-03 or as 2026-03-04 or as 1926-04-03 or as 1926-03-04; nothing says which; set aside because the year stands first only where nothing else is a date; the other readings are 2003-04-26 and 1903-04-26.",
+     "data": {
+      "date": "2026-04-03"
+     }
+    }
+   ]
+  },
+  {
+   "check": "finance.currency",
+   "name": "currency",
+   "type": "string",
+   "value": "GBP",
+   "raw": null,
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "finance.currency",
+     "status": "skip",
+     "message": "The check finance.currency could not judge and the value stays unverified: ContractError: a record check cannot judge a field target",
+     "data": {
+      "fault": {
+       "kind": "level",
+       "error": "ContractError",
+       "code": "contract.check",
+       "detail": "a record check cannot judge a field target"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "check": "nope.check",
+   "name": "total_amount",
+   "type": "number",
+   "value": "12.50",
+   "raw": null,
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "nope.check",
+     "status": "skip",
+     "message": "The check nope.check could not judge and the value stays unverified: DocsightError: no 'nope.check' in 'checks'",
+     "data": {
+      "fault": {
+       "kind": "lookup",
+       "error": "DocsightError",
+       "code": "registry.unknown",
+       "detail": "no 'nope.check' in 'checks'"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "check": "generic.support_judge",
+   "name": "total_amount",
+   "type": "number",
+   "value": "12.50",
+   "raw": null,
+   "others": {},
+   "language": null,
+   "expected": [
+    {
+     "check": "generic.support_judge",
+     "status": "skip",
+     "message": "This check calls a model and runs only when it is asked for.",
+     "data": {
+      "needs_model": true
+     }
+    }
+   ]
+  }
+ ],
+ "record": [
+  {
+   "checks": [
+    "finance.invoice_arithmetic"
+   ],
+   "fields": {
+    "net_amount": "100.00",
+    "vat_rate": "8.1",
+    "vat_amount": "8.10",
+    "total_amount": "108.10"
+   },
+   "task_fields": [],
+   "expected": [
+    {
+     "check": "finance.invoice_arithmetic",
+     "status": "pass",
+     "message": "net times the VAT rate is the VAT: the product is 8.10000, as stated. net plus VAT is the total: the parts add up to 108.10, as stated.",
+     "data": {
+      "computed": "8.10000",
+      "stated": "8.10",
+      "difference": "0.00000",
+      "allowed": "0.01",
+      "rules": [
+       {
+        "name": "line amounts",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the lines add up to net_amount",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the net amount is the lines total less allowances plus charges",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "net times the VAT rate is the VAT",
+        "status": "pass",
+        "message": "net times the VAT rate is the VAT: the product is 8.10000, as stated.",
+        "computed": "8.10000",
+        "stated": "8.10",
+        "difference": "0.00000",
+        "allowed": "0.01"
+       },
+       {
+        "name": "net plus VAT is the total",
+        "status": "pass",
+        "message": "net plus VAT is the total: the parts add up to 108.10, as stated.",
+        "computed": "108.10",
+        "stated": "108.10",
+        "difference": "0.00",
+        "allowed": "0.01"
+       },
+       {
+        "name": "the amount due is the total less the prepaid amount plus rounding",
+        "status": "n/a",
+        "message": ""
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "checks": [
+    "finance.invoice_arithmetic"
+   ],
+   "fields": {
+    "net_amount": "100.00",
+    "vat_rate": "8.1",
+    "vat_amount": "8.10",
+    "total_amount": "108.15",
+    "currency": "CHF"
+   },
+   "task_fields": [],
+   "expected": [
+    {
+     "check": "finance.invoice_arithmetic",
+     "status": "pass",
+     "message": "net times the VAT rate is the VAT: the product is 8.10000, as stated. net plus VAT is the total: the parts add up to 108.10, within 0.05 of the stated 108.15.",
+     "data": {
+      "computed": "8.10000",
+      "stated": "8.10",
+      "difference": "0.00000",
+      "allowed": "0.01",
+      "rules": [
+       {
+        "name": "line amounts",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the lines add up to net_amount",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the net amount is the lines total less allowances plus charges",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "net times the VAT rate is the VAT",
+        "status": "pass",
+        "message": "net times the VAT rate is the VAT: the product is 8.10000, as stated.",
+        "computed": "8.10000",
+        "stated": "8.10",
+        "difference": "0.00000",
+        "allowed": "0.01"
+       },
+       {
+        "name": "net plus VAT is the total",
+        "status": "pass",
+        "message": "net plus VAT is the total: the parts add up to 108.10, within 0.05 of the stated 108.15.",
+        "computed": "108.10",
+        "stated": "108.15",
+        "difference": "-0.05",
+        "allowed": "0.05"
+       },
+       {
+        "name": "the amount due is the total less the prepaid amount plus rounding",
+        "status": "n/a",
+        "message": ""
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "checks": [
+    "finance.invoice_arithmetic"
+   ],
+   "fields": {
+    "net_amount": "100.00",
+    "vat_rate": "8.1",
+    "vat_amount": "8.10",
+    "total_amount": "108.15",
+    "currency": "EUR"
+   },
+   "task_fields": [],
+   "expected": [
+    {
+     "check": "finance.invoice_arithmetic",
+     "status": "fail",
+     "message": "net plus VAT is the total: the parts add up to 108.10 but the document states 108.15; the difference is 0.05 (allowed: 0.01).",
+     "data": {
+      "computed": "108.10",
+      "stated": "108.15",
+      "difference": "-0.05",
+      "allowed": "0.01",
+      "rules": [
+       {
+        "name": "line amounts",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the lines add up to net_amount",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the net amount is the lines total less allowances plus charges",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "net times the VAT rate is the VAT",
+        "status": "pass",
+        "message": "net times the VAT rate is the VAT: the product is 8.10000, as stated.",
+        "computed": "8.10000",
+        "stated": "8.10",
+        "difference": "0.00000",
+        "allowed": "0.01"
+       },
+       {
+        "name": "net plus VAT is the total",
+        "status": "fail",
+        "message": "net plus VAT is the total: the parts add up to 108.10 but the document states 108.15; the difference is 0.05 (allowed: 0.01).",
+        "computed": "108.10",
+        "stated": "108.15",
+        "difference": "-0.05",
+        "allowed": "0.01"
+       },
+       {
+        "name": "the amount due is the total less the prepaid amount plus rounding",
+        "status": "n/a",
+        "message": ""
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "checks": [
+    "finance.invoice_arithmetic"
+   ],
+   "fields": {
+    "net_amount": "100.00",
+    "vat_rate": "20",
+    "vat_amount": "19.00",
+    "total_amount": "119.00"
+   },
+   "task_fields": [],
+   "expected": [
+    {
+     "check": "finance.invoice_arithmetic",
+     "status": "fail",
+     "message": "net times the VAT rate is the VAT: the product is 20.0000 but the document states 19.00; the difference is 1.0000 (allowed: 0.01).",
+     "data": {
+      "computed": "20.0000",
+      "stated": "19.00",
+      "difference": "1.0000",
+      "allowed": "0.01",
+      "rules": [
+       {
+        "name": "line amounts",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the lines add up to net_amount",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the net amount is the lines total less allowances plus charges",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "net times the VAT rate is the VAT",
+        "status": "fail",
+        "message": "net times the VAT rate is the VAT: the product is 20.0000 but the document states 19.00; the difference is 1.0000 (allowed: 0.01).",
+        "computed": "20.0000",
+        "stated": "19.00",
+        "difference": "1.0000",
+        "allowed": "0.01"
+       },
+       {
+        "name": "net plus VAT is the total",
+        "status": "pass",
+        "message": "net plus VAT is the total: the parts add up to 119.00, as stated.",
+        "computed": "119.00",
+        "stated": "119.00",
+        "difference": "0.00",
+        "allowed": "0.01"
+       },
+       {
+        "name": "the amount due is the total less the prepaid amount plus rounding",
+        "status": "n/a",
+        "message": ""
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "checks": [
+    "finance.invoice_arithmetic"
+   ],
+   "fields": {
+    "net_amount": "1000",
+    "vat_amount": "190",
+    "total_amount": "1190",
+    "currency": "JPY"
+   },
+   "task_fields": [],
+   "expected": [
+    {
+     "check": "finance.invoice_arithmetic",
+     "status": "skip",
+     "message": "VAT: the net amount, the rate or the VAT is missing.",
+     "data": {
+      "rules": [
+       {
+        "name": "line amounts",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the lines add up to net_amount",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the net amount is the lines total less allowances plus charges",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "VAT",
+        "status": "skip",
+        "message": "VAT: the net amount, the rate or the VAT is missing."
+       },
+       {
+        "name": "net plus VAT is the total",
+        "status": "pass",
+        "message": "net plus VAT is the total: the parts add up to 1190, as stated.",
+        "computed": "1190",
+        "stated": "1190",
+        "difference": "0",
+        "allowed": "1"
+       },
+       {
+        "name": "the amount due is the total less the prepaid amount plus rounding",
+        "status": "n/a",
+        "message": ""
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "checks": [
+    "finance.invoice_arithmetic"
+   ],
+   "fields": {
+    "vat_amount": "190.00",
+    "total_amount": "1190.00"
+   },
+   "task_fields": [],
+   "expected": [
+    {
+     "check": "finance.invoice_arithmetic",
+     "status": "skip",
+     "message": "VAT: the net amount, the rate or the VAT is missing. total: the net amount or the VAT is missing.",
+     "data": {
+      "rules": [
+       {
+        "name": "line amounts",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the lines add up to net_amount",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the net amount is the lines total less allowances plus charges",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "VAT",
+        "status": "skip",
+        "message": "VAT: the net amount, the rate or the VAT is missing."
+       },
+       {
+        "name": "total",
+        "status": "skip",
+        "message": "total: the net amount or the VAT is missing."
+       },
+       {
+        "name": "the amount due is the total less the prepaid amount plus rounding",
+        "status": "n/a",
+        "message": ""
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "checks": [
+    "finance.invoice_arithmetic"
+   ],
+   "fields": {
+    "invoice_number": "A-1"
+   },
+   "task_fields": [],
+   "expected": [
+    {
+     "check": "finance.invoice_arithmetic",
+     "status": "skip",
+     "message": "The record has no amounts to check.",
+     "data": {
+      "rules": [
+       {
+        "name": "line amounts",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the lines add up to net_amount",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the net amount is the lines total less allowances plus charges",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the amount due is the total less the prepaid amount plus rounding",
+        "status": "n/a",
+        "message": ""
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "checks": [
+    "finance.invoice_arithmetic"
+   ],
+   "fields": {
+    "net_amount": "abc",
+    "vat_amount": "19.00",
+    "total_amount": "119.00"
+   },
+   "task_fields": [],
+   "expected": [
+    {
+     "check": "finance.invoice_arithmetic",
+     "status": "skip",
+     "message": "VAT: the net amount, the rate or the VAT is missing. total: the net amount or the VAT is missing.",
+     "data": {
+      "rules": [
+       {
+        "name": "line amounts",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the lines add up to net_amount",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the net amount is the lines total less allowances plus charges",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "VAT",
+        "status": "skip",
+        "message": "VAT: the net amount, the rate or the VAT is missing."
+       },
+       {
+        "name": "total",
+        "status": "skip",
+        "message": "total: the net amount or the VAT is missing."
+       },
+       {
+        "name": "the amount due is the total less the prepaid amount plus rounding",
+        "status": "n/a",
+        "message": ""
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "checks": [
+    "finance.invoice_arithmetic"
+   ],
+   "fields": {
+    "net_amount": "1E+2",
+    "vat_amount": "19.00",
+    "total_amount": "119.00"
+   },
+   "task_fields": [],
+   "expected": [
+    {
+     "check": "finance.invoice_arithmetic",
+     "status": "skip",
+     "message": "VAT: the net amount, the rate or the VAT is missing. total: the net amount or the VAT is missing.",
+     "data": {
+      "rules": [
+       {
+        "name": "line amounts",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the lines add up to net_amount",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the net amount is the lines total less allowances plus charges",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "VAT",
+        "status": "skip",
+        "message": "VAT: the net amount, the rate or the VAT is missing."
+       },
+       {
+        "name": "total",
+        "status": "skip",
+        "message": "total: the net amount or the VAT is missing."
+       },
+       {
+        "name": "the amount due is the total less the prepaid amount plus rounding",
+        "status": "n/a",
+        "message": ""
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "checks": [
+    "finance.invoice_arithmetic"
+   ],
+   "fields": {
+    "net_amount": "100.00",
+    "vat_amount": "19.00",
+    "total_amount": "119.00",
+    "amount_due": "100.00",
+    "prepaid_amount": "19.00"
+   },
+   "task_fields": [],
+   "expected": [
+    {
+     "check": "finance.invoice_arithmetic",
+     "status": "skip",
+     "message": "VAT: the net amount, the rate or the VAT is missing.",
+     "data": {
+      "rules": [
+       {
+        "name": "line amounts",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the lines add up to net_amount",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the net amount is the lines total less allowances plus charges",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "VAT",
+        "status": "skip",
+        "message": "VAT: the net amount, the rate or the VAT is missing."
+       },
+       {
+        "name": "net plus VAT is the total",
+        "status": "pass",
+        "message": "net plus VAT is the total: the parts add up to 119.00, as stated.",
+        "computed": "119.00",
+        "stated": "119.00",
+        "difference": "0.00",
+        "allowed": "0.01"
+       },
+       {
+        "name": "the amount due is the total less the prepaid amount plus rounding",
+        "status": "pass",
+        "message": "the amount due is the total less the prepaid amount plus rounding: the parts add up to 100.00, as stated.",
+        "computed": "100.00",
+        "stated": "100.00",
+        "difference": "0.00",
+        "allowed": "0.01"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "checks": [
+    "finance.invoice_arithmetic"
+   ],
+   "fields": {
+    "net_amount": "100.00",
+    "vat_amount": "19.00",
+    "total_amount": "119.00",
+    "amount_due": "119.00",
+    "prepaid_amount": "x"
+   },
+   "task_fields": [],
+   "expected": [
+    {
+     "check": "finance.invoice_arithmetic",
+     "status": "skip",
+     "message": "VAT: the net amount, the rate or the VAT is missing. the amount due is the total less the prepaid amount plus rounding: the prepaid or the rounding amount is not a number.",
+     "data": {
+      "rules": [
+       {
+        "name": "line amounts",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the lines add up to net_amount",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the net amount is the lines total less allowances plus charges",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "VAT",
+        "status": "skip",
+        "message": "VAT: the net amount, the rate or the VAT is missing."
+       },
+       {
+        "name": "net plus VAT is the total",
+        "status": "pass",
+        "message": "net plus VAT is the total: the parts add up to 119.00, as stated.",
+        "computed": "119.00",
+        "stated": "119.00",
+        "difference": "0.00",
+        "allowed": "0.01"
+       },
+       {
+        "name": "the amount due is the total less the prepaid amount plus rounding",
+        "status": "skip",
+        "message": "the amount due is the total less the prepaid amount plus rounding: the prepaid or the rounding amount is not a number."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "checks": [
+    "finance.invoice_arithmetic"
+   ],
+   "fields": {
+    "amount_due": "119.00"
+   },
+   "task_fields": [],
+   "expected": [
+    {
+     "check": "finance.invoice_arithmetic",
+     "status": "skip",
+     "message": "the amount due is the total less the prepaid amount plus rounding: the total is missing.",
+     "data": {
+      "rules": [
+       {
+        "name": "line amounts",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the lines add up to net_amount",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the net amount is the lines total less allowances plus charges",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the amount due is the total less the prepaid amount plus rounding",
+        "status": "skip",
+        "message": "the amount due is the total less the prepaid amount plus rounding: the total is missing."
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "checks": [
+    "finance.invoice_arithmetic"
+   ],
+   "fields": {
+    "lines_total": "100.00",
+    "net_amount": "95.00",
+    "allowances_total": "5.00",
+    "vat_amount": "19.00",
+    "total_amount": "114.00"
+   },
+   "task_fields": [],
+   "expected": [
+    {
+     "check": "finance.invoice_arithmetic",
+     "status": "skip",
+     "message": "VAT: the net amount, the rate or the VAT is missing.",
+     "data": {
+      "rules": [
+       {
+        "name": "line amounts",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the lines add up to lines_total",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the net amount is the lines total less allowances plus charges",
+        "status": "pass",
+        "message": "the net amount is the lines total less allowances plus charges: the parts add up to 95.00, as stated.",
+        "computed": "95.00",
+        "stated": "95.00",
+        "difference": "0.00",
+        "allowed": "0.01"
+       },
+       {
+        "name": "VAT",
+        "status": "skip",
+        "message": "VAT: the net amount, the rate or the VAT is missing."
+       },
+       {
+        "name": "net plus VAT is the total",
+        "status": "pass",
+        "message": "net plus VAT is the total: the parts add up to 114.00, as stated.",
+        "computed": "114.00",
+        "stated": "114.00",
+        "difference": "0.00",
+        "allowed": "0.01"
+       },
+       {
+        "name": "the amount due is the total less the prepaid amount plus rounding",
+        "status": "n/a",
+        "message": ""
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "checks": [
+    "finance.invoice_arithmetic"
+   ],
+   "fields": {
+    "lines_total": "100.00",
+    "net_amount": "95.00",
+    "vat_amount": "19.00",
+    "total_amount": "114.00"
+   },
+   "task_fields": [],
+   "expected": [
+    {
+     "check": "finance.invoice_arithmetic",
+     "status": "fail",
+     "message": "the net amount is the lines total less allowances plus charges: the parts add up to 100.00 but the document states 95.00; the difference is 5.00 (allowed: 0.01).",
+     "data": {
+      "computed": "100.00",
+      "stated": "95.00",
+      "difference": "5.00",
+      "allowed": "0.01",
+      "rules": [
+       {
+        "name": "line amounts",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the lines add up to lines_total",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the net amount is the lines total less allowances plus charges",
+        "status": "fail",
+        "message": "the net amount is the lines total less allowances plus charges: the parts add up to 100.00 but the document states 95.00; the difference is 5.00 (allowed: 0.01).",
+        "computed": "100.00",
+        "stated": "95.00",
+        "difference": "5.00",
+        "allowed": "0.01"
+       },
+       {
+        "name": "VAT",
+        "status": "skip",
+        "message": "VAT: the net amount, the rate or the VAT is missing."
+       },
+       {
+        "name": "net plus VAT is the total",
+        "status": "pass",
+        "message": "net plus VAT is the total: the parts add up to 114.00, as stated.",
+        "computed": "114.00",
+        "stated": "114.00",
+        "difference": "0.00",
+        "allowed": "0.01"
+       },
+       {
+        "name": "the amount due is the total less the prepaid amount plus rounding",
+        "status": "n/a",
+        "message": ""
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "checks": [
+    "finance.invoice_arithmetic"
+   ],
+   "fields": {
+    "net_amount": "100.00",
+    "vat_amount": "19.00",
+    "total_amount": "119.00"
+   },
+   "task_fields": [
+    {
+     "name": "total_amount",
+     "type": "number",
+     "unit": "USD"
+    }
+   ],
+   "expected": [
+    {
+     "check": "finance.invoice_arithmetic",
+     "status": "skip",
+     "message": "VAT: the net amount, the rate or the VAT is missing.",
+     "data": {
+      "rules": [
+       {
+        "name": "line amounts",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the lines add up to net_amount",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the net amount is the lines total less allowances plus charges",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "VAT",
+        "status": "skip",
+        "message": "VAT: the net amount, the rate or the VAT is missing."
+       },
+       {
+        "name": "net plus VAT is the total",
+        "status": "pass",
+        "message": "net plus VAT is the total: the parts add up to 119.00, as stated.",
+        "computed": "119.00",
+        "stated": "119.00",
+        "difference": "0.00",
+        "allowed": "0.01"
+       },
+       {
+        "name": "the amount due is the total less the prepaid amount plus rounding",
+        "status": "n/a",
+        "message": ""
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "checks": [
+    "finance.currency"
+   ],
+   "fields": {
+    "currency": "GBP",
+    "total_amount": "1.00"
+   },
+   "task_fields": [],
+   "expected": [
+    {
+     "check": "finance.currency",
+     "status": "pass",
+     "message": "One currency, GBP.",
+     "data": {
+      "currency": "GBP"
+     }
+    }
+   ]
+  },
+  {
+   "checks": [
+    "finance.currency"
+   ],
+   "fields": {
+    "currency": "gbp"
+   },
+   "task_fields": [],
+   "expected": [
+    {
+     "check": "finance.currency",
+     "status": "fail",
+     "message": "Not an ISO 4217 code: currency.",
+     "data": {
+      "fields": [
+       "currency"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "checks": [
+    "finance.currency"
+   ],
+   "fields": {
+    "currency": "XYZ"
+   },
+   "task_fields": [],
+   "expected": [
+    {
+     "check": "finance.currency",
+     "status": "fail",
+     "message": "Not an ISO 4217 code: currency.",
+     "data": {
+      "fields": [
+       "currency"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "checks": [
+    "finance.currency"
+   ],
+   "fields": {
+    "total_amount": "1.00"
+   },
+   "task_fields": [],
+   "expected": [
+    {
+     "check": "finance.currency",
+     "status": "skip",
+     "message": "The record states no currency.",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "checks": [
+    "finance.currency"
+   ],
+   "fields": {
+    "currency": null
+   },
+   "task_fields": [],
+   "expected": [
+    {
+     "check": "finance.currency",
+     "status": "skip",
+     "message": "The record states no currency.",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "checks": [
+    "generic.sum",
+    "finance.mrz_check_digits",
+    "finance.no_carried_forward",
+    "generic.table_grid",
+    "generic.date_plausible",
+    "nope.record",
+    "finance.invoice_arithmetic",
+    "finance.invoice_arithmetic"
+   ],
+   "fields": {
+    "net_amount": "1.00"
+   },
+   "task_fields": [],
+   "expected": [
+    {
+     "check": "generic.sum",
+     "status": "skip",
+     "message": "No parts and total were named for this check.",
+     "data": {}
+    },
+    {
+     "check": "finance.mrz_check_digits",
+     "status": "skip",
+     "message": "The record has no machine-readable zone.",
+     "data": {}
+    },
+    {
+     "check": "finance.no_carried_forward",
+     "status": "skip",
+     "message": "The record has no transactions.",
+     "data": {}
+    },
+    {
+     "check": "generic.table_grid",
+     "status": "skip",
+     "message": "The check generic.table_grid could not judge and the value stays unverified: ContractError: a document check cannot judge a record target",
+     "data": {
+      "fault": {
+       "kind": "level",
+       "error": "ContractError",
+       "code": "contract.check",
+       "detail": "a document check cannot judge a record target"
+      }
+     }
+    },
+    {
+     "check": "generic.date_plausible",
+     "status": "skip",
+     "message": "The check generic.date_plausible could not judge and the value stays unverified: ContractError: a field check cannot judge a record target",
+     "data": {
+      "fault": {
+       "kind": "level",
+       "error": "ContractError",
+       "code": "contract.check",
+       "detail": "a field check cannot judge a record target"
+      }
+     }
+    },
+    {
+     "check": "nope.record",
+     "status": "skip",
+     "message": "The check nope.record could not judge and the value stays unverified: DocsightError: no 'nope.record' in 'checks'",
+     "data": {
+      "fault": {
+       "kind": "lookup",
+       "error": "DocsightError",
+       "code": "registry.unknown",
+       "detail": "no 'nope.record' in 'checks'"
+      }
+     }
+    },
+    {
+     "check": "finance.invoice_arithmetic",
+     "status": "skip",
+     "message": "The record has no amounts to check.",
+     "data": {
+      "rules": [
+       {
+        "name": "line amounts",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the lines add up to net_amount",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the net amount is the lines total less allowances plus charges",
+        "status": "n/a",
+        "message": ""
+       },
+       {
+        "name": "the amount due is the total less the prepaid amount plus rounding",
+        "status": "n/a",
+        "message": ""
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "checks": [
+    "finance.statement_reconciles"
+   ],
+   "fields": {
+    "closing_balance": "10.00"
+   },
+   "task_fields": [],
+   "expected": [
+    {
+     "check": "finance.statement_reconciles",
+     "status": "skip",
+     "message": "The statement cannot be reconciled: its opening balance is missing.",
+     "data": {}
+    }
+   ]
+  },
+  {
+   "checks": [
+    "finance.statement_reconciles"
+   ],
+   "fields": {
+    "opening_balance": "10.00"
+   },
+   "task_fields": [],
+   "expected": [
+    {
+     "check": "finance.statement_reconciles",
+     "status": "skip",
+     "message": "The statement cannot be reconciled: its closing balance is missing.",
+     "data": {}
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,441 @@
+{
+  "comment": "Every text/background pair the Studio uses. Checked in light and dark by src/styles/tokens.test.ts and printed by scripts/contrast.mjs.",
+  "pairs": [
+    {
+      "fg": "on-surface",
+      "bg": "surface",
+      "min": 4.5,
+      "use": "Body text, titles, table cells"
+    },
+    {
+      "fg": "on-surface",
+      "bg": "background",
+      "min": 4.5,
+      "use": "Body text, titles, table cells"
+    },
+    {
+      "fg": "on-surface",
+      "bg": "surface-container-low",
+      "min": 4.5,
+      "use": "Body text, titles, table cells"
+    },
+    {
+      "fg": "on-surface",
+      "bg": "surface-container",
+      "min": 4.5,
+      "use": "Body text, titles, table cells"
+    },
+    {
+      "fg": "on-surface",
+      "bg": "surface-container-high",
+      "min": 4.5,
+      "use": "Body text, titles, table cells"
+    },
+    {
+      "fg": "on-surface",
+      "bg": "surface-container-highest",
+      "min": 4.5,
+      "use": "Body text, titles, table cells"
+    },
+    {
+      "fg": "on-surface-variant",
+      "bg": "surface",
+      "min": 4.5,
+      "use": "Secondary text, icons, placeholders, column headers"
+    },
+    {
+      "fg": "on-surface-variant",
+      "bg": "background",
+      "min": 4.5,
+      "use": "Secondary text, icons, placeholders, column headers"
+    },
+    {
+      "fg": "on-surface-variant",
+      "bg": "surface-container-low",
+      "min": 4.5,
+      "use": "Secondary text, icons, placeholders, column headers"
+    },
+    {
+      "fg": "on-surface-variant",
+      "bg": "surface-container",
+      "min": 4.5,
+      "use": "Secondary text, icons, placeholders, column headers"
+    },
+    {
+      "fg": "on-surface-variant",
+      "bg": "surface-container-high",
+      "min": 4.5,
+      "use": "Secondary text, icons, placeholders, column headers"
+    },
+    {
+      "fg": "on-surface-variant",
+      "bg": "surface-container-highest",
+      "min": 4.5,
+      "use": "Secondary text, icons, placeholders, column headers"
+    },
+    {
+      "fg": "primary",
+      "bg": "surface",
+      "min": 4.5,
+      "use": "Text buttons, links, selected tab, focused field label"
+    },
+    {
+      "fg": "primary",
+      "bg": "background",
+      "min": 4.5,
+      "use": "Text buttons, links, selected tab, focused field label"
+    },
+    {
+      "fg": "primary",
+      "bg": "surface-container-low",
+      "min": 4.5,
+      "use": "Text buttons, links, selected tab, focused field label"
+    },
+    {
+      "fg": "primary",
+      "bg": "surface-container",
+      "min": 4.5,
+      "use": "Text buttons, links, selected tab, focused field label"
+    },
+    {
+      "fg": "on-primary",
+      "bg": "primary",
+      "min": 4.5,
+      "use": "Filled button, skip link"
+    },
+    {
+      "fg": "on-primary-container",
+      "bg": "primary-container",
+      "min": 4.5,
+      "use": "FAB, drop overlay, selection"
+    },
+    {
+      "fg": "on-secondary-container",
+      "bg": "secondary-container",
+      "min": 4.5,
+      "use": "Tonal button, active navigation pill, selected rows and chips"
+    },
+    {
+      "fg": "on-tertiary-container",
+      "bg": "tertiary-container",
+      "min": 4.5,
+      "use": "Tertiary accents"
+    },
+    {
+      "fg": "error",
+      "bg": "surface",
+      "min": 4.5,
+      "use": "Error text, destructive text button"
+    },
+    {
+      "fg": "error",
+      "bg": "surface-container-low",
+      "min": 4.5,
+      "use": "Error text inside the request field"
+    },
+    {
+      "fg": "on-error",
+      "bg": "error",
+      "min": 4.5,
+      "use": "Badge, destructive filled button"
+    },
+    {
+      "fg": "on-error-container",
+      "bg": "error-container",
+      "min": 4.5,
+      "use": "Error banner, rejected chip"
+    },
+    {
+      "fg": "success",
+      "bg": "surface",
+      "min": 4.5,
+      "use": "Status word and icon: ok"
+    },
+    {
+      "fg": "on-success",
+      "bg": "success",
+      "min": 4.5,
+      "use": "On success fills"
+    },
+    {
+      "fg": "on-success-container",
+      "bg": "success-container",
+      "min": 4.5,
+      "use": "Success banner, ok chip"
+    },
+    {
+      "fg": "warning",
+      "bg": "surface",
+      "min": 4.5,
+      "use": "Status word and icon: flagged"
+    },
+    {
+      "fg": "warning",
+      "bg": "surface-container-low",
+      "min": 4.5,
+      "use": "Flagged status on tinted panels"
+    },
+    {
+      "fg": "on-warning",
+      "bg": "warning",
+      "min": 4.5,
+      "use": "On warning fills"
+    },
+    {
+      "fg": "on-warning-container",
+      "bg": "warning-container",
+      "min": 4.5,
+      "use": "Warning banner, flagged chip"
+    },
+    {
+      "fg": "info",
+      "bg": "surface",
+      "min": 4.5,
+      "use": "Status word and icon: corrected, cached"
+    },
+    {
+      "fg": "on-info",
+      "bg": "info",
+      "min": 4.5,
+      "use": "On info fills"
+    },
+    {
+      "fg": "on-info-container",
+      "bg": "info-container",
+      "min": 4.5,
+      "use": "Info banner, corrected chip"
+    },
+    {
+      "fg": "tertiary",
+      "bg": "surface",
+      "min": 4.5,
+      "use": "JSON strings"
+    },
+    {
+      "fg": "secondary",
+      "bg": "surface",
+      "min": 4.5,
+      "use": "JSON numbers, dialog icon"
+    },
+    {
+      "fg": "inverse-on-surface",
+      "bg": "inverse-surface",
+      "min": 4.5,
+      "use": "Snackbar and tooltip text"
+    },
+    {
+      "fg": "inverse-primary",
+      "bg": "inverse-surface",
+      "min": 4.5,
+      "use": "Snackbar action"
+    },
+    {
+      "fg": "outline",
+      "bg": "surface",
+      "min": 3.0,
+      "use": "Field and button outlines (non-text, 3:1)"
+    },
+    {
+      "fg": "outline",
+      "bg": "background",
+      "min": 3.0,
+      "use": "Outlines on the page background (non-text, 3:1)"
+    },
+    {
+      "fg": "outline",
+      "bg": "surface-container-low",
+      "min": 3.0,
+      "use": "Drop-zone outline in the request field (non-text, 3:1)"
+    },
+    {
+      "fg": "primary",
+      "bg": "surface",
+      "min": 3.0,
+      "use": "Focus ring (non-text, 3:1)"
+    },
+    {
+      "fg": "primary",
+      "bg": "background",
+      "min": 3.0,
+      "use": "Focus ring on the page background (non-text, 3:1)"
+    },
+    {
+      "fg": "on-surface",
+      "bg": "surface",
+      "min": 4.5,
+      "use": "Text on a hovered or pressed row (10% state layer)",
+      "layer": {
+        "color": "on-surface",
+        "opacity": 0.1
+      }
+    },
+    {
+      "fg": "on-surface-variant",
+      "bg": "surface",
+      "min": 4.5,
+      "use": "Icon button, hovered or pressed (10% state layer)",
+      "layer": {
+        "color": "on-surface-variant",
+        "opacity": 0.1
+      }
+    },
+    {
+      "fg": "on-surface-variant",
+      "bg": "background",
+      "min": 4.5,
+      "use": "Navigation item on the page background, hovered",
+      "layer": {
+        "color": "on-surface-variant",
+        "opacity": 0.1
+      }
+    },
+    {
+      "fg": "primary",
+      "bg": "surface",
+      "min": 4.5,
+      "use": "Text button, hovered or pressed (10% state layer)",
+      "layer": {
+        "color": "primary",
+        "opacity": 0.1
+      }
+    },
+    {
+      "fg": "on-primary",
+      "bg": "primary",
+      "min": 4.5,
+      "use": "Filled button, hovered or pressed (10% state layer)",
+      "layer": {
+        "color": "on-primary",
+        "opacity": 0.1
+      }
+    },
+    {
+      "fg": "on-secondary-container",
+      "bg": "secondary-container",
+      "min": 4.5,
+      "use": "Tonal surfaces, hovered or pressed (10% state layer)",
+      "layer": {
+        "color": "on-secondary-container",
+        "opacity": 0.1
+      }
+    },
+    {
+      "fg": "on-surface",
+      "bg": "surface",
+      "min": 4.5,
+      "use": "Result cell tinted for status (warning-container at 38%)",
+      "layer": {
+        "color": "warning-container",
+        "opacity": 0.38
+      }
+    },
+    {
+      "fg": "warning",
+      "bg": "surface",
+      "min": 3.0,
+      "use": "Status icon in a tinted result cell (warning, non-text, 3:1)",
+      "layer": {
+        "color": "warning-container",
+        "opacity": 0.38
+      }
+    },
+    {
+      "fg": "on-surface",
+      "bg": "surface",
+      "min": 4.5,
+      "use": "Result cell tinted for status (error-container at 38%)",
+      "layer": {
+        "color": "error-container",
+        "opacity": 0.38
+      }
+    },
+    {
+      "fg": "error",
+      "bg": "surface",
+      "min": 3.0,
+      "use": "Status icon in a tinted result cell (error, non-text, 3:1)",
+      "layer": {
+        "color": "error-container",
+        "opacity": 0.38
+      }
+    },
+    {
+      "fg": "on-surface",
+      "bg": "surface",
+      "min": 4.5,
+      "use": "Result cell tinted for status (info-container at 38%)",
+      "layer": {
+        "color": "info-container",
+        "opacity": 0.38
+      }
+    },
+    {
+      "fg": "info",
+      "bg": "surface",
+      "min": 3.0,
+      "use": "Status icon in a tinted result cell (info, non-text, 3:1)",
+      "layer": {
+        "color": "info-container",
+        "opacity": 0.38
+      }
+    },
+    {
+      "fg": "on-surface",
+      "bg": "surface",
+      "min": 4.5,
+      "use": "Result cell tinted for status: missing",
+      "layer": {
+        "color": "surface-container-highest",
+        "opacity": 0.38
+      }
+    },
+    {
+      "fg": "on-surface",
+      "bg": "surface",
+      "min": 4.5,
+      "use": "Selected grid row (primary at 8%)",
+      "layer": {
+        "color": "primary",
+        "opacity": 0.08
+      }
+    },
+    {
+      "fg": "primary",
+      "bg": "surface-container-high",
+      "min": 4.5,
+      "use": "Text buttons in a dialog"
+    },
+    {
+      "fg": "primary",
+      "bg": "secondary-container",
+      "min": 3.0,
+      "use": "Checked radio mark on a selected row (non-text, 3:1)"
+    },
+    {
+      "fg": "on-surface-variant",
+      "bg": "secondary-container",
+      "min": 4.5,
+      "use": "Secondary text that stays on a selected row"
+    }
+  ],
+  "overlay": [
+    {
+      "fg": "overlay-contrast",
+      "bg": "overlay-evidence-outline",
+      "min": 4.5,
+      "use": "Evidence label on a page"
+    },
+    {
+      "fg": "overlay-contrast",
+      "bg": "overlay-selected",
+      "min": 4.5,
+      "use": "Selected element label on a page"
+    },
+    {
+      "fg": "overlay-contrast",
+      "bg": "overlay-order",
+      "min": 4.5,
+      "use": "Reading-order number on a page"
+    }
+  ]
+}

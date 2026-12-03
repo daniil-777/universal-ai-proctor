@@ -136,6 +136,18 @@ async function render(page: PDFPageProxy, signal?: AbortSignal) {
     signal?.removeEventListener('abort', cancel);
   }
 }
+/** Page sizes in PDF points (1/72 inch) at scale 1 with each page's rotation applied, up to the reader's page limit. */
+export function pdfPageSizes(bytes: Uint8Array, options: ExtractOptions) {
+  return withPdf(bytes, options, async (doc) => {
+    const sizes: { width: number; height: number }[] = [];
+    for (let number = 1; number <= Math.min(doc.numPages, READER_LIMITS.pages); number++) {
+      checkSignal(options.signal);
+      const { width, height } = (await doc.getPage(number)).getViewport({ scale: 1 });
+      sizes.push({ width, height });
+    }
+    return sizes;
+  });
+}
 export function previewPdf(bytes: Uint8Array, number: number, options: ExtractOptions) {
   return withPdf(bytes, options, async (doc) =>
     number > doc.numPages ? null : render(await doc.getPage(number), options.signal),

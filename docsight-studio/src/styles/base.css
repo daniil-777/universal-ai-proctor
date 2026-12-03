@@ -1,0 +1,105 @@
+/* Document defaults: scheme switching, body type, the focus ring, selection, scrollbars, reduced motion. */
+
+@layer base {
+  /* Follow the system unless a theme is forced. data-theme also works on any subtree (see /design). */
+  :root {
+    color-scheme: light dark;
+  }
+  [data-theme='light'] {
+    color-scheme: light;
+  }
+  [data-theme='dark'] {
+    color-scheme: dark;
+  }
+
+  html {
+    font-family: var(--md-ref-typeface-plain);
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--md-sys-color-background);
+    color: var(--md-sys-color-on-surface);
+    font-size: var(--md-sys-typescale-body-medium-size);
+    line-height: var(--md-sys-typescale-body-medium-line-height);
+    font-weight: var(--md-sys-typescale-body-medium-weight);
+    letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+  }
+
+  /* A themed subtree repaints its own surface and text. */
+  .ds-theme-scope {
+    background-color: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--md-ref-typeface-mono);
+  }
+
+  /* One focus ring for everything that takes focus. Components may move it, never remove it. */
+  :focus-visible {
+    outline: var(--ds-focus-ring-width) solid var(--md-sys-color-primary);
+    outline-offset: var(--ds-focus-ring-offset);
+  }
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  ::selection {
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--md-sys-color-outline-variant) transparent;
+  }
+
+  button,
+  [role='button'] {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled='true'] {
+    cursor: default;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Visually hidden, still read by assistive technology. */
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* Reduced motion: decorative movement stops. Motion that signals "working" opts out with
+     data-essential-motion and is replaced by a slow fade in ui.css. */
+  @media (prefers-reduced-motion: reduce) {
+    *:not([data-essential-motion]),
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

@@ -1,0 +1,3225 @@
+{
+ "records": [
+  "en_invoice",
+  "en_invoice_scanned_bad_iban",
+  "de_invoice_wrong_total",
+  "fr_invoice",
+  "recorded_invoice_en"
+ ],
+ "queue": [
+  {
+   "record_id": "a1b2c3d4e5f60002",
+   "doc_id": "a1b2c3d4e5f60002",
+   "field": "iban",
+   "value": "GB82WEST12345698765433",
+   "raw": "GB82 WEST 1234 5698 7654 33",
+   "status": "rejected",
+   "confidence": 0.3,
+   "evidence": [
+    {
+     "doc_id": "a1b2c3d4e5f60002",
+     "page": 1,
+     "element_id": "p0001-e007",
+     "cell": null,
+     "quote": "GB82 WEST 1234 5698 7654 33",
+     "bbox": {
+      "x0": 0.145,
+      "y0": 0.555,
+      "x1": 0.3475,
+      "y1": 0.5675
+     },
+     "match": 1.0
+    }
+   ],
+   "checks": [
+    {
+     "check": "finance.iban_mod97",
+     "status": "fail",
+     "message": "The check digits of the IBAN do not hold.",
+     "data": {}
+    },
+    {
+     "check": "finance.iban_mod97",
+     "status": "fail",
+     "message": "The check digits of the IBAN do not hold (ISO 7064 mod 97).",
+     "data": {
+      "raw_passes": false
+     }
+    }
+   ]
+  },
+  {
+   "record_id": "a1b2c3d4e5f60001",
+   "doc_id": "a1b2c3d4e5f60001",
+   "field": "vat_amount",
+   "value": "980",
+   "raw": "980",
+   "status": "flagged",
+   "confidence": 0.5,
+   "evidence": [
+    {
+     "doc_id": "a1b2c3d4e5f60001",
+     "page": 1,
+     "element_id": "p0001-e002",
+     "cell": null,
+     "quote": "980",
+     "bbox": {
+      "x0": 0.2125,
+      "y0": 0.125,
+      "x1": 0.235,
+      "y1": 0.1375
+     },
+     "match": 1.0
+    }
+   ],
+   "checks": []
+  },
+  {
+   "record_id": "a1b2c3d4e5f60002",
+   "doc_id": "a1b2c3d4e5f60002",
+   "field": "vat_amount",
+   "value": "980",
+   "raw": "980",
+   "status": "flagged",
+   "confidence": 0.5,
+   "evidence": [
+    {
+     "doc_id": "a1b2c3d4e5f60002",
+     "page": 1,
+     "element_id": "p0001-e002",
+     "cell": null,
+     "quote": "980",
+     "bbox": {
+      "x0": 0.2125,
+      "y0": 0.125,
+      "x1": 0.235,
+      "y1": 0.1375
+     },
+     "match": 1.0
+    }
+   ],
+   "checks": []
+  },
+  {
+   "record_id": "a1b2c3d4e5f60002",
+   "doc_id": "a1b2c3d4e5f60002",
+   "field": "invoice_number",
+   "value": "INV-2026-0042",
+   "raw": "INV-2026-0042",
+   "status": "flagged",
+   "confidence": 0.85,
+   "evidence": [
+    {
+     "doc_id": "a1b2c3d4e5f60002",
+     "page": 1,
+     "element_id": "p0001-e004",
+     "cell": null,
+     "quote": "INV-2026-0042",
+     "bbox": {
+      "x0": 0.64,
+      "y0": 0.2,
+      "x1": 0.7375,
+      "y1": 0.2125
+     },
+     "match": 1.0
+    }
+   ],
+   "checks": []
+  },
+  {
+   "record_id": "a1b2c3d4e5f60002",
+   "doc_id": "a1b2c3d4e5f60002",
+   "field": "invoice_date",
+   "value": "2026-03-14",
+   "raw": "14 March 2026",
+   "status": "flagged",
+   "confidence": 0.85,
+   "evidence": [
+    {
+     "doc_id": "a1b2c3d4e5f60002",
+     "page": 1,
+     "element_id": "p0001-e004",
+     "cell": null,
+     "quote": "14 March 2026",
+     "bbox": {
+      "x0": 0.655,
+      "y0": 0.2175,
+      "x1": 0.7525,
+      "y1": 0.23
+     },
+     "match": 1.0
+    }
+   ],
+   "checks": []
+  },
+  {
+   "record_id": "a1b2c3d4e5f60002",
+   "doc_id": "a1b2c3d4e5f60002",
+   "field": "due_date",
+   "value": "2026-04-13",
+   "raw": "13 April 2026",
+   "status": "flagged",
+   "confidence": 0.85,
+   "evidence": [
+    {
+     "doc_id": "a1b2c3d4e5f60002",
+     "page": 1,
+     "element_id": "p0001-e004",
+     "cell": null,
+     "quote": "13 April 2026",
+     "bbox": {
+      "x0": 0.625,
+      "y0": 0.235,
+      "x1": 0.7225,
+      "y1": 0.2475
+     },
+     "match": 1.0
+    }
+   ],
+   "checks": []
+  },
+  {
+   "record_id": "a1b2c3d4e5f60002",
+   "doc_id": "a1b2c3d4e5f60002",
+   "field": "currency",
+   "value": "GBP",
+   "raw": "GBP",
+   "status": "flagged",
+   "confidence": 0.85,
+   "evidence": [
+    {
+     "doc_id": "a1b2c3d4e5f60002",
+     "page": 1,
+     "element_id": "p0001-e004",
+     "cell": null,
+     "quote": "GBP",
+     "bbox": {
+      "x0": 0.625,
+      "y0": 0.2525,
+      "x1": 0.6475,
+      "y1": 0.265
+     },
+     "match": 1.0
+    }
+   ],
+   "checks": []
+  },
+  {
+   "record_id": "a1b2c3d4e5f60002",
+   "doc_id": "a1b2c3d4e5f60002",
+   "field": "net_amount",
+   "value": "1250.00",
+   "raw": "1,250.00",
+   "status": "flagged",
+   "confidence": 0.85,
+   "evidence": [
+    {
+     "doc_id": "a1b2c3d4e5f60002",
+     "page": 1,
+     "element_id": "p0001-e006",
+     "cell": null,
+     "quote": "1,250.00",
+     "bbox": {
+      "x0": 0.6825,
+      "y0": 0.42,
+      "x1": 0.7425,
+      "y1": 0.4325
+     },
+     "match": 1.0
+    }
+   ],
+   "checks": []
+  },
+  {
+   "record_id": "a1b2c3d4e5f60002",
+   "doc_id": "a1b2c3d4e5f60002",
+   "field": "vat_rate",
+   "value": "20",
+   "raw": "20%",
+   "status": "flagged",
+   "confidence": 0.85,
+   "evidence": [
+    {
+     "doc_id": "a1b2c3d4e5f60002",
+     "page": 1,
+     "element_id": "p0001-e006",
+     "cell": null,
+     "quote": "20%",
+     "bbox": {
+      "x0": 0.63,
+      "y0": 0.4375,
+      "x1": 0.6525,
+      "y1": 0.45
+     },
+     "match": 1.0
+    }
+   ],
+   "checks": []
+  },
+  {
+   "record_id": "a1b2c3d4e5f60002",
+   "doc_id": "a1b2c3d4e5f60002",
+   "field": "total_amount",
+   "value": "1500.00",
+   "raw": "1,500.00",
+   "status": "flagged",
+   "confidence": 0.85,
+   "evidence": [
+    {
+     "doc_id": "a1b2c3d4e5f60002",
+     "page": 1,
+     "element_id": "p0001-e006",
+     "cell": null,
+     "quote": "1,500.00",
+     "bbox": {
+      "x0": 0.645,
+      "y0": 0.455,
+      "x1": 0.705,
+      "y1": 0.4675
+     },
+     "match": 1.0
+    }
+   ],
+   "checks": []
+  },
+  {
+   "record_id": "11a2faa366ca76d0",
+   "doc_id": "11a2faa366ca76d0",
+   "field": "invoice_number",
+   "value": "F2026-7887",
+   "raw": "F2026-7887",
+   "status": "flagged",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "doc_id": "11a2faa366ca76d0",
+     "page": 1,
+     "element_id": "p0001-e006",
+     "cell": null,
+     "quote": "F2026-7887",
+     "bbox": {
+      "x0": 0.815346,
+      "y0": 0.192579,
+      "x1": 0.905926,
+      "y1": 0.205834
+     },
+     "match": 1.0
+    }
+   ],
+   "checks": []
+  },
+  {
+   "record_id": "11a2faa366ca76d0",
+   "doc_id": "11a2faa366ca76d0",
+   "field": "total_amount",
+   "value": "21650.59",
+   "raw": "21,650.59",
+   "status": "flagged",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "doc_id": "11a2faa366ca76d0",
+     "page": 1,
+     "element_id": "p0001-e009",
+     "cell": null,
+     "quote": "21,650.59",
+     "bbox": {
+      "x0": 0.831204,
+      "y0": 0.468862,
+      "x1": 0.905926,
+      "y1": 0.482118
+     },
+     "match": 1.0
+    }
+   ],
+   "checks": []
+  },
+  {
+   "record_id": "a1b2c3d4e5f60001",
+   "doc_id": "a1b2c3d4e5f60001",
+   "field": "invoice_number",
+   "value": "INV-2026-0042",
+   "raw": "INV-2026-0042",
+   "status": "flagged",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "doc_id": "a1b2c3d4e5f60001",
+     "page": 1,
+     "element_id": "p0001-e004",
+     "cell": null,
+     "quote": "INV-2026-0042",
+     "bbox": {
+      "x0": 0.64,
+      "y0": 0.2,
+      "x1": 0.7375,
+      "y1": 0.2125
+     },
+     "match": 1.0
+    }
+   ],
+   "checks": []
+  },
+  {
+   "record_id": "a1b2c3d4e5f60001",
+   "doc_id": "a1b2c3d4e5f60001",
+   "field": "total_amount",
+   "value": "1500.00",
+   "raw": "1,500.00",
+   "status": "flagged",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "doc_id": "a1b2c3d4e5f60001",
+     "page": 1,
+     "element_id": "p0001-e006",
+     "cell": null,
+     "quote": "1,500.00",
+     "bbox": {
+      "x0": 0.645,
+      "y0": 0.455,
+      "x1": 0.705,
+      "y1": 0.4675
+     },
+     "match": 1.0
+    }
+   ],
+   "checks": []
+  },
+  {
+   "record_id": "a1b2c3d4e5f60005",
+   "doc_id": "a1b2c3d4e5f60005",
+   "field": "invoice_number",
+   "value": "2026-117",
+   "raw": "2026-117",
+   "status": "flagged",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "doc_id": "a1b2c3d4e5f60005",
+     "page": 1,
+     "element_id": "p0001-e003",
+     "cell": null,
+     "quote": "2026-117",
+     "bbox": {
+      "x0": 0.6775,
+      "y0": 0.19,
+      "x1": 0.7375,
+      "y1": 0.2025
+     },
+     "match": 1.0
+    }
+   ],
+   "checks": []
+  },
+  {
+   "record_id": "a1b2c3d4e5f60005",
+   "doc_id": "a1b2c3d4e5f60005",
+   "field": "total_amount",
+   "value": "1209.00",
+   "raw": "1.209,00 €",
+   "status": "flagged",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "doc_id": "a1b2c3d4e5f60005",
+     "page": 1,
+     "element_id": "p0001-e005",
+     "cell": null,
+     "quote": "1.209,00 €",
+     "bbox": {
+      "x0": 0.6475,
+      "y0": 0.435,
+      "x1": 0.7225,
+      "y1": 0.4475
+     },
+     "match": 1.0
+    }
+   ],
+   "checks": []
+  },
+  {
+   "record_id": "a1b2c3d4e5f60007",
+   "doc_id": "a1b2c3d4e5f60007",
+   "field": "invoice_number",
+   "value": "FA-2026-031",
+   "raw": "FA-2026-031",
+   "status": "flagged",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "doc_id": "a1b2c3d4e5f60007",
+     "page": 1,
+     "element_id": "p0001-e003",
+     "cell": null,
+     "quote": "FA-2026-031",
+     "bbox": {
+      "x0": 0.5825,
+      "y0": 0.19,
+      "x1": 0.665,
+      "y1": 0.2025
+     },
+     "match": 1.0
+    }
+   ],
+   "checks": []
+  },
+  {
+   "record_id": "a1b2c3d4e5f60007",
+   "doc_id": "a1b2c3d4e5f60007",
+   "field": "total_amount",
+   "value": "1234.50",
+   "raw": "1 234,50 EUR",
+   "status": "flagged",
+   "confidence": 0.95,
+   "evidence": [
+    {
+     "doc_id": "a1b2c3d4e5f60007",
+     "page": 1,
+     "element_id": "p0001-e004",
+     "cell": null,
+     "quote": "1 234,50 EUR",
+     "bbox": {
+      "x0": 0.575,
+      "y0": 0.385,
+      "x1": 0.665,
+      "y1": 0.3975
+     },
+     "match": 1.0
+    }
+   ],
+   "checks": []
+  }
+ ],
+ "sequences": [
+  {
+   "name": "accept_flagged",
+   "of": "en_invoice",
+   "actions": [
+    {
+     "field": "invoice_number",
+     "action": "accept"
+    }
+   ],
+   "after": {
+    "record_id": "a1b2c3d4e5f60001",
+    "doc_ids": [
+     "a1b2c3d4e5f60001"
+    ],
+    "fields": {
+     "invoice_number": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e004",
+        "cell": null,
+        "quote": "INV-2026-0042",
+        "bbox": {
+         "x0": 0.64,
+         "y0": 0.2,
+         "x1": 0.7375,
+         "y1": 0.2125
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "INV-2026-0042",
+      "raw": "INV-2026-0042",
+      "confidence": 0.95,
+      "status": "ok",
+      "checks": [
+       {
+        "check": "review.accept",
+        "status": "pass",
+        "message": "",
+        "data": {}
+       }
+      ],
+      "provenance": null
+     },
+     "invoice_date": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e004",
+        "cell": null,
+        "quote": "14 March 2026",
+        "bbox": {
+         "x0": 0.655,
+         "y0": 0.2175,
+         "x1": 0.7525,
+         "y1": 0.23
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "2026-03-14",
+      "raw": "14 March 2026",
+      "confidence": 0.95,
+      "status": "ok",
+      "checks": [],
+      "provenance": null
+     },
+     "due_date": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e004",
+        "cell": null,
+        "quote": "13 April 2026",
+        "bbox": {
+         "x0": 0.625,
+         "y0": 0.235,
+         "x1": 0.7225,
+         "y1": 0.2475
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "2026-04-13",
+      "raw": "13 April 2026",
+      "confidence": 0.95,
+      "status": "ok",
+      "checks": [],
+      "provenance": null
+     },
+     "supplier_name": {
+      "evidence": [],
+      "value": null,
+      "raw": null,
+      "confidence": null,
+      "status": "missing",
+      "checks": [],
+      "provenance": null
+     },
+     "supplier_vat_id": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e002",
+        "cell": null,
+        "quote": "GB 980 7806 84",
+        "bbox": {
+         "x0": 0.19,
+         "y0": 0.125,
+         "x1": 0.295,
+         "y1": 0.1375
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "GB980780684",
+      "raw": "GB 980 7806 84",
+      "confidence": 0.985,
+      "status": "ok",
+      "checks": [
+       {
+        "check": "finance.vat_id",
+        "status": "pass",
+        "message": "The VAT number's validator checks hold.",
+        "data": {}
+       },
+       {
+        "check": "finance.vat_id",
+        "status": "pass",
+        "message": "The VAT number passes the validator of its country.",
+        "data": {}
+       }
+      ],
+      "provenance": null
+     },
+     "currency": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e004",
+        "cell": null,
+        "quote": "GBP",
+        "bbox": {
+         "x0": 0.625,
+         "y0": 0.2525,
+         "x1": 0.6475,
+         "y1": 0.265
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "GBP",
+      "raw": "GBP",
+      "confidence": 0.95,
+      "status": "ok",
+      "checks": [],
+      "provenance": null
+     },
+     "net_amount": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e006",
+        "cell": null,
+        "quote": "1,250.00",
+        "bbox": {
+         "x0": 0.6825,
+         "y0": 0.42,
+         "x1": 0.7425,
+         "y1": 0.4325
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "1250.00",
+      "raw": "1,250.00",
+      "confidence": 0.95,
+      "status": "ok",
+      "checks": [],
+      "provenance": null
+     },
+     "vat_rate": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e006",
+        "cell": null,
+        "quote": "20%",
+        "bbox": {
+         "x0": 0.63,
+         "y0": 0.4375,
+         "x1": 0.6525,
+         "y1": 0.45
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "20",
+      "raw": "20%",
+      "confidence": 0.95,
+      "status": "ok",
+      "checks": [],
+      "provenance": null
+     },
+     "vat_amount": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e002",
+        "cell": null,
+        "quote": "980",
+        "bbox": {
+         "x0": 0.2125,
+         "y0": 0.125,
+         "x1": 0.235,
+         "y1": 0.1375
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "980",
+      "raw": "980",
+      "confidence": 0.5,
+      "status": "flagged",
+      "checks": [],
+      "provenance": null
+     },
+     "total_amount": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e006",
+        "cell": null,
+        "quote": "1,500.00",
+        "bbox": {
+         "x0": 0.645,
+         "y0": 0.455,
+         "x1": 0.705,
+         "y1": 0.4675
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "1500.00",
+      "raw": "1,500.00",
+      "confidence": 0.95,
+      "status": "flagged",
+      "checks": [],
+      "provenance": null
+     },
+     "iban": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e007",
+        "cell": null,
+        "quote": "GB82 WEST 1234 5698 7654 32",
+        "bbox": {
+         "x0": 0.145,
+         "y0": 0.555,
+         "x1": 0.3475,
+         "y1": 0.5675
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "GB82WEST12345698765432",
+      "raw": "GB82 WEST 1234 5698 7654 32",
+      "confidence": 0.985,
+      "status": "ok",
+      "checks": [
+       {
+        "check": "finance.iban_mod97",
+        "status": "pass",
+        "message": "The check digits of the IBAN hold.",
+        "data": {}
+       },
+       {
+        "check": "finance.iban_mod97",
+        "status": "pass",
+        "message": "The check digits of the IBAN hold (ISO 7064 mod 97).",
+        "data": {}
+       }
+      ],
+      "provenance": null
+     },
+     "reference": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e007",
+        "cell": null,
+        "quote": "RF18 5390 0754 7034",
+        "bbox": {
+         "x0": 0.2425,
+         "y0": 0.5375,
+         "x1": 0.385,
+         "y1": 0.55
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "RF18539007547034",
+      "raw": "RF18 5390 0754 7034",
+      "confidence": 0.985,
+      "status": "ok",
+      "checks": [
+       {
+        "check": "finance.creditor_reference",
+        "status": "pass",
+        "message": "The check digits of the reference hold.",
+        "data": {}
+       }
+      ],
+      "provenance": null
+     }
+    },
+    "checks": [
+     {
+      "check": "finance.invoice_arithmetic",
+      "status": "fail",
+      "message": "net times the VAT rate is the VAT: the product is 250.0000 but the document states 980; the difference is 730.0000 (allowed: 0.01). net plus VAT is the total: the parts add up to 2230.00 but the document states 1500.00; the difference is 730.00 (allowed: 0.01).",
+      "data": {
+       "computed": "250.0000",
+       "stated": "980",
+       "difference": "-730.0000",
+       "allowed": "0.01",
+       "rules": [
+        {
+         "name": "line amounts",
+         "status": "n/a",
+         "message": ""
+        },
+        {
+         "name": "the lines add up to net_amount",
+         "status": "n/a",
+         "message": ""
+        },
+        {
+         "name": "the net amount is the lines total less allowances plus charges",
+         "status": "n/a",
+         "message": ""
+        },
+        {
+         "name": "net times the VAT rate is the VAT",
+         "status": "fail",
+         "message": "net times the VAT rate is the VAT: the product is 250.0000 but the document states 980; the difference is 730.0000 (allowed: 0.01).",
+         "computed": "250.0000",
+         "stated": "980",
+         "difference": "-730.0000",
+         "allowed": "0.01"
+        },
+        {
+         "name": "net plus VAT is the total",
+         "status": "fail",
+         "message": "net plus VAT is the total: the parts add up to 2230.00 but the document states 1500.00; the difference is 730.00 (allowed: 0.01).",
+         "computed": "2230.00",
+         "stated": "1500.00",
+         "difference": "730.00",
+         "allowed": "0.01"
+        },
+        {
+         "name": "the amount due is the total less the prepaid amount plus rounding",
+         "status": "n/a",
+         "message": ""
+        }
+       ]
+      }
+     }
+    ],
+    "status": "flagged"
+   }
+  },
+  {
+   "name": "accept_missing",
+   "of": "en_invoice",
+   "actions": [
+    {
+     "field": "supplier_name",
+     "action": "accept",
+     "reason": "not printed"
+    }
+   ],
+   "after": {
+    "record_id": "a1b2c3d4e5f60001",
+    "doc_ids": [
+     "a1b2c3d4e5f60001"
+    ],
+    "fields": {
+     "invoice_number": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e004",
+        "cell": null,
+        "quote": "INV-2026-0042",
+        "bbox": {
+         "x0": 0.64,
+         "y0": 0.2,
+         "x1": 0.7375,
+         "y1": 0.2125
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "INV-2026-0042",
+      "raw": "INV-2026-0042",
+      "confidence": 0.95,
+      "status": "flagged",
+      "checks": [],
+      "provenance": null
+     },
+     "invoice_date": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e004",
+        "cell": null,
+        "quote": "14 March 2026",
+        "bbox": {
+         "x0": 0.655,
+         "y0": 0.2175,
+         "x1": 0.7525,
+         "y1": 0.23
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "2026-03-14",
+      "raw": "14 March 2026",
+      "confidence": 0.95,
+      "status": "ok",
+      "checks": [],
+      "provenance": null
+     },
+     "due_date": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e004",
+        "cell": null,
+        "quote": "13 April 2026",
+        "bbox": {
+         "x0": 0.625,
+         "y0": 0.235,
+         "x1": 0.7225,
+         "y1": 0.2475
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "2026-04-13",
+      "raw": "13 April 2026",
+      "confidence": 0.95,
+      "status": "ok",
+      "checks": [],
+      "provenance": null
+     },
+     "supplier_name": {
+      "evidence": [],
+      "value": null,
+      "raw": null,
+      "confidence": null,
+      "status": "missing",
+      "checks": [
+       {
+        "check": "review.accept",
+        "status": "pass",
+        "message": "not printed",
+        "data": {}
+       }
+      ],
+      "provenance": null
+     },
+     "supplier_vat_id": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e002",
+        "cell": null,
+        "quote": "GB 980 7806 84",
+        "bbox": {
+         "x0": 0.19,
+         "y0": 0.125,
+         "x1": 0.295,
+         "y1": 0.1375
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "GB980780684",
+      "raw": "GB 980 7806 84",
+      "confidence": 0.985,
+      "status": "ok",
+      "checks": [
+       {
+        "check": "finance.vat_id",
+        "status": "pass",
+        "message": "The VAT number's validator checks hold.",
+        "data": {}
+       },
+       {
+        "check": "finance.vat_id",
+        "status": "pass",
+        "message": "The VAT number passes the validator of its country.",
+        "data": {}
+       }
+      ],
+      "provenance": null
+     },
+     "currency": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e004",
+        "cell": null,
+        "quote": "GBP",
+        "bbox": {
+         "x0": 0.625,
+         "y0": 0.2525,
+         "x1": 0.6475,
+         "y1": 0.265
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "GBP",
+      "raw": "GBP",
+      "confidence": 0.95,
+      "status": "ok",
+      "checks": [],
+      "provenance": null
+     },
+     "net_amount": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e006",
+        "cell": null,
+        "quote": "1,250.00",
+        "bbox": {
+         "x0": 0.6825,
+         "y0": 0.42,
+         "x1": 0.7425,
+         "y1": 0.4325
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "1250.00",
+      "raw": "1,250.00",
+      "confidence": 0.95,
+      "status": "ok",
+      "checks": [],
+      "provenance": null
+     },
+     "vat_rate": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e006",
+        "cell": null,
+        "quote": "20%",
+        "bbox": {
+         "x0": 0.63,
+         "y0": 0.4375,
+         "x1": 0.6525,
+         "y1": 0.45
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "20",
+      "raw": "20%",
+      "confidence": 0.95,
+      "status": "ok",
+      "checks": [],
+      "provenance": null
+     },
+     "vat_amount": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e002",
+        "cell": null,
+        "quote": "980",
+        "bbox": {
+         "x0": 0.2125,
+         "y0": 0.125,
+         "x1": 0.235,
+         "y1": 0.1375
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "980",
+      "raw": "980",
+      "confidence": 0.5,
+      "status": "flagged",
+      "checks": [],
+      "provenance": null
+     },
+     "total_amount": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e006",
+        "cell": null,
+        "quote": "1,500.00",
+        "bbox": {
+         "x0": 0.645,
+         "y0": 0.455,
+         "x1": 0.705,
+         "y1": 0.4675
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "1500.00",
+      "raw": "1,500.00",
+      "confidence": 0.95,
+      "status": "flagged",
+      "checks": [],
+      "provenance": null
+     },
+     "iban": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e007",
+        "cell": null,
+        "quote": "GB82 WEST 1234 5698 7654 32",
+        "bbox": {
+         "x0": 0.145,
+         "y0": 0.555,
+         "x1": 0.3475,
+         "y1": 0.5675
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "GB82WEST12345698765432",
+      "raw": "GB82 WEST 1234 5698 7654 32",
+      "confidence": 0.985,
+      "status": "ok",
+      "checks": [
+       {
+        "check": "finance.iban_mod97",
+        "status": "pass",
+        "message": "The check digits of the IBAN hold.",
+        "data": {}
+       },
+       {
+        "check": "finance.iban_mod97",
+        "status": "pass",
+        "message": "The check digits of the IBAN hold (ISO 7064 mod 97).",
+        "data": {}
+       }
+      ],
+      "provenance": null
+     },
+     "reference": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e007",
+        "cell": null,
+        "quote": "RF18 5390 0754 7034",
+        "bbox": {
+         "x0": 0.2425,
+         "y0": 0.5375,
+         "x1": 0.385,
+         "y1": 0.55
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "RF18539007547034",
+      "raw": "RF18 5390 0754 7034",
+      "confidence": 0.985,
+      "status": "ok",
+      "checks": [
+       {
+        "check": "finance.creditor_reference",
+        "status": "pass",
+        "message": "The check digits of the reference hold.",
+        "data": {}
+       }
+      ],
+      "provenance": null
+     }
+    },
+    "checks": [
+     {
+      "check": "finance.invoice_arithmetic",
+      "status": "fail",
+      "message": "net times the VAT rate is the VAT: the product is 250.0000 but the document states 980; the difference is 730.0000 (allowed: 0.01). net plus VAT is the total: the parts add up to 2230.00 but the document states 1500.00; the difference is 730.00 (allowed: 0.01).",
+      "data": {
+       "computed": "250.0000",
+       "stated": "980",
+       "difference": "-730.0000",
+       "allowed": "0.01",
+       "rules": [
+        {
+         "name": "line amounts",
+         "status": "n/a",
+         "message": ""
+        },
+        {
+         "name": "the lines add up to net_amount",
+         "status": "n/a",
+         "message": ""
+        },
+        {
+         "name": "the net amount is the lines total less allowances plus charges",
+         "status": "n/a",
+         "message": ""
+        },
+        {
+         "name": "net times the VAT rate is the VAT",
+         "status": "fail",
+         "message": "net times the VAT rate is the VAT: the product is 250.0000 but the document states 980; the difference is 730.0000 (allowed: 0.01).",
+         "computed": "250.0000",
+         "stated": "980",
+         "difference": "-730.0000",
+         "allowed": "0.01"
+        },
+        {
+         "name": "net plus VAT is the total",
+         "status": "fail",
+         "message": "net plus VAT is the total: the parts add up to 2230.00 but the document states 1500.00; the difference is 730.00 (allowed: 0.01).",
+         "computed": "2230.00",
+         "stated": "1500.00",
+         "difference": "730.00",
+         "allowed": "0.01"
+        },
+        {
+         "name": "the amount due is the total less the prepaid amount plus rounding",
+         "status": "n/a",
+         "message": ""
+        }
+       ]
+      }
+     }
+    ],
+    "status": "flagged"
+   }
+  },
+  {
+   "name": "correct_with_box",
+   "of": "en_invoice",
+   "actions": [
+    {
+     "field": "vat_amount",
+     "action": "correct",
+     "value": "250.00",
+     "page": 1,
+     "bbox": {
+      "x0": 0.1,
+      "y0": 0.2,
+      "x1": 0.3,
+      "y1": 0.25
+     },
+     "reason": "misread",
+     "reviewer": "ana"
+    }
+   ],
+   "after": {
+    "record_id": "a1b2c3d4e5f60001",
+    "doc_ids": [
+     "a1b2c3d4e5f60001"
+    ],
+    "fields": {
+     "invoice_number": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e004",
+        "cell": null,
+        "quote": "INV-2026-0042",
+        "bbox": {
+         "x0": 0.64,
+         "y0": 0.2,
+         "x1": 0.7375,
+         "y1": 0.2125
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "INV-2026-0042",
+      "raw": "INV-2026-0042",
+      "confidence": 0.95,
+      "status": "flagged",
+      "checks": [],
+      "provenance": null
+     },
+     "invoice_date": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e004",
+        "cell": null,
+        "quote": "14 March 2026",
+        "bbox": {
+         "x0": 0.655,
+         "y0": 0.2175,
+         "x1": 0.7525,
+         "y1": 0.23
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "2026-03-14",
+      "raw": "14 March 2026",
+      "confidence": 0.95,
+      "status": "ok",
+      "checks": [],
+      "provenance": null
+     },
+     "due_date": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e004",
+        "cell": null,
+        "quote": "13 April 2026",
+        "bbox": {
+         "x0": 0.625,
+         "y0": 0.235,
+         "x1": 0.7225,
+         "y1": 0.2475
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "2026-04-13",
+      "raw": "13 April 2026",
+      "confidence": 0.95,
+      "status": "ok",
+      "checks": [],
+      "provenance": null
+     },
+     "supplier_name": {
+      "evidence": [],
+      "value": null,
+      "raw": null,
+      "confidence": null,
+      "status": "missing",
+      "checks": [],
+      "provenance": null
+     },
+     "supplier_vat_id": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e002",
+        "cell": null,
+        "quote": "GB 980 7806 84",
+        "bbox": {
+         "x0": 0.19,
+         "y0": 0.125,
+         "x1": 0.295,
+         "y1": 0.1375
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "GB980780684",
+      "raw": "GB 980 7806 84",
+      "confidence": 0.985,
+      "status": "ok",
+      "checks": [
+       {
+        "check": "finance.vat_id",
+        "status": "pass",
+        "message": "The VAT number's validator checks hold.",
+        "data": {}
+       },
+       {
+        "check": "finance.vat_id",
+        "status": "pass",
+        "message": "The VAT number passes the validator of its country.",
+        "data": {}
+       }
+      ],
+      "provenance": null
+     },
+     "currency": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e004",
+        "cell": null,
+        "quote": "GBP",
+        "bbox": {
+         "x0": 0.625,
+         "y0": 0.2525,
+         "x1": 0.6475,
+         "y1": 0.265
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "GBP",
+      "raw": "GBP",
+      "confidence": 0.95,
+      "status": "ok",
+      "checks": [],
+      "provenance": null
+     },
+     "net_amount": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e006",
+        "cell": null,
+        "quote": "1,250.00",
+        "bbox": {
+         "x0": 0.6825,
+         "y0": 0.42,
+         "x1": 0.7425,
+         "y1": 0.4325
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "1250.00",
+      "raw": "1,250.00",
+      "confidence": 0.95,
+      "status": "ok",
+      "checks": [],
+      "provenance": null
+     },
+     "vat_rate": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e006",
+        "cell": null,
+        "quote": "20%",
+        "bbox": {
+         "x0": 0.63,
+         "y0": 0.4375,
+         "x1": 0.6525,
+         "y1": 0.45
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "20",
+      "raw": "20%",
+      "confidence": 0.95,
+      "status": "ok",
+      "checks": [],
+      "provenance": null
+     },
+     "vat_amount": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "review",
+        "quote": "250.00",
+        "bbox": {
+         "x0": 0.1,
+         "y0": 0.2,
+         "x1": 0.3,
+         "y1": 0.25
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "250.00",
+      "raw": "250.00",
+      "confidence": 1.0,
+      "status": "corrected",
+      "checks": [
+       {
+        "check": "review.correct",
+        "status": "pass",
+        "message": "misread",
+        "data": {}
+       }
+      ],
+      "provenance": null
+     },
+     "total_amount": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e006",
+        "cell": null,
+        "quote": "1,500.00",
+        "bbox": {
+         "x0": 0.645,
+         "y0": 0.455,
+         "x1": 0.705,
+         "y1": 0.4675
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "1500.00",
+      "raw": "1,500.00",
+      "confidence": 0.95,
+      "status": "flagged",
+      "checks": [],
+      "provenance": null
+     },
+     "iban": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e007",
+        "cell": null,
+        "quote": "GB82 WEST 1234 5698 7654 32",
+        "bbox": {
+         "x0": 0.145,
+         "y0": 0.555,
+         "x1": 0.3475,
+         "y1": 0.5675
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "GB82WEST12345698765432",
+      "raw": "GB82 WEST 1234 5698 7654 32",
+      "confidence": 0.985,
+      "status": "ok",
+      "checks": [
+       {
+        "check": "finance.iban_mod97",
+        "status": "pass",
+        "message": "The check digits of the IBAN hold.",
+        "data": {}
+       },
+       {
+        "check": "finance.iban_mod97",
+        "status": "pass",
+        "message": "The check digits of the IBAN hold (ISO 7064 mod 97).",
+        "data": {}
+       }
+      ],
+      "provenance": null
+     },
+     "reference": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e007",
+        "cell": null,
+        "quote": "RF18 5390 0754 7034",
+        "bbox": {
+         "x0": 0.2425,
+         "y0": 0.5375,
+         "x1": 0.385,
+         "y1": 0.55
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "RF18539007547034",
+      "raw": "RF18 5390 0754 7034",
+      "confidence": 0.985,
+      "status": "ok",
+      "checks": [
+       {
+        "check": "finance.creditor_reference",
+        "status": "pass",
+        "message": "The check digits of the reference hold.",
+        "data": {}
+       }
+      ],
+      "provenance": null
+     }
+    },
+    "checks": [
+     {
+      "check": "finance.invoice_arithmetic",
+      "status": "fail",
+      "message": "net times the VAT rate is the VAT: the product is 250.0000 but the document states 980; the difference is 730.0000 (allowed: 0.01). net plus VAT is the total: the parts add up to 2230.00 but the document states 1500.00; the difference is 730.00 (allowed: 0.01).",
+      "data": {
+       "computed": "250.0000",
+       "stated": "980",
+       "difference": "-730.0000",
+       "allowed": "0.01",
+       "rules": [
+        {
+         "name": "line amounts",
+         "status": "n/a",
+         "message": ""
+        },
+        {
+         "name": "the lines add up to net_amount",
+         "status": "n/a",
+         "message": ""
+        },
+        {
+         "name": "the net amount is the lines total less allowances plus charges",
+         "status": "n/a",
+         "message": ""
+        },
+        {
+         "name": "net times the VAT rate is the VAT",
+         "status": "fail",
+         "message": "net times the VAT rate is the VAT: the product is 250.0000 but the document states 980; the difference is 730.0000 (allowed: 0.01).",
+         "computed": "250.0000",
+         "stated": "980",
+         "difference": "-730.0000",
+         "allowed": "0.01"
+        },
+        {
+         "name": "net plus VAT is the total",
+         "status": "fail",
+         "message": "net plus VAT is the total: the parts add up to 2230.00 but the document states 1500.00; the difference is 730.00 (allowed: 0.01).",
+         "computed": "2230.00",
+         "stated": "1500.00",
+         "difference": "730.00",
+         "allowed": "0.01"
+        },
+        {
+         "name": "the amount due is the total less the prepaid amount plus rounding",
+         "status": "n/a",
+         "message": ""
+        }
+       ]
+      }
+     }
+    ],
+    "status": "flagged"
+   }
+  },
+  {
+   "name": "correct_without_box",
+   "of": "en_invoice",
+   "actions": [
+    {
+     "field": "total_amount",
+     "action": "correct",
+     "value": 1500,
+     "reason": "typed"
+    }
+   ],
+   "after": {
+    "record_id": "a1b2c3d4e5f60001",
+    "doc_ids": [
+     "a1b2c3d4e5f60001"
+    ],
+    "fields": {
+     "invoice_number": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e004",
+        "cell": null,
+        "quote": "INV-2026-0042",
+        "bbox": {
+         "x0": 0.64,
+         "y0": 0.2,
+         "x1": 0.7375,
+         "y1": 0.2125
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "INV-2026-0042",
+      "raw": "INV-2026-0042",
+      "confidence": 0.95,
+      "status": "flagged",
+      "checks": [],
+      "provenance": null
+     },
+     "invoice_date": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e004",
+        "cell": null,
+        "quote": "14 March 2026",
+        "bbox": {
+         "x0": 0.655,
+         "y0": 0.2175,
+         "x1": 0.7525,
+         "y1": 0.23
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "2026-03-14",
+      "raw": "14 March 2026",
+      "confidence": 0.95,
+      "status": "ok",
+      "checks": [],
+      "provenance": null
+     },
+     "due_date": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e004",
+        "cell": null,
+        "quote": "13 April 2026",
+        "bbox": {
+         "x0": 0.625,
+         "y0": 0.235,
+         "x1": 0.7225,
+         "y1": 0.2475
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "2026-04-13",
+      "raw": "13 April 2026",
+      "confidence": 0.95,
+      "status": "ok",
+      "checks": [],
+      "provenance": null
+     },
+     "supplier_name": {
+      "evidence": [],
+      "value": null,
+      "raw": null,
+      "confidence": null,
+      "status": "missing",
+      "checks": [],
+      "provenance": null
+     },
+     "supplier_vat_id": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e002",
+        "cell": null,
+        "quote": "GB 980 7806 84",
+        "bbox": {
+         "x0": 0.19,
+         "y0": 0.125,
+         "x1": 0.295,
+         "y1": 0.1375
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "GB980780684",
+      "raw": "GB 980 7806 84",
+      "confidence": 0.985,
+      "status": "ok",
+      "checks": [
+       {
+        "check": "finance.vat_id",
+        "status": "pass",
+        "message": "The VAT number's validator checks hold.",
+        "data": {}
+       },
+       {
+        "check": "finance.vat_id",
+        "status": "pass",
+        "message": "The VAT number passes the validator of its country.",
+        "data": {}
+       }
+      ],
+      "provenance": null
+     },
+     "currency": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e004",
+        "cell": null,
+        "quote": "GBP",
+        "bbox": {
+         "x0": 0.625,
+         "y0": 0.2525,
+         "x1": 0.6475,
+         "y1": 0.265
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "GBP",
+      "raw": "GBP",
+      "confidence": 0.95,
+      "status": "ok",
+      "checks": [],
+      "provenance": null
+     },
+     "net_amount": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e006",
+        "cell": null,
+        "quote": "1,250.00",
+        "bbox": {
+         "x0": 0.6825,
+         "y0": 0.42,
+         "x1": 0.7425,
+         "y1": 0.4325
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "1250.00",
+      "raw": "1,250.00",
+      "confidence": 0.95,
+      "status": "ok",
+      "checks": [],
+      "provenance": null
+     },
+     "vat_rate": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e006",
+        "cell": null,
+        "quote": "20%",
+        "bbox": {
+         "x0": 0.63,
+         "y0": 0.4375,
+         "x1": 0.6525,
+         "y1": 0.45
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "20",
+      "raw": "20%",
+      "confidence": 0.95,
+      "status": "ok",
+      "checks": [],
+      "provenance": null
+     },
+     "vat_amount": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e002",
+        "cell": null,
+        "quote": "980",
+        "bbox": {
+         "x0": 0.2125,
+         "y0": 0.125,
+         "x1": 0.235,
+         "y1": 0.1375
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "980",
+      "raw": "980",
+      "confidence": 0.5,
+      "status": "flagged",
+      "checks": [],
+      "provenance": null
+     },
+     "total_amount": {
+      "evidence": [],
+      "value": 1500,
+      "raw": "1500",
+      "confidence": 1.0,
+      "status": "corrected",
+      "checks": [
+       {
+        "check": "review.correct",
+        "status": "pass",
+        "message": "typed",
+        "data": {}
+       }
+      ],
+      "provenance": null
+     },
+     "iban": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e007",
+        "cell": null,
+        "quote": "GB82 WEST 1234 5698 7654 32",
+        "bbox": {
+         "x0": 0.145,
+         "y0": 0.555,
+         "x1": 0.3475,
+         "y1": 0.5675
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "GB82WEST12345698765432",
+      "raw": "GB82 WEST 1234 5698 7654 32",
+      "confidence": 0.985,
+      "status": "ok",
+      "checks": [
+       {
+        "check": "finance.iban_mod97",
+        "status": "pass",
+        "message": "The check digits of the IBAN hold.",
+        "data": {}
+       },
+       {
+        "check": "finance.iban_mod97",
+        "status": "pass",
+        "message": "The check digits of the IBAN hold (ISO 7064 mod 97).",
+        "data": {}
+       }
+      ],
+      "provenance": null
+     },
+     "reference": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e007",
+        "cell": null,
+        "quote": "RF18 5390 0754 7034",
+        "bbox": {
+         "x0": 0.2425,
+         "y0": 0.5375,
+         "x1": 0.385,
+         "y1": 0.55
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "RF18539007547034",
+      "raw": "RF18 5390 0754 7034",
+      "confidence": 0.985,
+      "status": "ok",
+      "checks": [
+       {
+        "check": "finance.creditor_reference",
+        "status": "pass",
+        "message": "The check digits of the reference hold.",
+        "data": {}
+       }
+      ],
+      "provenance": null
+     }
+    },
+    "checks": [
+     {
+      "check": "finance.invoice_arithmetic",
+      "status": "fail",
+      "message": "net times the VAT rate is the VAT: the product is 250.0000 but the document states 980; the difference is 730.0000 (allowed: 0.01). net plus VAT is the total: the parts add up to 2230.00 but the document states 1500.00; the difference is 730.00 (allowed: 0.01).",
+      "data": {
+       "computed": "250.0000",
+       "stated": "980",
+       "difference": "-730.0000",
+       "allowed": "0.01",
+       "rules": [
+        {
+         "name": "line amounts",
+         "status": "n/a",
+         "message": ""
+        },
+        {
+         "name": "the lines add up to net_amount",
+         "status": "n/a",
+         "message": ""
+        },
+        {
+         "name": "the net amount is the lines total less allowances plus charges",
+         "status": "n/a",
+         "message": ""
+        },
+        {
+         "name": "net times the VAT rate is the VAT",
+         "status": "fail",
+         "message": "net times the VAT rate is the VAT: the product is 250.0000 but the document states 980; the difference is 730.0000 (allowed: 0.01).",
+         "computed": "250.0000",
+         "stated": "980",
+         "difference": "-730.0000",
+         "allowed": "0.01"
+        },
+        {
+         "name": "net plus VAT is the total",
+         "status": "fail",
+         "message": "net plus VAT is the total: the parts add up to 2230.00 but the document states 1500.00; the difference is 730.00 (allowed: 0.01).",
+         "computed": "2230.00",
+         "stated": "1500.00",
+         "difference": "730.00",
+         "allowed": "0.01"
+        },
+        {
+         "name": "the amount due is the total less the prepaid amount plus rounding",
+         "status": "n/a",
+         "message": ""
+        }
+       ]
+      }
+     }
+    ],
+    "status": "flagged"
+   }
+  },
+  {
+   "name": "not_in_document",
+   "of": "en_invoice_scanned_bad_iban",
+   "actions": [
+    {
+     "field": "iban",
+     "action": "not_in_document"
+    }
+   ],
+   "after": {
+    "record_id": "a1b2c3d4e5f60002",
+    "doc_ids": [
+     "a1b2c3d4e5f60002"
+    ],
+    "fields": {
+     "invoice_number": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60002",
+        "page": 1,
+        "element_id": "p0001-e004",
+        "cell": null,
+        "quote": "INV-2026-0042",
+        "bbox": {
+         "x0": 0.64,
+         "y0": 0.2,
+         "x1": 0.7375,
+         "y1": 0.2125
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "INV-2026-0042",
+      "raw": "INV-2026-0042",
+      "confidence": 0.85,
+      "status": "flagged",
+      "checks": [],
+      "provenance": null
+     },
+     "invoice_date": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60002",
+        "page": 1,
+        "element_id": "p0001-e004",
+        "cell": null,
+        "quote": "14 March 2026",
+        "bbox": {
+         "x0": 0.655,
+         "y0": 0.2175,
+         "x1": 0.7525,
+         "y1": 0.23
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "2026-03-14",
+      "raw": "14 March 2026",
+      "confidence": 0.85,
+      "status": "flagged",
+      "checks": [],
+      "provenance": null
+     },
+     "due_date": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60002",
+        "page": 1,
+        "element_id": "p0001-e004",
+        "cell": null,
+        "quote": "13 April 2026",
+        "bbox": {
+         "x0": 0.625,
+         "y0": 0.235,
+         "x1": 0.7225,
+         "y1": 0.2475
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "2026-04-13",
+      "raw": "13 April 2026",
+      "confidence": 0.85,
+      "status": "flagged",
+      "checks": [],
+      "provenance": null
+     },
+     "supplier_name": {
+      "evidence": [],
+      "value": null,
+      "raw": null,
+      "confidence": null,
+      "status": "missing",
+      "checks": [],
+      "provenance": null
+     },
+     "supplier_vat_id": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60002",
+        "page": 1,
+        "element_id": "p0001-e002",
+        "cell": null,
+        "quote": "GB 980 7806 84",
+        "bbox": {
+         "x0": 0.19,
+         "y0": 0.125,
+         "x1": 0.295,
+         "y1": 0.1375
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "GB980780684",
+      "raw": "GB 980 7806 84",
+      "confidence": 0.985,
+      "status": "ok",
+      "checks": [
+       {
+        "check": "finance.vat_id",
+        "status": "pass",
+        "message": "The VAT number's validator checks hold.",
+        "data": {}
+       },
+       {
+        "check": "finance.vat_id",
+        "status": "pass",
+        "message": "The VAT number passes the validator of its country.",
+        "data": {}
+       }
+      ],
+      "provenance": null
+     },
+     "currency": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60002",
+        "page": 1,
+        "element_id": "p0001-e004",
+        "cell": null,
+        "quote": "GBP",
+        "bbox": {
+         "x0": 0.625,
+         "y0": 0.2525,
+         "x1": 0.6475,
+         "y1": 0.265
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "GBP",
+      "raw": "GBP",
+      "confidence": 0.85,
+      "status": "flagged",
+      "checks": [],
+      "provenance": null
+     },
+     "net_amount": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60002",
+        "page": 1,
+        "element_id": "p0001-e006",
+        "cell": null,
+        "quote": "1,250.00",
+        "bbox": {
+         "x0": 0.6825,
+         "y0": 0.42,
+         "x1": 0.7425,
+         "y1": 0.4325
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "1250.00",
+      "raw": "1,250.00",
+      "confidence": 0.85,
+      "status": "flagged",
+      "checks": [],
+      "provenance": null
+     },
+     "vat_rate": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60002",
+        "page": 1,
+        "element_id": "p0001-e006",
+        "cell": null,
+        "quote": "20%",
+        "bbox": {
+         "x0": 0.63,
+         "y0": 0.4375,
+         "x1": 0.6525,
+         "y1": 0.45
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "20",
+      "raw": "20%",
+      "confidence": 0.85,
+      "status": "flagged",
+      "checks": [],
+      "provenance": null
+     },
+     "vat_amount": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60002",
+        "page": 1,
+        "element_id": "p0001-e002",
+        "cell": null,
+        "quote": "980",
+        "bbox": {
+         "x0": 0.2125,
+         "y0": 0.125,
+         "x1": 0.235,
+         "y1": 0.1375
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "980",
+      "raw": "980",
+      "confidence": 0.5,
+      "status": "flagged",
+      "checks": [],
+      "provenance": null
+     },
+     "total_amount": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60002",
+        "page": 1,
+        "element_id": "p0001-e006",
+        "cell": null,
+        "quote": "1,500.00",
+        "bbox": {
+         "x0": 0.645,
+         "y0": 0.455,
+         "x1": 0.705,
+         "y1": 0.4675
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "1500.00",
+      "raw": "1,500.00",
+      "confidence": 0.85,
+      "status": "flagged",
+      "checks": [],
+      "provenance": null
+     },
+     "iban": {
+      "evidence": [],
+      "value": null,
+      "raw": null,
+      "confidence": 1.0,
+      "status": "corrected",
+      "checks": [
+       {
+        "check": "finance.iban_mod97",
+        "status": "fail",
+        "message": "The check digits of the IBAN do not hold.",
+        "data": {}
+       },
+       {
+        "check": "finance.iban_mod97",
+        "status": "fail",
+        "message": "The check digits of the IBAN do not hold (ISO 7064 mod 97).",
+        "data": {
+         "raw_passes": false
+        }
+       },
+       {
+        "check": "review.not_in_document",
+        "status": "pass",
+        "message": "",
+        "data": {}
+       }
+      ],
+      "provenance": null
+     },
+     "reference": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60002",
+        "page": 1,
+        "element_id": "p0001-e007",
+        "cell": null,
+        "quote": "RF18 5390 0754 7034",
+        "bbox": {
+         "x0": 0.2425,
+         "y0": 0.5375,
+         "x1": 0.385,
+         "y1": 0.55
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "RF18539007547034",
+      "raw": "RF18 5390 0754 7034",
+      "confidence": 0.985,
+      "status": "ok",
+      "checks": [
+       {
+        "check": "finance.creditor_reference",
+        "status": "pass",
+        "message": "The check digits of the reference hold.",
+        "data": {}
+       }
+      ],
+      "provenance": null
+     }
+    },
+    "checks": [
+     {
+      "check": "finance.invoice_arithmetic",
+      "status": "fail",
+      "message": "net times the VAT rate is the VAT: the product is 250.0000 but the document states 980; the difference is 730.0000 (allowed: 0.01). net plus VAT is the total: the parts add up to 2230.00 but the document states 1500.00; the difference is 730.00 (allowed: 0.01).",
+      "data": {
+       "computed": "250.0000",
+       "stated": "980",
+       "difference": "-730.0000",
+       "allowed": "0.01",
+       "rules": [
+        {
+         "name": "line amounts",
+         "status": "n/a",
+         "message": ""
+        },
+        {
+         "name": "the lines add up to net_amount",
+         "status": "n/a",
+         "message": ""
+        },
+        {
+         "name": "the net amount is the lines total less allowances plus charges",
+         "status": "n/a",
+         "message": ""
+        },
+        {
+         "name": "net times the VAT rate is the VAT",
+         "status": "fail",
+         "message": "net times the VAT rate is the VAT: the product is 250.0000 but the document states 980; the difference is 730.0000 (allowed: 0.01).",
+         "computed": "250.0000",
+         "stated": "980",
+         "difference": "-730.0000",
+         "allowed": "0.01"
+        },
+        {
+         "name": "net plus VAT is the total",
+         "status": "fail",
+         "message": "net plus VAT is the total: the parts add up to 2230.00 but the document states 1500.00; the difference is 730.00 (allowed: 0.01).",
+         "computed": "2230.00",
+         "stated": "1500.00",
+         "difference": "730.00",
+         "allowed": "0.01"
+        },
+        {
+         "name": "the amount due is the total less the prepaid amount plus rounding",
+         "status": "n/a",
+         "message": ""
+        }
+       ]
+      }
+     }
+    ],
+    "status": "flagged"
+   }
+  },
+  {
+   "name": "clear_everything",
+   "of": "en_invoice",
+   "actions": [
+    {
+     "field": "invoice_number",
+     "action": "accept"
+    },
+    {
+     "field": "vat_amount",
+     "action": "correct",
+     "value": "250.00",
+     "reason": "misread"
+    },
+    {
+     "field": "total_amount",
+     "action": "accept"
+    }
+   ],
+   "after": {
+    "record_id": "a1b2c3d4e5f60001",
+    "doc_ids": [
+     "a1b2c3d4e5f60001"
+    ],
+    "fields": {
+     "invoice_number": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e004",
+        "cell": null,
+        "quote": "INV-2026-0042",
+        "bbox": {
+         "x0": 0.64,
+         "y0": 0.2,
+         "x1": 0.7375,
+         "y1": 0.2125
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "INV-2026-0042",
+      "raw": "INV-2026-0042",
+      "confidence": 0.95,
+      "status": "ok",
+      "checks": [
+       {
+        "check": "review.accept",
+        "status": "pass",
+        "message": "",
+        "data": {}
+       }
+      ],
+      "provenance": null
+     },
+     "invoice_date": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e004",
+        "cell": null,
+        "quote": "14 March 2026",
+        "bbox": {
+         "x0": 0.655,
+         "y0": 0.2175,
+         "x1": 0.7525,
+         "y1": 0.23
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "2026-03-14",
+      "raw": "14 March 2026",
+      "confidence": 0.95,
+      "status": "ok",
+      "checks": [],
+      "provenance": null
+     },
+     "due_date": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e004",
+        "cell": null,
+        "quote": "13 April 2026",
+        "bbox": {
+         "x0": 0.625,
+         "y0": 0.235,
+         "x1": 0.7225,
+         "y1": 0.2475
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "2026-04-13",
+      "raw": "13 April 2026",
+      "confidence": 0.95,
+      "status": "ok",
+      "checks": [],
+      "provenance": null
+     },
+     "supplier_name": {
+      "evidence": [],
+      "value": null,
+      "raw": null,
+      "confidence": null,
+      "status": "missing",
+      "checks": [],
+      "provenance": null
+     },
+     "supplier_vat_id": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e002",
+        "cell": null,
+        "quote": "GB 980 7806 84",
+        "bbox": {
+         "x0": 0.19,
+         "y0": 0.125,
+         "x1": 0.295,
+         "y1": 0.1375
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "GB980780684",
+      "raw": "GB 980 7806 84",
+      "confidence": 0.985,
+      "status": "ok",
+      "checks": [
+       {
+        "check": "finance.vat_id",
+        "status": "pass",
+        "message": "The VAT number's validator checks hold.",
+        "data": {}
+       },
+       {
+        "check": "finance.vat_id",
+        "status": "pass",
+        "message": "The VAT number passes the validator of its country.",
+        "data": {}
+       }
+      ],
+      "provenance": null
+     },
+     "currency": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e004",
+        "cell": null,
+        "quote": "GBP",
+        "bbox": {
+         "x0": 0.625,
+         "y0": 0.2525,
+         "x1": 0.6475,
+         "y1": 0.265
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "GBP",
+      "raw": "GBP",
+      "confidence": 0.95,
+      "status": "ok",
+      "checks": [],
+      "provenance": null
+     },
+     "net_amount": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e006",
+        "cell": null,
+        "quote": "1,250.00",
+        "bbox": {
+         "x0": 0.6825,
+         "y0": 0.42,
+         "x1": 0.7425,
+         "y1": 0.4325
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "1250.00",
+      "raw": "1,250.00",
+      "confidence": 0.95,
+      "status": "ok",
+      "checks": [],
+      "provenance": null
+     },
+     "vat_rate": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e006",
+        "cell": null,
+        "quote": "20%",
+        "bbox": {
+         "x0": 0.63,
+         "y0": 0.4375,
+         "x1": 0.6525,
+         "y1": 0.45
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "20",
+      "raw": "20%",
+      "confidence": 0.95,
+      "status": "ok",
+      "checks": [],
+      "provenance": null
+     },
+     "vat_amount": {
+      "evidence": [],
+      "value": "250.00",
+      "raw": "250.00",
+      "confidence": 1.0,
+      "status": "corrected",
+      "checks": [
+       {
+        "check": "review.correct",
+        "status": "pass",
+        "message": "misread",
+        "data": {}
+       }
+      ],
+      "provenance": null
+     },
+     "total_amount": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e006",
+        "cell": null,
+        "quote": "1,500.00",
+        "bbox": {
+         "x0": 0.645,
+         "y0": 0.455,
+         "x1": 0.705,
+         "y1": 0.4675
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "1500.00",
+      "raw": "1,500.00",
+      "confidence": 0.95,
+      "status": "ok",
+      "checks": [
+       {
+        "check": "review.accept",
+        "status": "pass",
+        "message": "",
+        "data": {}
+       }
+      ],
+      "provenance": null
+     },
+     "iban": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e007",
+        "cell": null,
+        "quote": "GB82 WEST 1234 5698 7654 32",
+        "bbox": {
+         "x0": 0.145,
+         "y0": 0.555,
+         "x1": 0.3475,
+         "y1": 0.5675
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "GB82WEST12345698765432",
+      "raw": "GB82 WEST 1234 5698 7654 32",
+      "confidence": 0.985,
+      "status": "ok",
+      "checks": [
+       {
+        "check": "finance.iban_mod97",
+        "status": "pass",
+        "message": "The check digits of the IBAN hold.",
+        "data": {}
+       },
+       {
+        "check": "finance.iban_mod97",
+        "status": "pass",
+        "message": "The check digits of the IBAN hold (ISO 7064 mod 97).",
+        "data": {}
+       }
+      ],
+      "provenance": null
+     },
+     "reference": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60001",
+        "page": 1,
+        "element_id": "p0001-e007",
+        "cell": null,
+        "quote": "RF18 5390 0754 7034",
+        "bbox": {
+         "x0": 0.2425,
+         "y0": 0.5375,
+         "x1": 0.385,
+         "y1": 0.55
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "RF18539007547034",
+      "raw": "RF18 5390 0754 7034",
+      "confidence": 0.985,
+      "status": "ok",
+      "checks": [
+       {
+        "check": "finance.creditor_reference",
+        "status": "pass",
+        "message": "The check digits of the reference hold.",
+        "data": {}
+       }
+      ],
+      "provenance": null
+     }
+    },
+    "checks": [
+     {
+      "check": "finance.invoice_arithmetic",
+      "status": "fail",
+      "message": "net times the VAT rate is the VAT: the product is 250.0000 but the document states 980; the difference is 730.0000 (allowed: 0.01). net plus VAT is the total: the parts add up to 2230.00 but the document states 1500.00; the difference is 730.00 (allowed: 0.01).",
+      "data": {
+       "computed": "250.0000",
+       "stated": "980",
+       "difference": "-730.0000",
+       "allowed": "0.01",
+       "rules": [
+        {
+         "name": "line amounts",
+         "status": "n/a",
+         "message": ""
+        },
+        {
+         "name": "the lines add up to net_amount",
+         "status": "n/a",
+         "message": ""
+        },
+        {
+         "name": "the net amount is the lines total less allowances plus charges",
+         "status": "n/a",
+         "message": ""
+        },
+        {
+         "name": "net times the VAT rate is the VAT",
+         "status": "fail",
+         "message": "net times the VAT rate is the VAT: the product is 250.0000 but the document states 980; the difference is 730.0000 (allowed: 0.01).",
+         "computed": "250.0000",
+         "stated": "980",
+         "difference": "-730.0000",
+         "allowed": "0.01"
+        },
+        {
+         "name": "net plus VAT is the total",
+         "status": "fail",
+         "message": "net plus VAT is the total: the parts add up to 2230.00 but the document states 1500.00; the difference is 730.00 (allowed: 0.01).",
+         "computed": "2230.00",
+         "stated": "1500.00",
+         "difference": "730.00",
+         "allowed": "0.01"
+        },
+        {
+         "name": "the amount due is the total less the prepaid amount plus rounding",
+         "status": "n/a",
+         "message": ""
+        }
+       ]
+      }
+     }
+    ],
+    "status": "ok"
+   }
+  },
+  {
+   "name": "rejected_stays_worst",
+   "of": "en_invoice_scanned_bad_iban",
+   "actions": [
+    {
+     "field": "invoice_number",
+     "action": "accept"
+    }
+   ],
+   "after": {
+    "record_id": "a1b2c3d4e5f60002",
+    "doc_ids": [
+     "a1b2c3d4e5f60002"
+    ],
+    "fields": {
+     "invoice_number": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60002",
+        "page": 1,
+        "element_id": "p0001-e004",
+        "cell": null,
+        "quote": "INV-2026-0042",
+        "bbox": {
+         "x0": 0.64,
+         "y0": 0.2,
+         "x1": 0.7375,
+         "y1": 0.2125
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "INV-2026-0042",
+      "raw": "INV-2026-0042",
+      "confidence": 0.85,
+      "status": "ok",
+      "checks": [
+       {
+        "check": "review.accept",
+        "status": "pass",
+        "message": "",
+        "data": {}
+       }
+      ],
+      "provenance": null
+     },
+     "invoice_date": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60002",
+        "page": 1,
+        "element_id": "p0001-e004",
+        "cell": null,
+        "quote": "14 March 2026",
+        "bbox": {
+         "x0": 0.655,
+         "y0": 0.2175,
+         "x1": 0.7525,
+         "y1": 0.23
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "2026-03-14",
+      "raw": "14 March 2026",
+      "confidence": 0.85,
+      "status": "flagged",
+      "checks": [],
+      "provenance": null
+     },
+     "due_date": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60002",
+        "page": 1,
+        "element_id": "p0001-e004",
+        "cell": null,
+        "quote": "13 April 2026",
+        "bbox": {
+         "x0": 0.625,
+         "y0": 0.235,
+         "x1": 0.7225,
+         "y1": 0.2475
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "2026-04-13",
+      "raw": "13 April 2026",
+      "confidence": 0.85,
+      "status": "flagged",
+      "checks": [],
+      "provenance": null
+     },
+     "supplier_name": {
+      "evidence": [],
+      "value": null,
+      "raw": null,
+      "confidence": null,
+      "status": "missing",
+      "checks": [],
+      "provenance": null
+     },
+     "supplier_vat_id": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60002",
+        "page": 1,
+        "element_id": "p0001-e002",
+        "cell": null,
+        "quote": "GB 980 7806 84",
+        "bbox": {
+         "x0": 0.19,
+         "y0": 0.125,
+         "x1": 0.295,
+         "y1": 0.1375
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "GB980780684",
+      "raw": "GB 980 7806 84",
+      "confidence": 0.985,
+      "status": "ok",
+      "checks": [
+       {
+        "check": "finance.vat_id",
+        "status": "pass",
+        "message": "The VAT number's validator checks hold.",
+        "data": {}
+       },
+       {
+        "check": "finance.vat_id",
+        "status": "pass",
+        "message": "The VAT number passes the validator of its country.",
+        "data": {}
+       }
+      ],
+      "provenance": null
+     },
+     "currency": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60002",
+        "page": 1,
+        "element_id": "p0001-e004",
+        "cell": null,
+        "quote": "GBP",
+        "bbox": {
+         "x0": 0.625,
+         "y0": 0.2525,
+         "x1": 0.6475,
+         "y1": 0.265
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "GBP",
+      "raw": "GBP",
+      "confidence": 0.85,
+      "status": "flagged",
+      "checks": [],
+      "provenance": null
+     },
+     "net_amount": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60002",
+        "page": 1,
+        "element_id": "p0001-e006",
+        "cell": null,
+        "quote": "1,250.00",
+        "bbox": {
+         "x0": 0.6825,
+         "y0": 0.42,
+         "x1": 0.7425,
+         "y1": 0.4325
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "1250.00",
+      "raw": "1,250.00",
+      "confidence": 0.85,
+      "status": "flagged",
+      "checks": [],
+      "provenance": null
+     },
+     "vat_rate": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60002",
+        "page": 1,
+        "element_id": "p0001-e006",
+        "cell": null,
+        "quote": "20%",
+        "bbox": {
+         "x0": 0.63,
+         "y0": 0.4375,
+         "x1": 0.6525,
+         "y1": 0.45
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "20",
+      "raw": "20%",
+      "confidence": 0.85,
+      "status": "flagged",
+      "checks": [],
+      "provenance": null
+     },
+     "vat_amount": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60002",
+        "page": 1,
+        "element_id": "p0001-e002",
+        "cell": null,
+        "quote": "980",
+        "bbox": {
+         "x0": 0.2125,
+         "y0": 0.125,
+         "x1": 0.235,
+         "y1": 0.1375
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "980",
+      "raw": "980",
+      "confidence": 0.5,
+      "status": "flagged",
+      "checks": [],
+      "provenance": null
+     },
+     "total_amount": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60002",
+        "page": 1,
+        "element_id": "p0001-e006",
+        "cell": null,
+        "quote": "1,500.00",
+        "bbox": {
+         "x0": 0.645,
+         "y0": 0.455,
+         "x1": 0.705,
+         "y1": 0.4675
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "1500.00",
+      "raw": "1,500.00",
+      "confidence": 0.85,
+      "status": "flagged",
+      "checks": [],
+      "provenance": null
+     },
+     "iban": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60002",
+        "page": 1,
+        "element_id": "p0001-e007",
+        "cell": null,
+        "quote": "GB82 WEST 1234 5698 7654 33",
+        "bbox": {
+         "x0": 0.145,
+         "y0": 0.555,
+         "x1": 0.3475,
+         "y1": 0.5675
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "GB82WEST12345698765433",
+      "raw": "GB82 WEST 1234 5698 7654 33",
+      "confidence": 0.3,
+      "status": "rejected",
+      "checks": [
+       {
+        "check": "finance.iban_mod97",
+        "status": "fail",
+        "message": "The check digits of the IBAN do not hold.",
+        "data": {}
+       },
+       {
+        "check": "finance.iban_mod97",
+        "status": "fail",
+        "message": "The check digits of the IBAN do not hold (ISO 7064 mod 97).",
+        "data": {
+         "raw_passes": false
+        }
+       }
+      ],
+      "provenance": null
+     },
+     "reference": {
+      "evidence": [
+       {
+        "doc_id": "a1b2c3d4e5f60002",
+        "page": 1,
+        "element_id": "p0001-e007",
+        "cell": null,
+        "quote": "RF18 5390 0754 7034",
+        "bbox": {
+         "x0": 0.2425,
+         "y0": 0.5375,
+         "x1": 0.385,
+         "y1": 0.55
+        },
+        "match": 1.0
+       }
+      ],
+      "value": "RF18539007547034",
+      "raw": "RF18 5390 0754 7034",
+      "confidence": 0.985,
+      "status": "ok",
+      "checks": [
+       {
+        "check": "finance.creditor_reference",
+        "status": "pass",
+        "message": "The check digits of the reference hold.",
+        "data": {}
+       }
+      ],
+      "provenance": null
+     }
+    },
+    "checks": [
+     {
+      "check": "finance.invoice_arithmetic",
+      "status": "fail",
+      "message": "net times the VAT rate is the VAT: the product is 250.0000 but the document states 980; the difference is 730.0000 (allowed: 0.01). net plus VAT is the total: the parts add up to 2230.00 but the document states 1500.00; the difference is 730.00 (allowed: 0.01).",
+      "data": {
+       "computed": "250.0000",
+       "stated": "980",
+       "difference": "-730.0000",
+       "allowed": "0.01",
+       "rules": [
+        {
+         "name": "line amounts",
+         "status": "n/a",
+         "message": ""
+        },
+        {
+         "name": "the lines add up to net_amount",
+         "status": "n/a",
+         "message": ""
+        },
+        {
+         "name": "the net amount is the lines total less allowances plus charges",
+         "status": "n/a",
+         "message": ""
+        },
+        {
+         "name": "net times the VAT rate is the VAT",
+         "status": "fail",
+         "message": "net times the VAT rate is the VAT: the product is 250.0000 but the document states 980; the difference is 730.0000 (allowed: 0.01).",
+         "computed": "250.0000",
+         "stated": "980",
+         "difference": "-730.0000",
+         "allowed": "0.01"
+        },
+        {
+         "name": "net plus VAT is the total",
+         "status": "fail",
+         "message": "net plus VAT is the total: the parts add up to 2230.00 but the document states 1500.00; the difference is 730.00 (allowed: 0.01).",
+         "computed": "2230.00",
+         "stated": "1500.00",
+         "difference": "730.00",
+         "allowed": "0.01"
+        },
+        {
+         "name": "the amount due is the total less the prepaid amount plus rounding",
+         "status": "n/a",
+         "message": ""
+        }
+       ]
+      }
+     }
+    ],
+    "status": "rejected"
+   }
+  },
+  {
+   "name": "unknown_field",
+   "of": "en_invoice",
+   "actions": [
+    {
+     "field": "no_such_field",
+     "action": "accept"
+    }
+   ],
+   "error": "review.not_found"
+  },
+  {
+   "name": "correct_without_reason",
+   "of": "en_invoice",
+   "actions": [
+    {
+     "field": "total_amount",
+     "action": "correct",
+     "value": "1"
+    }
+   ],
+   "error": "input.invalid"
+  },
+  {
+   "name": "box_without_page",
+   "of": "en_invoice",
+   "actions": [
+    {
+     "field": "total_amount",
+     "action": "accept",
+     "bbox": {
+      "x0": 0.1,
+      "y0": 0.2,
+      "x1": 0.3,
+      "y1": 0.25
+     }
+    }
+   ],
+   "error": "input.invalid"
+  }
+ ]
+}

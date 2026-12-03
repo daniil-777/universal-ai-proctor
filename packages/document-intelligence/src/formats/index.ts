@@ -184,6 +184,21 @@ export async function extractDocument(file: File, options: ExtractOptions = {}) 
   }
 }
 
+/**
+ * The page sizes of a PDF in points (1/72 inch), rotation applied, so that the normalized block boxes can be stated in
+ * the page's own units. Null for every other kind of file.
+ */
+export async function documentPageSizes(
+  file: File,
+  options: ExtractOptions = {},
+): Promise<{ width: number; height: number }[] | null> {
+  checkFile(file, options.signal);
+  const bytes = new Uint8Array(await file.arrayBuffer()),
+    { ext } = fileType(file.name, file.type, bytes);
+  if (ext !== '.pdf') return null;
+  return (await import('./pdf.ts')).pdfPageSizes(bytes, options);
+}
+
 /** Return a bounded image for citation highlighting or local model inspection. Page numbers start at 1. */
 export async function previewDocumentPage(
   file: File,

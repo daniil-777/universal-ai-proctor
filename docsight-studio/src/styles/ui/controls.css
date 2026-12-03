@@ -1,0 +1,272 @@
+/*
+ * Selection controls: switch, checkbox, segmented button, tabs.
+ * Skins only: the React half of each component owns behaviour, semantics and accessible names.
+ * Only tokens are used here: no literal colours, radii, durations or shadows.
+ */
+
+@layer components {
+  /* ── Switch ─────────────────────────────────────────────────────────────────────────────────────── */
+  .ds-switch {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    width: 52px;
+    height: 32px;
+    padding: 0;
+    border: 2px solid var(--md-sys-color-outline);
+    border-radius: var(--md-sys-shape-corner-full);
+    background-color: var(--md-sys-color-surface-container-highest);
+    transition:
+      background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+      border-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+  }
+  .ds-switch__handle {
+    position: absolute;
+    left: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: var(--md-sys-shape-corner-full);
+    background-color: var(--md-sys-color-outline);
+    color: var(--md-sys-color-on-primary-container);
+    transition:
+      left var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-emphasized),
+      width var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-emphasized),
+      height var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-emphasized),
+      background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+  }
+  .ds-switch__handle .ds-icon {
+    width: 16px;
+    height: 16px;
+    opacity: 0;
+  }
+  .ds-switch[aria-checked='true'] {
+    border-color: var(--md-sys-color-primary);
+    background-color: var(--md-sys-color-primary);
+  }
+  .ds-switch[aria-checked='true'] .ds-switch__handle {
+    left: 22px;
+    width: 24px;
+    height: 24px;
+    background-color: var(--md-sys-color-on-primary);
+  }
+  .ds-switch[aria-checked='true'] .ds-switch__handle .ds-icon {
+    opacity: 1;
+  }
+  .ds-switch:disabled {
+    opacity: var(--md-sys-state-disabled-content-opacity);
+  }
+  .ds-switch-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+  }
+
+  /* ── Checkbox ───────────────────────────────────────────────────────────────────────────────────── */
+  .ds-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--md-sys-color-on-surface);
+    cursor: pointer;
+  }
+  .ds-checkbox__control {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--md-sys-shape-corner-full);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .ds-checkbox__label {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+  }
+  .ds-checkbox[data-dense='true'] .ds-checkbox__control {
+    width: 32px;
+    height: 32px;
+  }
+  .ds-checkbox__control input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: inherit;
+  }
+  .ds-checkbox__box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border: 2px solid currentColor;
+    border-radius: 2px;
+    /* The native input on top takes every press; the drawn box is only a picture of its state. */
+    pointer-events: none;
+    transition:
+      background-color var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard),
+      border-color var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
+  }
+  .ds-checkbox__box .ds-icon {
+    width: 18px;
+    height: 18px;
+    color: var(--md-sys-color-on-primary);
+    opacity: 0;
+  }
+  .ds-checkbox__control:has(input:checked) .ds-checkbox__box,
+  .ds-checkbox__control:has(input:indeterminate) .ds-checkbox__box {
+    border-color: var(--md-sys-color-primary);
+    background-color: var(--md-sys-color-primary);
+  }
+  .ds-checkbox__control:has(input:checked) .ds-icon,
+  .ds-checkbox__control:has(input:indeterminate) .ds-icon {
+    opacity: 1;
+  }
+  .ds-checkbox__control:has(input:focus-visible) {
+    outline: var(--ds-focus-ring-width) solid var(--md-sys-color-primary);
+    outline-offset: -4px;
+  }
+  .ds-checkbox:has(input:disabled) {
+    opacity: var(--md-sys-state-disabled-content-opacity);
+    cursor: default;
+  }
+  .ds-checkbox[data-invalid='true'] .ds-checkbox__control {
+    color: var(--md-sys-color-error);
+  }
+
+  /* ── Segmented button ───────────────────────────────────────────────────────────────────────────── */
+  .ds-segmented {
+    display: inline-flex;
+    height: var(--ds-density-control);
+    border-radius: var(--md-sys-shape-corner-full);
+    box-shadow: inset 0 0 0 1px var(--md-sys-color-outline);
+  }
+  .ds-segmented[data-size='sm'] {
+    height: var(--ds-density-control-compact);
+  }
+  .ds-segmented__item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 48px;
+    padding: 0 16px;
+    border: 0;
+    border-left: 1px solid var(--md-sys-color-outline);
+    outline-offset: -3px;
+    background: transparent;
+    color: var(--md-sys-color-on-surface);
+    font-family: inherit;
+    font-size: var(--md-sys-typescale-label-large-size);
+    line-height: var(--md-sys-typescale-label-large-line-height);
+    font-weight: var(--md-sys-typescale-label-large-weight);
+    letter-spacing: var(--md-sys-typescale-label-large-tracking);
+    white-space: nowrap;
+  }
+  .ds-segmented[data-size='sm'] .ds-segmented__item {
+    padding: 0 12px;
+  }
+  .ds-segmented__item:first-child {
+    border-left: 0;
+    border-radius: var(--md-sys-shape-corner-full) 0 0 var(--md-sys-shape-corner-full);
+  }
+  .ds-segmented__item:last-child {
+    border-radius: 0 var(--md-sys-shape-corner-full) var(--md-sys-shape-corner-full) 0;
+  }
+  .ds-segmented__item .ds-icon {
+    width: 18px;
+    height: 18px;
+  }
+  .ds-segmented__item[aria-checked='true'] {
+    background-color: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+    box-shadow:
+      inset 0 1px 0 0 var(--md-sys-color-outline),
+      inset 0 -1px 0 0 var(--md-sys-color-outline);
+  }
+  .ds-segmented__item[aria-checked='true']:first-child {
+    box-shadow: inset 0 0 0 1px var(--md-sys-color-outline);
+  }
+  .ds-segmented__item[aria-checked='true']:last-child {
+    box-shadow:
+      inset -1px 0 0 0 var(--md-sys-color-outline),
+      inset 0 1px 0 0 var(--md-sys-color-outline),
+      inset 0 -1px 0 0 var(--md-sys-color-outline);
+  }
+  .ds-segmented__item:disabled {
+    color: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+  }
+
+  /* ── Tabs ───────────────────────────────────────────────────────────────────────────────────────── */
+  .ds-tabs {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    min-width: 0;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    scrollbar-width: none;
+  }
+  .ds-tabs[data-divider='false'] {
+    border-bottom: 0;
+  }
+  .ds-tab {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 16px;
+    border: 0;
+    outline-offset: -3px;
+    background: transparent;
+    color: var(--md-sys-color-on-surface-variant);
+    font-family: inherit;
+    font-size: var(--md-sys-typescale-title-small-size);
+    line-height: var(--md-sys-typescale-title-small-line-height);
+    font-weight: var(--md-sys-typescale-title-small-weight);
+    letter-spacing: var(--md-sys-typescale-title-small-tracking);
+    white-space: nowrap;
+  }
+  .ds-tabs[data-size='sm'] .ds-tab {
+    height: var(--ds-density-control);
+    padding: 0 12px;
+  }
+  .ds-tab .ds-icon {
+    width: 18px;
+    height: 18px;
+  }
+  .ds-tab[aria-selected='true'] {
+    color: var(--md-sys-color-primary);
+  }
+  .ds-tab::after {
+    content: '';
+    position: absolute;
+    right: 12px;
+    bottom: 0;
+    left: 12px;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background-color: var(--md-sys-color-primary);
+    transform: scaleX(0);
+    transition: transform var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-emphasized);
+  }
+  .ds-tab[aria-selected='true']::after {
+    transform: scaleX(1);
+  }
+  .ds-tab:disabled {
+    color: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+  }
+}

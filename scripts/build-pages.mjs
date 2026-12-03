@@ -5,6 +5,8 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
+import { buildDocsight } from "./build-docsight.mjs";
+
 const root = fileURLToPath(new URL("../", import.meta.url));
 const publicRoot = path.join(root, "frontend/public");
 const output = path.join(root, ".pages-dist");
@@ -110,6 +112,9 @@ async function main() {
       publicDir: temporaryPublic,
       build: { outDir: output, emptyOutDir: true, copyPublicDir: true },
     });
+    // The docsight Studio, which reads documents in the browser with the readers published above. It is built after
+    // the main app, whose build empties the output folder, and before the size check, which covers both.
+    await buildDocsight({ output: path.join(output, "docsight"), basePath: `${process.env.VITE_BASE_PATH}docsight/` });
     // The preview uses hash routes; retaining a fallback also helps old links.
     await cp(path.join(output, "index.html"), path.join(output, "404.html"));
     await writeFile(path.join(output, ".nojekyll"), "");

@@ -1,0 +1,250 @@
+/*
+ * State layers, icons and the button family.
+ * Skins only: the React half of each component owns behaviour, semantics and accessible names.
+ * Only tokens are used here: no literal colours, radii, durations or shadows.
+ */
+
+@layer components {
+  /* ── State layer ─────────────────────────────────────────────────────────────────────────────────────
+   * M3 state layers: a wash of the content colour at 8% (hover), 10% (focus) and 10% (pressed). */
+  .ds-state {
+    position: relative;
+    isolation: isolate;
+  }
+  .ds-state::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-color: currentColor;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
+  }
+  @media (hover: hover) {
+    .ds-state:hover::before {
+      opacity: var(--md-sys-state-hover-state-layer-opacity);
+    }
+  }
+  .ds-state:focus-visible::before {
+    opacity: var(--md-sys-state-focus-state-layer-opacity);
+  }
+  .ds-state:active::before {
+    opacity: var(--md-sys-state-pressed-state-layer-opacity);
+  }
+  .ds-state:disabled::before,
+  .ds-state[aria-disabled='true']::before {
+    opacity: 0;
+  }
+
+  /* ── Icon ───────────────────────────────────────────────────────────────────────────────────────── */
+  .ds-icon {
+    display: inline-block;
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: currentColor;
+    vertical-align: middle;
+  }
+  .ds-spin {
+    animation: ds-spin 1s linear infinite;
+  }
+  @keyframes ds-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* ── Button ─────────────────────────────────────────────────────────────────────────────────────── */
+  .ds-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: var(--ds-density-control);
+    min-width: 48px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-full);
+    background-color: transparent;
+    color: var(--md-sys-color-primary);
+    font-family: inherit;
+    font-size: var(--md-sys-typescale-label-large-size);
+    line-height: var(--md-sys-typescale-label-large-line-height);
+    font-weight: var(--md-sys-typescale-label-large-weight);
+    letter-spacing: var(--md-sys-typescale-label-large-tracking);
+    white-space: nowrap;
+    text-decoration: none;
+    user-select: none;
+    transition:
+      box-shadow var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard),
+      background-color var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+  }
+  .ds-btn[data-has-icon='true'] {
+    padding-left: 16px;
+  }
+  .ds-btn .ds-icon {
+    width: 18px;
+    height: 18px;
+  }
+  .ds-btn[data-size='sm'] {
+    height: var(--ds-density-control-compact);
+    padding: 0 16px;
+  }
+  .ds-btn[data-size='sm'][data-has-icon='true'] {
+    padding-left: 12px;
+  }
+  .ds-btn[data-variant='filled'] {
+    background-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+  }
+  @media (hover: hover) {
+    .ds-btn[data-variant='filled']:hover:not(:disabled, [aria-disabled='true']) {
+      box-shadow: var(--md-sys-elevation-level1);
+    }
+  }
+  .ds-btn[data-variant='tonal'] {
+    background-color: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+  }
+  .ds-btn[data-variant='outlined'] {
+    box-shadow: inset 0 0 0 1px var(--md-sys-color-outline);
+  }
+  .ds-btn[data-variant='text'] {
+    padding: 0 12px;
+  }
+  .ds-btn[data-variant='text'][data-has-icon='true'] {
+    padding: 0 16px 0 12px;
+  }
+  .ds-btn[data-tone='error'][data-variant='filled'] {
+    background-color: var(--md-sys-color-error);
+    color: var(--md-sys-color-on-error);
+  }
+  .ds-btn[data-tone='error']:not([data-variant='filled']) {
+    color: var(--md-sys-color-error);
+  }
+  .ds-btn:disabled,
+  .ds-btn[aria-disabled='true'] {
+    background-color: transparent;
+    color: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+    box-shadow: none;
+  }
+  .ds-btn[data-variant='filled']:disabled,
+  .ds-btn[data-variant='tonal']:disabled,
+  .ds-btn[data-variant='filled'][aria-disabled='true'],
+  .ds-btn[data-variant='tonal'][aria-disabled='true'] {
+    background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
+  }
+  .ds-btn[data-variant='outlined']:disabled,
+  .ds-btn[data-variant='outlined'][aria-disabled='true'] {
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
+  }
+
+  /* ── Icon button ────────────────────────────────────────────────────────────────────────────────── */
+  .ds-icon-btn {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--ds-density-control);
+    height: var(--ds-density-control);
+    padding: 0;
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-full);
+    background-color: transparent;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .ds-icon-btn .ds-icon {
+    width: 24px;
+    height: 24px;
+  }
+  .ds-icon-btn[data-size='sm'] {
+    width: var(--ds-density-control-compact);
+    height: var(--ds-density-control-compact);
+  }
+  .ds-icon-btn[data-size='sm'] .ds-icon {
+    width: 20px;
+    height: 20px;
+  }
+  .ds-icon-btn[data-variant='filled'] {
+    background-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+  }
+  .ds-icon-btn[data-variant='tonal'] {
+    background-color: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+  }
+  .ds-icon-btn[data-variant='outlined'] {
+    box-shadow: inset 0 0 0 1px var(--md-sys-color-outline);
+  }
+  .ds-icon-btn[aria-pressed='true'][data-variant='standard'] {
+    color: var(--md-sys-color-primary);
+  }
+  .ds-icon-btn[aria-pressed='true'][data-variant='outlined'],
+  .ds-icon-btn[aria-pressed='true'][data-variant='tonal'] {
+    background-color: var(--md-sys-color-inverse-surface);
+    color: var(--md-sys-color-inverse-on-surface);
+    box-shadow: none;
+  }
+  .ds-icon-btn[data-tone='error'] {
+    color: var(--md-sys-color-error);
+  }
+  .ds-icon-btn[data-tone='error'][data-variant='filled'] {
+    background-color: var(--md-sys-color-error);
+    color: var(--md-sys-color-on-error);
+  }
+  .ds-icon-btn:disabled,
+  .ds-icon-btn[aria-disabled='true'] {
+    color: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+    background-color: transparent;
+    box-shadow: none;
+  }
+  .ds-icon-btn[data-variant='filled']:disabled,
+  .ds-icon-btn[data-variant='tonal']:disabled {
+    background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
+  }
+
+  /* ── Floating action button ─────────────────────────────────────────────────────────────────────── */
+  .ds-fab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-width: 56px;
+    height: 56px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-large);
+    background-color: var(--md-sys-color-primary-container);
+    color: var(--md-sys-color-on-primary-container);
+    box-shadow: var(--md-sys-elevation-level3);
+    font-family: inherit;
+    font-size: var(--md-sys-typescale-label-large-size);
+    line-height: var(--md-sys-typescale-label-large-line-height);
+    font-weight: var(--md-sys-typescale-label-large-weight);
+    letter-spacing: var(--md-sys-typescale-label-large-tracking);
+    white-space: nowrap;
+  }
+  .ds-fab .ds-icon {
+    width: 24px;
+    height: 24px;
+  }
+  .ds-fab[data-extended='true'] {
+    padding: 0 20px 0 16px;
+  }
+  .ds-fab[data-size='sm'] {
+    min-width: 40px;
+    height: 40px;
+    padding: 0 8px;
+    border-radius: var(--md-sys-shape-corner-medium);
+  }
+  .ds-fab[data-variant='primary'] {
+    background-color: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+  }
+  .ds-fab[data-variant='surface'] {
+    background-color: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-primary);
+  }
+}

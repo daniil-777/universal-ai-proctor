@@ -1,0 +1,225 @@
+/*
+ * Surfaces that float above the page: menus, list boxes, dialogs, the snackbar, tooltips.
+ * Skins only: the React half of each component owns behaviour, semantics and accessible names.
+ * Only tokens are used here: no literal colours, radii, durations or shadows.
+ */
+
+@layer components {
+  /* ── Menu and list box surfaces ─────────────────────────────────────────────────────────────────── */
+  .ds-menu {
+    position: fixed;
+    z-index: 60;
+    min-width: 112px;
+    max-width: min(360px, calc(100vw - 16px));
+    max-height: min(420px, calc(100dvh - 16px));
+    margin: 0;
+    padding: 8px 0;
+    overflow-y: auto;
+    border-radius: var(--md-sys-shape-corner-extra-small);
+    background-color: var(--md-sys-color-surface-container);
+    box-shadow: var(--md-sys-elevation-level2);
+    color: var(--md-sys-color-on-surface);
+    list-style: none;
+    outline: none;
+    animation: ds-menu-in var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard-decelerate);
+  }
+  @keyframes ds-menu-in {
+    from {
+      opacity: 0;
+      transform: translateY(-4px);
+    }
+  }
+  .ds-menu__item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: var(--ds-density-row-comfortable);
+    padding: 0 12px;
+    border: 0;
+    outline-offset: -2px;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: var(--md-sys-typescale-body-medium-size);
+    line-height: var(--md-sys-typescale-body-medium-line-height);
+    letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+    text-align: left;
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+  }
+  .ds-menu__item > .ds-icon {
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .ds-menu__item > .ds-menu__label {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ds-menu__item > .ds-menu__trailing {
+    margin-left: 12px;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-body-small-size);
+  }
+  .ds-menu__item[data-active='true'],
+  .ds-menu__item:focus-visible {
+    background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 10%, transparent);
+  }
+  .ds-menu__item[aria-selected='true'],
+  .ds-menu__item[aria-checked='true'] {
+    background-color: var(--md-sys-color-secondary-container);
+    color: var(--md-sys-color-on-secondary-container);
+  }
+  .ds-menu__item[aria-selected='true'][data-active='true'] {
+    background-color: color-mix(in srgb, var(--md-sys-color-on-secondary-container) 10%, var(--md-sys-color-secondary-container));
+  }
+  .ds-menu__item[aria-disabled='true'] {
+    color: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+    cursor: default;
+  }
+  .ds-menu__item[aria-disabled='true']::before {
+    opacity: 0;
+  }
+  .ds-menu__divider {
+    height: 1px;
+    margin: 8px 0;
+    border: 0;
+    background-color: var(--md-sys-color-outline-variant);
+  }
+  .ds-menu__heading {
+    padding: 8px 12px 4px;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-label-medium-size);
+    line-height: var(--md-sys-typescale-label-medium-line-height);
+    font-weight: var(--md-sys-typescale-label-medium-weight);
+    letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+  }
+
+  /* ── Dialog ─────────────────────────────────────────────────────────────────────────────────────── */
+  .ds-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background-color: var(--md-sys-color-scrim);
+    animation: ds-fade-in var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-linear);
+  }
+  .ds-dialog {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 280px;
+    max-width: 560px;
+    max-height: calc(100dvh - 48px);
+    border-radius: var(--md-sys-shape-corner-extra-large);
+    background-color: var(--md-sys-color-surface-container-high);
+    box-shadow: var(--md-sys-elevation-level3);
+    color: var(--md-sys-color-on-surface);
+    outline: none;
+    animation: ds-dialog-in var(--md-sys-motion-duration-medium2) var(--md-sys-motion-easing-emphasized-decelerate);
+  }
+  .ds-dialog__header {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px 24px 16px;
+  }
+  .ds-dialog__header > .ds-icon {
+    width: 24px;
+    height: 24px;
+    color: var(--md-sys-color-secondary);
+  }
+  .ds-dialog__title {
+    margin: 0;
+    font-size: var(--md-sys-typescale-headline-small-size);
+    line-height: var(--md-sys-typescale-headline-small-line-height);
+    font-weight: var(--md-sys-typescale-headline-small-weight);
+  }
+  .ds-dialog__body {
+    padding: 0 24px;
+    overflow-y: auto;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .ds-dialog__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 24px;
+  }
+  @keyframes ds-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes ds-dialog-in {
+    from {
+      opacity: 0;
+      transform: translateY(-24px) scale(0.98);
+    }
+  }
+
+  /* ── Snackbar ───────────────────────────────────────────────────────────────────────────────────── */
+  .ds-snackbar-host {
+    position: fixed;
+    bottom: 24px;
+    left: 24px;
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-width: min(560px, calc(100vw - 48px));
+    pointer-events: none;
+  }
+  .ds-snackbar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 288px;
+    min-height: 48px;
+    padding: 4px 8px 4px 16px;
+    border-radius: var(--md-sys-shape-corner-extra-small);
+    background-color: var(--md-sys-color-inverse-surface);
+    box-shadow: var(--md-sys-elevation-level3);
+    color: var(--md-sys-color-inverse-on-surface);
+    pointer-events: auto;
+    animation: ds-snackbar-in var(--md-sys-motion-duration-medium1) var(--md-sys-motion-easing-emphasized-decelerate);
+  }
+  .ds-snackbar__message {
+    flex: 1;
+    padding: 10px 0;
+  }
+  .ds-snackbar .ds-btn {
+    color: var(--md-sys-color-inverse-primary);
+  }
+  .ds-snackbar .ds-icon-btn {
+    color: var(--md-sys-color-inverse-on-surface);
+  }
+  @keyframes ds-snackbar-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  /* ── Tooltip ────────────────────────────────────────────────────────────────────────────────────── */
+  .ds-tooltip {
+    position: fixed;
+    z-index: 80;
+    max-width: 280px;
+    padding: 4px 8px;
+    border-radius: var(--md-sys-shape-corner-extra-small);
+    background-color: var(--md-sys-color-inverse-surface);
+    color: var(--md-sys-color-inverse-on-surface);
+    font-size: var(--md-sys-typescale-body-small-size);
+    line-height: var(--md-sys-typescale-body-small-line-height);
+    letter-spacing: var(--md-sys-typescale-body-small-tracking);
+    pointer-events: none;
+    animation: ds-fade-in var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-linear);
+  }
+}

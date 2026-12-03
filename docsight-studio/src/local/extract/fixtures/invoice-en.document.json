@@ -1,0 +1,1473 @@
+{
+ "schema_version": 1,
+ "doc_id": "11a2faa366ca76d0",
+ "source": {
+  "sha256": "11a2faa366ca76d075138520f0e1578f598224dc1c82345e8b782249451f103b",
+  "path": "invoice_en.pdf",
+  "media_type": "application/pdf",
+  "size": 5944,
+  "parent_sha256": null,
+  "duplicate_of": null,
+  "claimed_media_type": null
+ },
+ "doc_type": null,
+ "languages": [
+  "en"
+ ],
+ "pages": [
+  {
+   "index": 1,
+   "width_pt": 595.2760009765625,
+   "height_pt": 841.8900146484375,
+   "image": {
+    "sha256": "c4ad9149bdbac62c2f93c1515c094ce7d712acf934051884fafd60696d33f805",
+    "media_type": "image/png",
+    "size": 200952,
+    "name": "11a2faa366ca76d0-p0001.png"
+   },
+   "working_image": null,
+   "quality": {
+    "kind": "digital",
+    "dpi": 200,
+    "blur": 0.0,
+    "skew_deg": 0.0,
+    "rotation": 0,
+    "contrast": 0.8118,
+    "has_text_layer": true,
+    "text_layer_trusted": true,
+    "handwriting_ratio": 0.0,
+    "languages": [
+     "en"
+    ]
+   },
+   "virtual": false
+  }
+ ],
+ "elements": [
+  {
+   "id": "p0001-e001",
+   "page": 1,
+   "bbox": {
+    "x0": 0.094074,
+    "y0": 0.062045,
+    "x1": 0.328271,
+    "y1": 0.079278
+   },
+   "order": 0,
+   "text": "Melandro Supplies Ltd",
+   "confidence": null,
+   "source": "native",
+   "provenance": {
+    "engine": "pdf.pdfium",
+    "engine_version": "5.15.2+pdfium.159.0.8149.0@sourcebuild-toolchained",
+    "level": 0,
+    "stage_run_id": "sr_01a23c804bfd6f914b48890e6005e4be",
+    "model": null
+   },
+   "alternatives": [],
+   "kind": "text",
+   "role": "heading",
+   "level": 1,
+   "handwritten": false,
+   "tokens": [
+    {
+     "text": "Melandro",
+     "bbox": {
+      "x0": 0.094074,
+      "y0": 0.062045,
+      "x1": 0.191147,
+      "y1": 0.079278
+     },
+     "confidence": null
+    },
+    {
+     "text": "Supplies",
+     "bbox": {
+      "x0": 0.197218,
+      "y0": 0.062045,
+      "x1": 0.288241,
+      "y1": 0.079278
+     },
+     "confidence": null
+    },
+    {
+     "text": "Ltd",
+     "bbox": {
+      "x0": 0.294312,
+      "y0": 0.062045,
+      "x1": 0.328271,
+      "y1": 0.079278
+     },
+     "confidence": null
+    }
+   ]
+  },
+  {
+   "id": "p0001-e002",
+   "page": 1,
+   "bbox": {
+    "x0": 0.094074,
+    "y0": 0.084275,
+    "x1": 0.314812,
+    "y1": 0.145637
+   },
+   "order": 1,
+   "text": "Sample Road 54\nTestham TS9 9XX\nUnited Kingdom\nVAT number: GB996832062",
+   "confidence": null,
+   "source": "native",
+   "provenance": {
+    "engine": "pdf.pdfium",
+    "engine_version": "5.15.2+pdfium.159.0.8149.0@sourcebuild-toolchained",
+    "level": 0,
+    "stage_run_id": "sr_01a23c804bfd6f914b48890e6005e4be",
+    "model": null
+   },
+   "alternatives": [],
+   "kind": "text",
+   "role": "paragraph",
+   "level": null,
+   "handwritten": false,
+   "tokens": [
+    {
+     "text": "Sample",
+     "bbox": {
+      "x0": 0.094074,
+      "y0": 0.084275,
+      "x1": 0.151022,
+      "y1": 0.097531
+     },
+     "confidence": null
+    },
+    {
+     "text": "Road",
+     "bbox": {
+      "x0": 0.155692,
+      "y0": 0.084275,
+      "x1": 0.195842,
+      "y1": 0.097531
+     },
+     "confidence": null
+    },
+    {
+     "text": "54",
+     "bbox": {
+      "x0": 0.200512,
+      "y0": 0.084275,
+      "x1": 0.219192,
+      "y1": 0.097531
+     },
+     "confidence": null
+    },
+    {
+     "text": "Testham",
+     "bbox": {
+      "x0": 0.094074,
+      "y0": 0.10031,
+      "x1": 0.159422,
+      "y1": 0.113566
+     },
+     "confidence": null
+    },
+    {
+     "text": "TS9",
+     "bbox": {
+      "x0": 0.164092,
+      "y0": 0.10031,
+      "x1": 0.194901,
+      "y1": 0.113566
+     },
+     "confidence": null
+    },
+    {
+     "text": "9XX",
+     "bbox": {
+      "x0": 0.199571,
+      "y0": 0.10031,
+      "x1": 0.231321,
+      "y1": 0.113566
+     },
+     "confidence": null
+    },
+    {
+     "text": "United",
+     "bbox": {
+      "x0": 0.094074,
+      "y0": 0.116345,
+      "x1": 0.142623,
+      "y1": 0.129601
+     },
+     "confidence": null
+    },
+    {
+     "text": "Kingdom",
+     "bbox": {
+      "x0": 0.147293,
+      "y0": 0.116345,
+      "x1": 0.213582,
+      "y1": 0.129601
+     },
+     "confidence": null
+    },
+    {
+     "text": "VAT",
+     "bbox": {
+      "x0": 0.094074,
+      "y0": 0.132381,
+      "x1": 0.126748,
+      "y1": 0.145637
+     },
+     "confidence": null
+    },
+    {
+     "text": "number:",
+     "bbox": {
+      "x0": 0.131418,
+      "y0": 0.132381,
+      "x1": 0.193037,
+      "y1": 0.145637
+     },
+     "confidence": null
+    },
+    {
+     "text": "GB996832062",
+     "bbox": {
+      "x0": 0.206476,
+      "y0": 0.132381,
+      "x1": 0.314812,
+      "y1": 0.145637
+     },
+     "confidence": null
+    }
+   ]
+  },
+  {
+   "id": "p0001-e003",
+   "page": 1,
+   "bbox": {
+    "x0": 0.77857,
+    "y0": 0.059497,
+    "x1": 0.905926,
+    "y1": 0.08866
+   },
+   "order": 2,
+   "text": "Invoice",
+   "confidence": null,
+   "source": "native",
+   "provenance": {
+    "engine": "pdf.pdfium",
+    "engine_version": "5.15.2+pdfium.159.0.8149.0@sourcebuild-toolchained",
+    "level": 0,
+    "stage_run_id": "sr_01a23c804bfd6f914b48890e6005e4be",
+    "model": null
+   },
+   "alternatives": [],
+   "kind": "text",
+   "role": "title",
+   "level": null,
+   "handwritten": false,
+   "tokens": [
+    {
+     "text": "Invoice",
+     "bbox": {
+      "x0": 0.77857,
+      "y0": 0.059497,
+      "x1": 0.905926,
+      "y1": 0.08866
+     },
+     "confidence": null
+    }
+   ]
+  },
+  {
+   "id": "p0001-e004",
+   "page": 1,
+   "bbox": {
+    "x0": 0.094074,
+    "y0": 0.190414,
+    "x1": 0.133741,
+    "y1": 0.201681
+   },
+   "order": 3,
+   "text": "Bill to",
+   "confidence": null,
+   "source": "native",
+   "provenance": {
+    "engine": "pdf.pdfium",
+    "engine_version": "5.15.2+pdfium.159.0.8149.0@sourcebuild-toolchained",
+    "level": 0,
+    "stage_run_id": "sr_01a23c804bfd6f914b48890e6005e4be",
+    "model": null
+   },
+   "alternatives": [],
+   "kind": "text",
+   "role": "paragraph",
+   "level": null,
+   "handwritten": false,
+   "tokens": [
+    {
+     "text": "Bill",
+     "bbox": {
+      "x0": 0.094074,
+      "y0": 0.190414,
+      "x1": 0.116292,
+      "y1": 0.201681
+     },
+     "confidence": null
+    },
+    {
+     "text": "to",
+     "bbox": {
+      "x0": 0.120262,
+      "y0": 0.190414,
+      "x1": 0.133741,
+      "y1": 0.201681
+     },
+     "confidence": null
+    }
+   ]
+  },
+  {
+   "id": "p0001-e005",
+   "page": 1,
+   "bbox": {
+    "x0": 0.094074,
+    "y0": 0.206832,
+    "x1": 0.249985,
+    "y1": 0.268194
+   },
+   "order": 4,
+   "text": "Ivarest Logistics Ltd\nSample Road 33\nSampleford SF1 9ZZ\nUnited Kingdom",
+   "confidence": null,
+   "source": "native",
+   "provenance": {
+    "engine": "pdf.pdfium",
+    "engine_version": "5.15.2+pdfium.159.0.8149.0@sourcebuild-toolchained",
+    "level": 0,
+    "stage_run_id": "sr_01a23c804bfd6f914b48890e6005e4be",
+    "model": null
+   },
+   "alternatives": [],
+   "kind": "text",
+   "role": "paragraph",
+   "level": null,
+   "handwritten": false,
+   "tokens": [
+    {
+     "text": "Ivarest",
+     "bbox": {
+      "x0": 0.094074,
+      "y0": 0.206832,
+      "x1": 0.144488,
+      "y1": 0.220088
+     },
+     "confidence": null
+    },
+    {
+     "text": "Logistics",
+     "bbox": {
+      "x0": 0.149158,
+      "y0": 0.206832,
+      "x1": 0.214506,
+      "y1": 0.220088
+     },
+     "confidence": null
+    },
+    {
+     "text": "Ltd",
+     "bbox": {
+      "x0": 0.219176,
+      "y0": 0.206832,
+      "x1": 0.242526,
+      "y1": 0.220088
+     },
+     "confidence": null
+    },
+    {
+     "text": "Sample",
+     "bbox": {
+      "x0": 0.094074,
+      "y0": 0.222868,
+      "x1": 0.151022,
+      "y1": 0.236123
+     },
+     "confidence": null
+    },
+    {
+     "text": "Road",
+     "bbox": {
+      "x0": 0.155692,
+      "y0": 0.222868,
+      "x1": 0.195842,
+      "y1": 0.236123
+     },
+     "confidence": null
+    },
+    {
+     "text": "33",
+     "bbox": {
+      "x0": 0.200512,
+      "y0": 0.222868,
+      "x1": 0.219192,
+      "y1": 0.236123
+     },
+     "confidence": null
+    },
+    {
+     "text": "Sampleford",
+     "bbox": {
+      "x0": 0.094074,
+      "y0": 0.238903,
+      "x1": 0.179967,
+      "y1": 0.252159
+     },
+     "confidence": null
+    },
+    {
+     "text": "SF1",
+     "bbox": {
+      "x0": 0.184637,
+      "y0": 0.238903,
+      "x1": 0.215446,
+      "y1": 0.252159
+     },
+     "confidence": null
+    },
+    {
+     "text": "9ZZ",
+     "bbox": {
+      "x0": 0.220116,
+      "y0": 0.238903,
+      "x1": 0.249985,
+      "y1": 0.252159
+     },
+     "confidence": null
+    },
+    {
+     "text": "United",
+     "bbox": {
+      "x0": 0.094074,
+      "y0": 0.254938,
+      "x1": 0.142623,
+      "y1": 0.268194
+     },
+     "confidence": null
+    },
+    {
+     "text": "Kingdom",
+     "bbox": {
+      "x0": 0.147293,
+      "y0": 0.254938,
+      "x1": 0.213582,
+      "y1": 0.268194
+     },
+     "confidence": null
+    }
+   ]
+  },
+  {
+   "id": "p0001-e006",
+   "page": 1,
+   "bbox": {
+    "x0": 0.571164,
+    "y0": 0.192579,
+    "x1": 0.905926,
+    "y1": 0.261067
+   },
+   "order": 5,
+   "text": "Invoice number F2026-7887\nInvoice date 21 June 2026\nDue date 5 July 2026\nCurrency GBP",
+   "confidence": null,
+   "source": "native",
+   "provenance": {
+    "engine": "pdf.pdfium",
+    "engine_version": "5.15.2+pdfium.159.0.8149.0@sourcebuild-toolchained",
+    "level": 0,
+    "stage_run_id": "sr_01a23c804bfd6f914b48890e6005e4be",
+    "model": null
+   },
+   "alternatives": [],
+   "kind": "text",
+   "role": "paragraph",
+   "level": null,
+   "handwritten": false,
+   "tokens": [
+    {
+     "text": "Invoice",
+     "bbox": {
+      "x0": 0.571164,
+      "y0": 0.192579,
+      "x1": 0.624383,
+      "y1": 0.205834
+     },
+     "confidence": null
+    },
+    {
+     "text": "number",
+     "bbox": {
+      "x0": 0.629053,
+      "y0": 0.192579,
+      "x1": 0.686236,
+      "y1": 0.205834
+     },
+     "confidence": null
+    },
+    {
+     "text": "F2026-7887",
+     "bbox": {
+      "x0": 0.815346,
+      "y0": 0.192579,
+      "x1": 0.905926,
+      "y1": 0.205834
+     },
+     "confidence": null
+    },
+    {
+     "text": "Invoice",
+     "bbox": {
+      "x0": 0.571164,
+      "y0": 0.21099,
+      "x1": 0.624383,
+      "y1": 0.224245
+     },
+     "confidence": null
+    },
+    {
+     "text": "date",
+     "bbox": {
+      "x0": 0.629053,
+      "y0": 0.21099,
+      "x1": 0.661743,
+      "y1": 0.224245
+     },
+     "confidence": null
+    },
+    {
+     "text": "21",
+     "bbox": {
+      "x0": 0.804124,
+      "y0": 0.21099,
+      "x1": 0.822805,
+      "y1": 0.224245
+     },
+     "confidence": null
+    },
+    {
+     "text": "June",
+     "bbox": {
+      "x0": 0.827475,
+      "y0": 0.21099,
+      "x1": 0.863895,
+      "y1": 0.224245
+     },
+     "confidence": null
+    },
+    {
+     "text": "2026",
+     "bbox": {
+      "x0": 0.868565,
+      "y0": 0.21099,
+      "x1": 0.905926,
+      "y1": 0.224245
+     },
+     "confidence": null
+    },
+    {
+     "text": "Due",
+     "bbox": {
+      "x0": 0.571164,
+      "y0": 0.229401,
+      "x1": 0.601973,
+      "y1": 0.242656
+     },
+     "confidence": null
+    },
+    {
+     "text": "date",
+     "bbox": {
+      "x0": 0.606643,
+      "y0": 0.229401,
+      "x1": 0.639334,
+      "y1": 0.242656
+     },
+     "confidence": null
+    },
+    {
+     "text": "5",
+     "bbox": {
+      "x0": 0.820016,
+      "y0": 0.229401,
+      "x1": 0.829356,
+      "y1": 0.242656
+     },
+     "confidence": null
+    },
+    {
+     "text": "July",
+     "bbox": {
+      "x0": 0.834027,
+      "y0": 0.229401,
+      "x1": 0.863895,
+      "y1": 0.242656
+     },
+     "confidence": null
+    },
+    {
+     "text": "2026",
+     "bbox": {
+      "x0": 0.868565,
+      "y0": 0.229401,
+      "x1": 0.905926,
+      "y1": 0.242656
+     },
+     "confidence": null
+    },
+    {
+     "text": "Currency",
+     "bbox": {
+      "x0": 0.571164,
+      "y0": 0.247811,
+      "x1": 0.6393,
+      "y1": 0.261067
+     },
+     "confidence": null
+    },
+    {
+     "text": "GBP",
+     "bbox": {
+      "x0": 0.870447,
+      "y0": 0.247811,
+      "x1": 0.905926,
+      "y1": 0.261067
+     },
+     "confidence": null
+    }
+   ]
+  },
+  {
+   "id": "p0001-e007",
+   "page": 1,
+   "bbox": {
+    "x0": 0.094074,
+    "y0": 0.320707,
+    "x1": 0.905926,
+    "y1": 0.411693
+   },
+   "order": 6,
+   "text": "No. Description Quantity Unit price Amount\n1 Shipping and handling 9 820.82 7,387.38\n2 Maintenance contract 17 586.19 9,965.23\n3 Network switch, 24 ports 1 689.55 689.55",
+   "confidence": null,
+   "source": "native",
+   "provenance": {
+    "engine": "table.lines",
+    "engine_version": "0.11.11+pdfminer.20260107",
+    "level": 0,
+    "stage_run_id": "sr_01a23c804c5b5b8a0508d4a764a32ab3",
+    "model": null
+   },
+   "alternatives": [],
+   "kind": "table",
+   "n_rows": 4,
+   "n_cols": 5,
+   "cells": [
+    {
+     "row": 0,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "No.",
+     "header": true,
+     "bbox": {
+      "x0": 0.094074,
+      "y0": 0.320707,
+      "x1": 0.14153,
+      "y1": 0.343453
+     },
+     "confidence": null
+    },
+    {
+     "row": 0,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Description",
+     "header": true,
+     "bbox": {
+      "x0": 0.14153,
+      "y0": 0.320707,
+      "x1": 0.443932,
+      "y1": 0.343453
+     },
+     "confidence": null
+    },
+    {
+     "row": 0,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Quantity",
+     "header": true,
+     "bbox": {
+      "x0": 0.443932,
+      "y0": 0.320707,
+      "x1": 0.658932,
+      "y1": 0.343453
+     },
+     "confidence": null
+    },
+    {
+     "row": 0,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Unit price",
+     "header": true,
+     "bbox": {
+      "x0": 0.658932,
+      "y0": 0.320707,
+      "x1": 0.800677,
+      "y1": 0.343453
+     },
+     "confidence": null
+    },
+    {
+     "row": 0,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Amount",
+     "header": true,
+     "bbox": {
+      "x0": 0.800677,
+      "y0": 0.320707,
+      "x1": 0.905926,
+      "y1": 0.343453
+     },
+     "confidence": null
+    },
+    {
+     "row": 1,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "1",
+     "header": false,
+     "bbox": {
+      "x0": 0.094074,
+      "y0": 0.343453,
+      "x1": 0.14153,
+      "y1": 0.3662
+     },
+     "confidence": null
+    },
+    {
+     "row": 1,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Shipping and handling",
+     "header": false,
+     "bbox": {
+      "x0": 0.14153,
+      "y0": 0.343453,
+      "x1": 0.443932,
+      "y1": 0.3662
+     },
+     "confidence": null
+    },
+    {
+     "row": 1,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "9",
+     "header": false,
+     "bbox": {
+      "x0": 0.443932,
+      "y0": 0.343453,
+      "x1": 0.658932,
+      "y1": 0.3662
+     },
+     "confidence": null
+    },
+    {
+     "row": 1,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "820.82",
+     "header": false,
+     "bbox": {
+      "x0": 0.658932,
+      "y0": 0.343453,
+      "x1": 0.800677,
+      "y1": 0.3662
+     },
+     "confidence": null
+    },
+    {
+     "row": 1,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "7,387.38",
+     "header": false,
+     "bbox": {
+      "x0": 0.800677,
+      "y0": 0.343453,
+      "x1": 0.905926,
+      "y1": 0.3662
+     },
+     "confidence": null
+    },
+    {
+     "row": 2,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "2",
+     "header": false,
+     "bbox": {
+      "x0": 0.094074,
+      "y0": 0.3662,
+      "x1": 0.14153,
+      "y1": 0.388946
+     },
+     "confidence": null
+    },
+    {
+     "row": 2,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Maintenance contract",
+     "header": false,
+     "bbox": {
+      "x0": 0.14153,
+      "y0": 0.3662,
+      "x1": 0.443932,
+      "y1": 0.388946
+     },
+     "confidence": null
+    },
+    {
+     "row": 2,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "17",
+     "header": false,
+     "bbox": {
+      "x0": 0.443932,
+      "y0": 0.3662,
+      "x1": 0.658932,
+      "y1": 0.388946
+     },
+     "confidence": null
+    },
+    {
+     "row": 2,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "586.19",
+     "header": false,
+     "bbox": {
+      "x0": 0.658932,
+      "y0": 0.3662,
+      "x1": 0.800677,
+      "y1": 0.388946
+     },
+     "confidence": null
+    },
+    {
+     "row": 2,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "9,965.23",
+     "header": false,
+     "bbox": {
+      "x0": 0.800677,
+      "y0": 0.3662,
+      "x1": 0.905926,
+      "y1": 0.388946
+     },
+     "confidence": null
+    },
+    {
+     "row": 3,
+     "col": 0,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "3",
+     "header": false,
+     "bbox": {
+      "x0": 0.094074,
+      "y0": 0.388946,
+      "x1": 0.14153,
+      "y1": 0.411693
+     },
+     "confidence": null
+    },
+    {
+     "row": 3,
+     "col": 1,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "Network switch, 24 ports",
+     "header": false,
+     "bbox": {
+      "x0": 0.14153,
+      "y0": 0.388946,
+      "x1": 0.443932,
+      "y1": 0.411693
+     },
+     "confidence": null
+    },
+    {
+     "row": 3,
+     "col": 2,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "1",
+     "header": false,
+     "bbox": {
+      "x0": 0.443932,
+      "y0": 0.388946,
+      "x1": 0.658932,
+      "y1": 0.411693
+     },
+     "confidence": null
+    },
+    {
+     "row": 3,
+     "col": 3,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "689.55",
+     "header": false,
+     "bbox": {
+      "x0": 0.658932,
+      "y0": 0.388946,
+      "x1": 0.800677,
+      "y1": 0.411693
+     },
+     "confidence": null
+    },
+    {
+     "row": 3,
+     "col": 4,
+     "row_span": 1,
+     "col_span": 1,
+     "text": "689.55",
+     "header": false,
+     "bbox": {
+      "x0": 0.800677,
+      "y0": 0.388946,
+      "x1": 0.905926,
+      "y1": 0.411693
+     },
+     "confidence": null
+    }
+   ],
+   "continued_from": null
+  },
+  {
+   "id": "p0001-e008",
+   "page": 1,
+   "bbox": {
+    "x0": 0.571164,
+    "y0": 0.426101,
+    "x1": 0.905926,
+    "y1": 0.457768
+   },
+   "order": 7,
+   "text": "Net amount 18,042.16\nVAT 20% 3,608.43",
+   "confidence": null,
+   "source": "native",
+   "provenance": {
+    "engine": "pdf.pdfium",
+    "engine_version": "5.15.2+pdfium.159.0.8149.0@sourcebuild-toolchained",
+    "level": 0,
+    "stage_run_id": "sr_01a23c804bfd6f914b48890e6005e4be",
+    "model": null
+   },
+   "alternatives": [],
+   "kind": "text",
+   "role": "paragraph",
+   "level": null,
+   "handwritten": false,
+   "tokens": [
+    {
+     "text": "Net",
+     "bbox": {
+      "x0": 0.571164,
+      "y0": 0.426101,
+      "x1": 0.597303,
+      "y1": 0.439357
+     },
+     "confidence": null
+    },
+    {
+     "text": "amount",
+     "bbox": {
+      "x0": 0.601973,
+      "y0": 0.426101,
+      "x1": 0.657997,
+      "y1": 0.439357
+     },
+     "confidence": null
+    },
+    {
+     "text": "18,042.16",
+     "bbox": {
+      "x0": 0.831204,
+      "y0": 0.426101,
+      "x1": 0.905926,
+      "y1": 0.439357
+     },
+     "confidence": null
+    },
+    {
+     "text": "VAT",
+     "bbox": {
+      "x0": 0.571164,
+      "y0": 0.444512,
+      "x1": 0.603838,
+      "y1": 0.457768
+     },
+     "confidence": null
+    },
+    {
+     "text": "20%",
+     "bbox": {
+      "x0": 0.608508,
+      "y0": 0.444512,
+      "x1": 0.642122,
+      "y1": 0.457768
+     },
+     "confidence": null
+    },
+    {
+     "text": "3,608.43",
+     "bbox": {
+      "x0": 0.840545,
+      "y0": 0.444512,
+      "x1": 0.905926,
+      "y1": 0.457768
+     },
+     "confidence": null
+    }
+   ]
+  },
+  {
+   "id": "p0001-e009",
+   "page": 1,
+   "bbox": {
+    "x0": 0.571164,
+    "y0": 0.468862,
+    "x1": 0.905926,
+    "y1": 0.482118
+   },
+   "order": 8,
+   "text": "Total due 21,650.59",
+   "confidence": null,
+   "source": "native",
+   "provenance": {
+    "engine": "pdf.pdfium",
+    "engine_version": "5.15.2+pdfium.159.0.8149.0@sourcebuild-toolchained",
+    "level": 0,
+    "stage_run_id": "sr_01a23c804bfd6f914b48890e6005e4be",
+    "model": null
+   },
+   "alternatives": [],
+   "kind": "text",
+   "role": "paragraph",
+   "level": null,
+   "handwritten": false,
+   "tokens": [
+    {
+     "text": "Total",
+     "bbox": {
+      "x0": 0.571164,
+      "y0": 0.468862,
+      "x1": 0.611296,
+      "y1": 0.482118
+     },
+     "confidence": null
+    },
+    {
+     "text": "due",
+     "bbox": {
+      "x0": 0.615966,
+      "y0": 0.468862,
+      "x1": 0.645835,
+      "y1": 0.482118
+     },
+     "confidence": null
+    },
+    {
+     "text": "21,650.59",
+     "bbox": {
+      "x0": 0.831204,
+      "y0": 0.468862,
+      "x1": 0.905926,
+      "y1": 0.482118
+     },
+     "confidence": null
+    }
+   ]
+  },
+  {
+   "id": "p0001-e010",
+   "page": 1,
+   "bbox": {
+    "x0": 0.094074,
+    "y0": 0.508653,
+    "x1": 0.451706,
+    "y1": 0.521909
+   },
+   "order": 9,
+   "text": "Please pay within 14 days to the account below.",
+   "confidence": null,
+   "source": "native",
+   "provenance": {
+    "engine": "pdf.pdfium",
+    "engine_version": "5.15.2+pdfium.159.0.8149.0@sourcebuild-toolchained",
+    "level": 0,
+    "stage_run_id": "sr_01a23c804bfd6f914b48890e6005e4be",
+    "model": null
+   },
+   "alternatives": [],
+   "kind": "text",
+   "role": "paragraph",
+   "level": null,
+   "handwritten": false,
+   "tokens": [
+    {
+     "text": "Please",
+     "bbox": {
+      "x0": 0.094074,
+      "y0": 0.508653,
+      "x1": 0.145428,
+      "y1": 0.521909
+     },
+     "confidence": null
+    },
+    {
+     "text": "pay",
+     "bbox": {
+      "x0": 0.150098,
+      "y0": 0.508653,
+      "x1": 0.177178,
+      "y1": 0.521909
+     },
+     "confidence": null
+    },
+    {
+     "text": "within",
+     "bbox": {
+      "x0": 0.181848,
+      "y0": 0.508653,
+      "x1": 0.224786,
+      "y1": 0.521909
+     },
+     "confidence": null
+    },
+    {
+     "text": "14",
+     "bbox": {
+      "x0": 0.229457,
+      "y0": 0.508653,
+      "x1": 0.248137,
+      "y1": 0.521909
+     },
+     "confidence": null
+    },
+    {
+     "text": "days",
+     "bbox": {
+      "x0": 0.252807,
+      "y0": 0.508653,
+      "x1": 0.288286,
+      "y1": 0.521909
+     },
+     "confidence": null
+    },
+    {
+     "text": "to",
+     "bbox": {
+      "x0": 0.292957,
+      "y0": 0.508653,
+      "x1": 0.306967,
+      "y1": 0.521909
+     },
+     "confidence": null
+    },
+    {
+     "text": "the",
+     "bbox": {
+      "x0": 0.311637,
+      "y0": 0.508653,
+      "x1": 0.334987,
+      "y1": 0.521909
+     },
+     "confidence": null
+    },
+    {
+     "text": "account",
+     "bbox": {
+      "x0": 0.339658,
+      "y0": 0.508653,
+      "x1": 0.398487,
+      "y1": 0.521909
+     },
+     "confidence": null
+    },
+    {
+     "text": "below.",
+     "bbox": {
+      "x0": 0.403157,
+      "y0": 0.508653,
+      "x1": 0.451706,
+      "y1": 0.521909
+     },
+     "confidence": null
+    }
+   ]
+  },
+  {
+   "id": "p0001-e011",
+   "page": 1,
+   "bbox": {
+    "x0": 0.094074,
+    "y0": 0.531815,
+    "x1": 0.395094,
+    "y1": 0.545071
+   },
+   "order": 10,
+   "text": "IBAN: GB31 ZZDS 4551 8176 2489 77",
+   "confidence": null,
+   "source": "native",
+   "provenance": {
+    "engine": "pdf.pdfium",
+    "engine_version": "5.15.2+pdfium.159.0.8149.0@sourcebuild-toolchained",
+    "level": 0,
+    "stage_run_id": "sr_01a23c804bfd6f914b48890e6005e4be",
+    "model": null
+   },
+   "alternatives": [],
+   "kind": "text",
+   "role": "paragraph",
+   "level": null,
+   "handwritten": false,
+   "tokens": [
+    {
+     "text": "IBAN:",
+     "bbox": {
+      "x0": 0.094074,
+      "y0": 0.531815,
+      "x1": 0.140725,
+      "y1": 0.545071
+     },
+     "confidence": null
+    },
+    {
+     "text": "GB31",
+     "bbox": {
+      "x0": 0.154164,
+      "y0": 0.531815,
+      "x1": 0.197119,
+      "y1": 0.545071
+     },
+     "confidence": null
+    },
+    {
+     "text": "ZZDS",
+     "bbox": {
+      "x0": 0.201789,
+      "y0": 0.531815,
+      "x1": 0.245651,
+      "y1": 0.545071
+     },
+     "confidence": null
+    },
+    {
+     "text": "4551",
+     "bbox": {
+      "x0": 0.250321,
+      "y0": 0.531815,
+      "x1": 0.287682,
+      "y1": 0.545071
+     },
+     "confidence": null
+    },
+    {
+     "text": "8176",
+     "bbox": {
+      "x0": 0.292352,
+      "y0": 0.531815,
+      "x1": 0.329713,
+      "y1": 0.545071
+     },
+     "confidence": null
+    },
+    {
+     "text": "2489",
+     "bbox": {
+      "x0": 0.334383,
+      "y0": 0.531815,
+      "x1": 0.371743,
+      "y1": 0.545071
+     },
+     "confidence": null
+    },
+    {
+     "text": "77",
+     "bbox": {
+      "x0": 0.376414,
+      "y0": 0.531815,
+      "x1": 0.395094,
+      "y1": 0.545071
+     },
+     "confidence": null
+    }
+   ]
+  },
+  {
+   "id": "p0001-e012",
+   "page": 1,
+   "bbox": {
+    "x0": 0.094074,
+    "y0": 0.941106,
+    "x1": 0.360736,
+    "y1": 0.952373
+   },
+   "order": 11,
+   "text": "Melandro Supplies Ltd, Testham TS9 9XX",
+   "confidence": null,
+   "source": "native",
+   "provenance": {
+    "engine": "pdf.pdfium",
+    "engine_version": "5.15.2+pdfium.159.0.8149.0@sourcebuild-toolchained",
+    "level": 0,
+    "stage_run_id": "sr_01a23c804bfd6f914b48890e6005e4be",
+    "model": null
+   },
+   "alternatives": [],
+   "kind": "text",
+   "role": "footer",
+   "level": null,
+   "handwritten": false,
+   "tokens": [
+    {
+     "text": "Melandro",
+     "bbox": {
+      "x0": 0.094074,
+      "y0": 0.941106,
+      "x1": 0.153589,
+      "y1": 0.952373
+     },
+     "confidence": null
+    },
+    {
+     "text": "Supplies",
+     "bbox": {
+      "x0": 0.157559,
+      "y0": 0.941106,
+      "x1": 0.212319,
+      "y1": 0.952373
+     },
+     "confidence": null
+    },
+    {
+     "text": "Ltd,",
+     "bbox": {
+      "x0": 0.216289,
+      "y0": 0.941106,
+      "x1": 0.240106,
+      "y1": 0.952373
+     },
+     "confidence": null
+    },
+    {
+     "text": "Testham",
+     "bbox": {
+      "x0": 0.244076,
+      "y0": 0.941106,
+      "x1": 0.299621,
+      "y1": 0.952373
+     },
+     "confidence": null
+    },
+    {
+     "text": "TS9",
+     "bbox": {
+      "x0": 0.303591,
+      "y0": 0.941106,
+      "x1": 0.329779,
+      "y1": 0.952373
+     },
+     "confidence": null
+    },
+    {
+     "text": "9XX",
+     "bbox": {
+      "x0": 0.333748,
+      "y0": 0.941106,
+      "x1": 0.360736,
+      "y1": 0.952373
+     },
+     "confidence": null
+    }
+   ]
+  },
+  {
+   "id": "p0001-e013",
+   "page": 1,
+   "bbox": {
+    "x0": 0.860676,
+    "y0": 0.941106,
+    "x1": 0.905926,
+    "y1": 0.952373
+   },
+   "order": 12,
+   "text": "Page 1",
+   "confidence": null,
+   "source": "native",
+   "provenance": {
+    "engine": "pdf.pdfium",
+    "engine_version": "5.15.2+pdfium.159.0.8149.0@sourcebuild-toolchained",
+    "level": 0,
+    "stage_run_id": "sr_01a23c804bfd6f914b48890e6005e4be",
+    "model": null
+   },
+   "alternatives": [],
+   "kind": "text",
+   "role": "page_number",
+   "level": null,
+   "handwritten": false,
+   "tokens": [
+    {
+     "text": "Page",
+     "bbox": {
+      "x0": 0.860676,
+      "y0": 0.941106,
+      "x1": 0.894017,
+      "y1": 0.952373
+     },
+     "confidence": null
+    },
+    {
+     "text": "1",
+     "bbox": {
+      "x0": 0.897987,
+      "y0": 0.941106,
+      "x1": 0.905926,
+      "y1": 0.952373
+     },
+     "confidence": null
+    }
+   ]
+  }
+ ],
+ "relations": []
+}

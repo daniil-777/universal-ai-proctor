@@ -1,0 +1,224 @@
+/*
+ * Outlined text field, text area and select.
+ * Skins only: the React half of each component owns behaviour, semantics and accessible names.
+ * Only tokens are used here: no literal colours, radii, durations or shadows.
+ */
+
+@layer components {
+  /* ── Text field, text area, select: outlined, 56 px ─────────────────────────────────────────────── */
+  .ds-field {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+  }
+  .ds-field__box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: var(--ds-density-field);
+    padding: 0 16px;
+    border-radius: var(--md-sys-shape-corner-extra-small);
+    color: var(--md-sys-color-on-surface);
+    cursor: text;
+  }
+  .ds-field[data-size='sm'] .ds-field__box {
+    min-height: var(--ds-density-control);
+    padding: 0 12px;
+    gap: 8px;
+  }
+  .ds-field__box > .ds-icon {
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .ds-field__input {
+    flex: 1;
+    min-width: 0;
+    height: 100%;
+    min-height: 24px;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    caret-color: var(--md-sys-color-primary);
+    font-family: inherit;
+    font-size: var(--md-sys-typescale-body-large-size);
+    line-height: var(--md-sys-typescale-body-large-line-height);
+    letter-spacing: var(--md-sys-typescale-body-large-tracking);
+    text-align: left;
+  }
+  .ds-field[data-size='sm'] .ds-field__input {
+    font-size: var(--md-sys-typescale-body-medium-size);
+    line-height: var(--md-sys-typescale-body-medium-line-height);
+  }
+  .ds-field[data-mono='true'] .ds-field__input {
+    font-family: var(--md-ref-typeface-mono);
+    font-size: var(--md-sys-typescale-body-medium-size);
+  }
+  .ds-field__input::placeholder {
+    color: var(--md-sys-color-on-surface-variant);
+    opacity: 0;
+    transition: opacity var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+  }
+  :is(.ds-field__box[data-float='true'], .ds-field__box:has(.ds-field__input:focus), .ds-field__box:has(.ds-field__input:not(:placeholder-shown))) .ds-field__input::placeholder,
+  .ds-field[data-size='sm'] .ds-field__input::placeholder {
+    opacity: 1;
+  }
+  textarea.ds-field__input {
+    align-self: stretch;
+    height: auto;
+    padding: 16px 0;
+    resize: vertical;
+  }
+  .ds-field__label {
+    position: absolute;
+    top: 28px;
+    left: 16px;
+    max-width: calc(100% - 32px);
+    overflow: hidden;
+    transform: translateY(-50%);
+    transform-origin: left center;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-body-large-size);
+    line-height: var(--md-sys-typescale-body-large-line-height);
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    pointer-events: none;
+    transition:
+      top var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+      font-size var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard),
+      color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+  }
+  .ds-field__box[data-leading='true'] .ds-field__label {
+    left: 48px;
+    max-width: calc(100% - 64px);
+  }
+  :is(.ds-field__box[data-float='true'], .ds-field__box:has(.ds-field__input:focus), .ds-field__box:has(.ds-field__input:not(:placeholder-shown))) .ds-field__label {
+    top: 0;
+    left: 16px;
+    font-size: var(--md-sys-typescale-body-small-size);
+    line-height: var(--md-sys-typescale-body-small-line-height);
+  }
+  /* The notched outline: a fieldset whose legend opens a gap for the floated label. */
+  .ds-field__outline {
+    position: absolute;
+    inset: -5px 0 0;
+    margin: 0;
+    padding: 0 12px;
+    border: 1px solid var(--md-sys-color-outline);
+    border-radius: inherit;
+    pointer-events: none;
+    min-width: 0;
+    text-align: left;
+    transition: border-color var(--md-sys-motion-duration-short3) var(--md-sys-motion-easing-standard);
+  }
+  .ds-field__outline legend {
+    display: block;
+    float: unset;
+    width: auto;
+    max-width: 0.01px;
+    height: 11px;
+    padding: 0;
+    overflow: hidden;
+    visibility: hidden;
+    font-size: var(--md-sys-typescale-body-small-size);
+    white-space: nowrap;
+  }
+  .ds-field__outline legend > span {
+    display: inline-block;
+    padding: 0 4px;
+  }
+  :is(.ds-field__box[data-float='true'], .ds-field__box:has(.ds-field__input:focus), .ds-field__box:has(.ds-field__input:not(:placeholder-shown))) .ds-field__outline legend {
+    max-width: 100%;
+  }
+  .ds-field__box[data-nolabel='true'] .ds-field__outline {
+    inset: 0;
+  }
+  .ds-field__box[data-nolabel='true'] .ds-field__outline legend {
+    display: none;
+  }
+  @media (hover: hover) {
+    .ds-field__box:hover .ds-field__outline {
+      border-color: var(--md-sys-color-on-surface);
+    }
+  }
+  .ds-field__box:focus-within .ds-field__outline,
+  .ds-field__box[data-open='true'] .ds-field__outline {
+    border-width: 2px;
+    border-color: var(--md-sys-color-primary);
+    padding: 0 11px;
+  }
+  .ds-field__box:focus-within .ds-field__label,
+  .ds-field__box[data-open='true'] .ds-field__label {
+    color: var(--md-sys-color-primary);
+  }
+  .ds-field[data-invalid='true'] .ds-field__outline {
+    border-color: var(--md-sys-color-error);
+  }
+  .ds-field[data-invalid='true'] .ds-field__label {
+    color: var(--md-sys-color-error);
+  }
+  .ds-field[data-invalid='true'] .ds-field__input {
+    caret-color: var(--md-sys-color-error);
+  }
+  .ds-field[data-disabled='true'] .ds-field__box {
+    color: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+    cursor: default;
+  }
+  .ds-field[data-disabled='true'] .ds-field__outline {
+    border-color: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
+  }
+  .ds-field[data-disabled='true'] .ds-field__label {
+    color: color-mix(in srgb, var(--md-sys-color-on-surface) 38%, transparent);
+  }
+  .ds-field__support {
+    display: flex;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 0 16px;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-body-small-size);
+    line-height: var(--md-sys-typescale-body-small-line-height);
+    letter-spacing: var(--md-sys-typescale-body-small-tracking);
+  }
+  .ds-field__support .ds-icon {
+    width: 16px;
+    height: 16px;
+  }
+  .ds-field[data-invalid='true'] .ds-field__support {
+    color: var(--md-sys-color-error);
+  }
+  .ds-select__trigger {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-width: 0;
+    align-self: stretch;
+    padding: 0;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: var(--md-sys-typescale-body-large-size);
+    line-height: var(--md-sys-typescale-body-large-line-height);
+    text-align: left;
+    cursor: pointer;
+  }
+  .ds-field[data-size='sm'] .ds-select__trigger {
+    font-size: var(--md-sys-typescale-body-medium-size);
+  }
+  .ds-select__value {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .ds-select__caret {
+    transition: transform var(--md-sys-motion-duration-short4) var(--md-sys-motion-easing-standard);
+  }
+  .ds-field__box[data-open='true'] .ds-select__caret {
+    transform: rotate(180deg);
+  }
+}

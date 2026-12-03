@@ -1,0 +1,232 @@
+/*
+ * docsight Studio design tokens: Material Design 3, Google Workspace flavour.
+ *
+ * The single source of truth for colour, type, shape, elevation, state and motion. Every colour is written
+ * once as light-dark(<light>, <dark>); the active scheme comes from `color-scheme`, which follows the system
+ * setting unless an element carries data-theme="light" or data-theme="dark" (see base.css). Because the
+ * tokens are plain custom properties, a data-theme attribute on any subtree re-themes just that subtree.
+ *
+ * scripts/contrast.mjs parses this file and checks every text/background pair listed in DESIGN.md.
+ * theme.css maps these tokens into Tailwind's theme, so utilities such as bg-primary resolve to them.
+ */
+
+:root {
+  /* ── Colour roles: seed Google blue ─────────────────────────────────────────────────────────────── */
+  --md-sys-color-primary: light-dark(#0b57d0, #a8c7fa);
+  --md-sys-color-on-primary: light-dark(#ffffff, #062e6f);
+  --md-sys-color-primary-container: light-dark(#d3e3fd, #0842a0);
+  --md-sys-color-on-primary-container: light-dark(#041e49, #d3e3fd);
+
+  --md-sys-color-secondary: light-dark(#00639b, #7fcfff);
+  --md-sys-color-on-secondary: light-dark(#ffffff, #003355);
+  --md-sys-color-secondary-container: light-dark(#c2e7ff, #004a77);
+  --md-sys-color-on-secondary-container: light-dark(#001d35, #c2e7ff);
+
+  --md-sys-color-tertiary: light-dark(#146c2e, #6dd58c);
+  --md-sys-color-on-tertiary: light-dark(#ffffff, #0a3818);
+  --md-sys-color-tertiary-container: light-dark(#c4eed0, #0f5223);
+  --md-sys-color-on-tertiary-container: light-dark(#072711, #c4eed0);
+
+  --md-sys-color-error: light-dark(#b3261e, #f2b8b5);
+  --md-sys-color-on-error: light-dark(#ffffff, #601410);
+  --md-sys-color-error-container: light-dark(#f9dedc, #8c1d18);
+  --md-sys-color-on-error-container: light-dark(#410e0b, #f9dedc);
+
+  /* The page is tinted; content sits on `surface` as a rounded sheet. */
+  --md-sys-color-background: light-dark(#f0f4f9, #1e1f20);
+  --md-sys-color-surface: light-dark(#ffffff, #131314);
+  --md-sys-color-surface-container-lowest: light-dark(#ffffff, #0e0e0e);
+  --md-sys-color-surface-container-low: light-dark(#f8fafd, #1b1b1b);
+  --md-sys-color-surface-container: light-dark(#f0f4f9, #1e1f20);
+  --md-sys-color-surface-container-high: light-dark(#e9eef6, #282a2c);
+  --md-sys-color-surface-container-highest: light-dark(#dde3ea, #333537);
+  --md-sys-color-on-surface: light-dark(#1f1f1f, #e3e3e3);
+  --md-sys-color-on-surface-variant: light-dark(#444746, #c4c7c5);
+  --md-sys-color-outline: light-dark(#747775, #8e918f);
+  --md-sys-color-outline-variant: light-dark(#c4c7c5, #444746);
+
+  --md-sys-color-inverse-surface: light-dark(#303030, #e3e3e3);
+  --md-sys-color-inverse-on-surface: light-dark(#f2f2f2, #303030);
+  --md-sys-color-inverse-primary: light-dark(#a8c7fa, #0b57d0);
+  --md-sys-color-scrim: light-dark(rgb(0 0 0 / 0.32), rgb(0 0 0 / 0.6));
+
+  /* ── Semantic roles (not in the M3 baseline): success, warning, info ─────────────────────────────── */
+  --md-sys-color-success: light-dark(#146c2e, #6dd58c);
+  --md-sys-color-on-success: light-dark(#ffffff, #0a3818);
+  --md-sys-color-success-container: light-dark(#c4eed0, #0f5223);
+  --md-sys-color-on-success-container: light-dark(#072711, #c4eed0);
+
+  --md-sys-color-warning: light-dark(#8f4f00, #ffbb29);
+  --md-sys-color-on-warning: light-dark(#ffffff, #422c00);
+  --md-sys-color-warning-container: light-dark(#ffdf99, #5c3d00);
+  --md-sys-color-on-warning-container: light-dark(#3b2600, #ffdf99);
+
+  --md-sys-color-info: light-dark(#00639b, #7fcfff);
+  --md-sys-color-on-info: light-dark(#ffffff, #003355);
+  --md-sys-color-info-container: light-dark(#c2e7ff, #004a77);
+  --md-sys-color-on-info-container: light-dark(#001d35, #c2e7ff);
+
+  /* ── Overlay palette for the page viewer ─────────────────────────────────────────────────────────────
+   * Drawn on top of page images, which are paper-white in both themes, so these do not change with the
+   * scheme. Every one has a legend entry; none carries meaning by colour alone. */
+  --ds-overlay-title: #0b57d0;
+  --ds-overlay-paragraph: #5f6368;
+  --ds-overlay-list: #00838f;
+  --ds-overlay-table: #188038;
+  --ds-overlay-figure: #8430ce;
+  --ds-overlay-caption: #795548;
+  --ds-overlay-furniture: #9aa0a6;
+  --ds-overlay-key-value: #c2185b;
+  --ds-overlay-formula: #3949ab;
+  --ds-overlay-checkbox: #827717;
+  --ds-overlay-word: #1a73e8;
+  --ds-overlay-order: #3c4043;
+  --ds-overlay-evidence: #f9ab00;
+  --ds-overlay-evidence-outline: #b06000;
+  --ds-overlay-selected: #0b57d0;
+  --ds-overlay-heat-low: #d93025;
+  --ds-overlay-heat-mid: #f9ab00;
+  --ds-overlay-heat-high: #188038;
+  /* Text and halos on top of an overlay colour. */
+  --ds-overlay-contrast: #ffffff;
+  /* Text on the paper itself, for legends drawn on a page-white swatch. */
+  --ds-overlay-ink: #1f1f1f;
+
+  /* ── Typography ───────────────────────────────────────────────────────────────────────────────────── */
+  --md-ref-typeface-plain: 'Roboto Flex Variable', 'Roboto Flex', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --md-ref-typeface-mono: 'Roboto Mono Variable', 'Roboto Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --md-ref-typeface-weight-regular: 400;
+  --md-ref-typeface-weight-medium: 500;
+
+  /* Type scale: size, line height, weight, tracking. Body is 14/20, labels are 12/16 medium. */
+  --md-sys-typescale-display-large-size: 3.5625rem;
+  --md-sys-typescale-display-large-line-height: 4rem;
+  --md-sys-typescale-display-large-weight: 400;
+  --md-sys-typescale-display-large-tracking: -0.25px;
+  --md-sys-typescale-display-medium-size: 2.8125rem;
+  --md-sys-typescale-display-medium-line-height: 3.25rem;
+  --md-sys-typescale-display-medium-weight: 400;
+  --md-sys-typescale-display-medium-tracking: 0px;
+  --md-sys-typescale-display-small-size: 2.25rem;
+  --md-sys-typescale-display-small-line-height: 2.75rem;
+  --md-sys-typescale-display-small-weight: 400;
+  --md-sys-typescale-display-small-tracking: 0px;
+  --md-sys-typescale-headline-large-size: 2rem;
+  --md-sys-typescale-headline-large-line-height: 2.5rem;
+  --md-sys-typescale-headline-large-weight: 400;
+  --md-sys-typescale-headline-large-tracking: 0px;
+  --md-sys-typescale-headline-medium-size: 1.75rem;
+  --md-sys-typescale-headline-medium-line-height: 2.25rem;
+  --md-sys-typescale-headline-medium-weight: 400;
+  --md-sys-typescale-headline-medium-tracking: 0px;
+  --md-sys-typescale-headline-small-size: 1.5rem;
+  --md-sys-typescale-headline-small-line-height: 2rem;
+  --md-sys-typescale-headline-small-weight: 400;
+  --md-sys-typescale-headline-small-tracking: 0px;
+  --md-sys-typescale-title-large-size: 1.375rem;
+  --md-sys-typescale-title-large-line-height: 1.75rem;
+  --md-sys-typescale-title-large-weight: 400;
+  --md-sys-typescale-title-large-tracking: 0px;
+  --md-sys-typescale-title-medium-size: 1rem;
+  --md-sys-typescale-title-medium-line-height: 1.5rem;
+  --md-sys-typescale-title-medium-weight: 500;
+  --md-sys-typescale-title-medium-tracking: 0.1px;
+  --md-sys-typescale-title-small-size: 0.875rem;
+  --md-sys-typescale-title-small-line-height: 1.25rem;
+  --md-sys-typescale-title-small-weight: 500;
+  --md-sys-typescale-title-small-tracking: 0.1px;
+  --md-sys-typescale-body-large-size: 1rem;
+  --md-sys-typescale-body-large-line-height: 1.5rem;
+  --md-sys-typescale-body-large-weight: 400;
+  --md-sys-typescale-body-large-tracking: 0.15px;
+  --md-sys-typescale-body-medium-size: 0.875rem;
+  --md-sys-typescale-body-medium-line-height: 1.25rem;
+  --md-sys-typescale-body-medium-weight: 400;
+  --md-sys-typescale-body-medium-tracking: 0.2px;
+  --md-sys-typescale-body-small-size: 0.75rem;
+  --md-sys-typescale-body-small-line-height: 1rem;
+  --md-sys-typescale-body-small-weight: 400;
+  --md-sys-typescale-body-small-tracking: 0.3px;
+  --md-sys-typescale-label-large-size: 0.875rem;
+  --md-sys-typescale-label-large-line-height: 1.25rem;
+  --md-sys-typescale-label-large-weight: 500;
+  --md-sys-typescale-label-large-tracking: 0.1px;
+  --md-sys-typescale-label-medium-size: 0.75rem;
+  --md-sys-typescale-label-medium-line-height: 1rem;
+  --md-sys-typescale-label-medium-weight: 500;
+  --md-sys-typescale-label-medium-tracking: 0.3px;
+  --md-sys-typescale-label-small-size: 0.6875rem;
+  --md-sys-typescale-label-small-line-height: 1rem;
+  --md-sys-typescale-label-small-weight: 500;
+  --md-sys-typescale-label-small-tracking: 0.4px;
+  /* Dense table text, 13/20. Not in the M3 scale; used only inside grids, lists and trees. */
+  --ds-typescale-dense-size: 0.8125rem;
+  --ds-typescale-dense-line-height: 1.25rem;
+  --ds-typescale-dense-weight: 400;
+  --ds-typescale-dense-tracking: 0.2px;
+  /* Code, ids, hashes and JSON, 12/18 in Roboto Mono. */
+  --ds-typescale-code-size: 0.75rem;
+  --ds-typescale-code-line-height: 1.125rem;
+  --ds-typescale-code-weight: 400;
+  --ds-typescale-code-tracking: 0px;
+
+  /* ── Shape ────────────────────────────────────────────────────────────────────────────────────────── */
+  --md-sys-shape-corner-extra-small: 4px;
+  --md-sys-shape-corner-small: 8px;
+  --md-sys-shape-corner-medium: 12px;
+  --md-sys-shape-corner-large: 16px;
+  --md-sys-shape-corner-extra-large: 28px;
+  --md-sys-shape-corner-full: 9999px;
+
+  /* ── Elevation: levels 0 to 3 ─────────────────────────────────────────────────────────────────────── */
+  --md-sys-elevation-level0: 0 0 0 0 transparent;
+  --md-sys-elevation-level1:
+    0 1px 2px 0 light-dark(rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.5)),
+    0 1px 3px 1px light-dark(rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.3));
+  --md-sys-elevation-level2:
+    0 1px 2px 0 light-dark(rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.5)),
+    0 2px 6px 2px light-dark(rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.3));
+  --md-sys-elevation-level3:
+    0 1px 3px 0 light-dark(rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.5)),
+    0 4px 8px 3px light-dark(rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.3));
+
+  /* ── State layers ─────────────────────────────────────────────────────────────────────────────────── */
+  --md-sys-state-hover-state-layer-opacity: 0.08;
+  --md-sys-state-focus-state-layer-opacity: 0.1;
+  --md-sys-state-pressed-state-layer-opacity: 0.1;
+  --md-sys-state-dragged-state-layer-opacity: 0.16;
+  --md-sys-state-disabled-content-opacity: 0.38;
+  --md-sys-state-disabled-container-opacity: 0.12;
+  --ds-focus-ring-width: 2px;
+  --ds-focus-ring-offset: 2px;
+
+  /* ── Motion ───────────────────────────────────────────────────────────────────────────────────────── */
+  --md-sys-motion-duration-short1: 50ms;
+  --md-sys-motion-duration-short2: 100ms;
+  --md-sys-motion-duration-short3: 150ms;
+  --md-sys-motion-duration-short4: 200ms;
+  --md-sys-motion-duration-medium1: 250ms;
+  --md-sys-motion-duration-medium2: 300ms;
+  --md-sys-motion-duration-medium4: 400ms;
+  --md-sys-motion-duration-long2: 500ms;
+  --md-sys-motion-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-easing-standard-decelerate: cubic-bezier(0, 0, 0, 1);
+  --md-sys-motion-easing-standard-accelerate: cubic-bezier(0.3, 0, 1, 1);
+  --md-sys-motion-easing-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-easing-emphasized-decelerate: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --md-sys-motion-easing-emphasized-accelerate: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --md-sys-motion-easing-linear: cubic-bezier(0, 0, 1, 1);
+
+  /* ── Density ──────────────────────────────────────────────────────────────────────────────────────── */
+  --ds-density-row: 36px;
+  --ds-density-row-comfortable: 40px;
+  --ds-density-field: 56px;
+  --ds-density-control: 40px;
+  --ds-density-control-compact: 32px;
+
+  /* ── Layout ───────────────────────────────────────────────────────────────────────────────────────── */
+  --ds-layout-app-bar: 64px;
+  --ds-layout-rail: 80px;
+  --ds-layout-bottom-bar: 64px;
+  --ds-layout-gutter: 16px;
+}

@@ -1,0 +1,97 @@
+[
+ {
+  "texts": [
+   "Please pay the amount of the invoice within 30 days to the account below. Thank you for your order."
+  ],
+  "expected": [
+   "en"
+  ]
+ },
+ {
+  "texts": [
+   "Bitte überweisen Sie den Betrag auf das folgende Konto. Wir danken für Ihren Auftrag und werden die Lieferung nach Zahlungseingang ausführen."
+  ],
+  "expected": [
+   "de"
+  ]
+ },
+ {
+  "texts": [
+   "Merci de régler par virement sur le compte suivant. Nous vous remercions pour votre commande et vous prions de bien vouloir payer dans les délais."
+  ],
+  "expected": [
+   "fr"
+  ]
+ },
+ {
+  "texts": [
+   "Pagamento con bonifico bancario entro 30 giorni. Vi ringraziamo per l'ordine e siete pregati di pagare nel termine della fattura."
+  ],
+  "expected": [
+   "it"
+  ]
+ },
+ {
+  "texts": [
+   "Invoice",
+   "Rechnung",
+   "Facture"
+  ],
+  "expected": []
+ },
+ {
+  "texts": [
+   "la la la la la le le le"
+  ],
+  "expected": []
+ },
+ {
+  "texts": [
+   "Das ist die Rechnung für den Monat März und die Lieferung der Ware an Sie.",
+   "The invoice is for the month of March and the delivery of the goods to you, and we thank you."
+  ],
+  "expected": [
+   "en",
+   "de"
+  ]
+ },
+ {
+  "texts": [
+   "DIE RECHNUNG IST MIT DER LIEFERUNG UND DEM AUFTRAG FÄLLIG",
+   "Straße der Einheit"
+  ],
+  "expected": [
+   "de"
+  ]
+ },
+ {
+  "texts": [
+   "é è e è il che non sono per con",
+   "the"
+  ],
+  "expected": [
+   "it"
+  ]
+ },
+ {
+  "texts": [],
+  "expected": []
+ },
+ {
+  "texts": [
+   "12 34 56 789",
+   "IBAN CH93 0076 2011 6238 5295 7"
+  ],
+  "expected": []
+ },
+ {
+  "texts": [
+   "We are not sure that this is the one; it is for you and your team from our side.",
+   "Le client et la société sont dans une situation que nous ne pouvons pas accepter pour votre dossier."
+  ],
+  "expected": [
+   "en",
+   "fr"
+  ]
+ }
+]

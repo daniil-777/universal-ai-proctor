@@ -1,0 +1,577 @@
+[
+ {
+  "validator": "eu",
+  "input": "AT U13585627",
+  "valid": "ATU13585627"
+ },
+ {
+  "validator": "eu",
+  "input": "AT U13585628",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "ATU13585626",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "ATU13585627",
+  "valid": "ATU13585627"
+ },
+ {
+  "validator": "eu",
+  "input": "BE(0)403019261",
+  "valid": "BE0403019261"
+ },
+ {
+  "validator": "eu",
+  "input": "BE(0)403019262",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "BE 428759497",
+  "valid": "BE0428759497"
+ },
+ {
+  "validator": "eu",
+  "input": "BE 428759498",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "BE403019261",
+  "valid": "BE0403019261"
+ },
+ {
+  "validator": "eu",
+  "input": "BE403019262",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "BE431150351",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "BE431150352",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "DE136695978",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "DE136695979",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "DE 136,695 976",
+  "valid": "DE136695976"
+ },
+ {
+  "validator": "eu",
+  "input": "DE 136,695 977",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "DE136695976",
+  "valid": "DE136695976"
+ },
+ {
+  "validator": "eu",
+  "input": "DE136695977",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "DK 13585627",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "DK 13585628",
+  "valid": "DK13585628"
+ },
+ {
+  "validator": "eu",
+  "input": "DK 13585628",
+  "valid": "DK13585628"
+ },
+ {
+  "validator": "eu",
+  "input": "DK 13585629",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "EL 094259216 ",
+  "valid": "EL094259216"
+ },
+ {
+  "validator": "eu",
+  "input": "EL 094259217 ",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "EL 123456781",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "EL 123456782",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "GR 23456783",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "GR 23456784",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "ES54362315K",
+  "valid": "ES54362315K"
+ },
+ {
+  "validator": "eu",
+  "input": "ES54362316K",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "ESB64717838",
+  "valid": "ESB64717838"
+ },
+ {
+  "validator": "eu",
+  "input": "ESB64717839",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "ESB64717839",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "ESB64717830",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "ES B-58378431",
+  "valid": "ESB58378431"
+ },
+ {
+  "validator": "eu",
+  "input": "ES B-58378432",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "ESM-1234567-L",
+  "valid": "ESM1234567L"
+ },
+ {
+  "validator": "eu",
+  "input": "ESM-1234568-L",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "ESX-5253868-R",
+  "valid": "ESX5253868R"
+ },
+ {
+  "validator": "eu",
+  "input": "ESX-5253869-R",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "FI 20774740",
+  "valid": "FI20774740"
+ },
+ {
+  "validator": "eu",
+  "input": "FI 20774741",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "FI 20774741",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "FI 20774742",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "FR23334175221",
+  "valid": "FR23334175221"
+ },
+ {
+  "validator": "eu",
+  "input": "FR23334175222",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "FR4Z123456782",
+  "valid": "FR4Z123456782"
+ },
+ {
+  "validator": "eu",
+  "input": "FR4Z123456783",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "FR84 323 140 391",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "FR84 323 140 392",
+  "valid": "FR84323140392"
+ },
+ {
+  "validator": "eu",
+  "input": "Fr 40 303 265 045",
+  "valid": "FR40303265045"
+ },
+ {
+  "validator": "eu",
+  "input": "Fr 40 303 265 046",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "FRIO334175221",
+  "error": "InvalidFormat"
+ },
+ {
+  "validator": "eu",
+  "input": "FRIO334175222",
+  "error": "InvalidFormat"
+ },
+ {
+  "validator": "eu",
+  "input": "FRK7399859412",
+  "valid": "FRK7399859412"
+ },
+ {
+  "validator": "eu",
+  "input": "FRK7399859413",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "IE6433435E",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "IE6433436E",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "IE8?79739J",
+  "error": "InvalidFormat"
+ },
+ {
+  "validator": "eu",
+  "input": "IE8?79730J",
+  "error": "InvalidFormat"
+ },
+ {
+  "validator": "eu",
+  "input": "IE8D79739I",
+  "valid": "IE8D79739I"
+ },
+ {
+  "validator": "eu",
+  "input": "IE8D79730I",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "IE 6433435F",
+  "valid": "IE6433435F"
+ },
+ {
+  "validator": "eu",
+  "input": "IE 6433436F",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "IE 6433435OA",
+  "valid": "IE6433435OA"
+ },
+ {
+  "validator": "eu",
+  "input": "IE 6433436OA",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "IT00743110158",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "IT00743110159",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "IT 00743110157",
+  "valid": "IT00743110157"
+ },
+ {
+  "validator": "eu",
+  "input": "IT 00743110158",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "LU150 274 43",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "LU150 274 44",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "LU 150 274 42",
+  "valid": "LU15027442"
+ },
+ {
+  "validator": "eu",
+  "input": "LU 150 274 43",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "NL004495445B01",
+  "valid": "NL004495445B01"
+ },
+ {
+  "validator": "eu",
+  "input": "NL004495445B02",
+  "valid": "NL004495445B02"
+ },
+ {
+  "validator": "eu",
+  "input": "NL123456789B90",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "NL123456789B91",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "NL002455799B11",
+  "valid": "NL002455799B11"
+ },
+ {
+  "validator": "eu",
+  "input": "NL002455799B12",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "NL4495445B01",
+  "valid": "NL004495445B01"
+ },
+ {
+  "validator": "eu",
+  "input": "NL4495445B02",
+  "valid": "NL004495445B02"
+ },
+ {
+  "validator": "eu",
+  "input": "PL 8567346215",
+  "valid": "PL8567346215"
+ },
+ {
+  "validator": "eu",
+  "input": "PL 8567346216",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "PL 8567346216",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "PL 8567346217",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "PT 501 964 842",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "PT 501 964 843",
+  "valid": "PT501964843"
+ },
+ {
+  "validator": "eu",
+  "input": "PT 501 964 843",
+  "valid": "PT501964843"
+ },
+ {
+  "validator": "eu",
+  "input": "PT 501 964 844",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "SE123456789101",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "SE123456789102",
+  "error": "InvalidFormat"
+ },
+ {
+  "validator": "eu",
+  "input": "SE 123456789701",
+  "valid": "SE123456789701"
+ },
+ {
+  "validator": "eu",
+  "input": "SE 123456789702",
+  "error": "InvalidFormat"
+ },
+ {
+  "validator": "gb",
+  "input": "802311781",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "gb",
+  "input": "802311782",
+  "valid": "802311782"
+ },
+ {
+  "validator": "gb",
+  "input": "980780684",
+  "valid": "980780684"
+ },
+ {
+  "validator": "gb",
+  "input": "980780685",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "gb",
+  "input": "GB 980 7806 84",
+  "valid": "980780684"
+ },
+ {
+  "validator": "gb",
+  "input": "GB 980 7806 85",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "ch_uid",
+  "input": "100.155.212",
+  "valid": "CHE100155212"
+ },
+ {
+  "validator": "ch_uid",
+  "input": "100.155.213",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "ch_uid",
+  "input": "CHE-100.155.212",
+  "valid": "CHE100155212"
+ },
+ {
+  "validator": "ch_uid",
+  "input": "CHE-100.155.213",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "ch_uid",
+  "input": "CHE-100.155.213",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "ch_uid",
+  "input": "CHE-100.155.214",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "ch_uid",
+  "input": "CHE100155212",
+  "valid": "CHE100155212"
+ },
+ {
+  "validator": "ch_uid",
+  "input": "CHE100155213",
+  "error": "InvalidChecksum"
+ },
+ {
+  "validator": "eu",
+  "input": "US123456789",
+  "error": "InvalidComponent"
+ },
+ {
+  "validator": "eu",
+  "input": "XI980780684",
+  "valid": "XI980780684"
+ },
+ {
+  "validator": "eu",
+  "input": "XX123",
+  "error": "InvalidComponent"
+ },
+ {
+  "validator": "eu",
+  "input": "",
+  "error": "InvalidComponent"
+ },
+ {
+  "validator": "eu",
+  "input": "DE",
+  "error": "InvalidFormat"
+ },
+ {
+  "validator": "eu",
+  "input": "EL094259216",
+  "valid": "EL094259216"
+ },
+ {
+  "validator": "eu",
+  "input": "GR094259216",
+  "valid": "GR094259216"
+ }
+]

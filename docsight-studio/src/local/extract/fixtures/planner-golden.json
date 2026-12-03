@@ -1,0 +1,2119 @@
+[
+ {
+  "ask": "invoice number and total",
+  "expected": {
+   "intent": "invoice number and total",
+   "task": "extract",
+   "doc_types": [
+    "finance.invoice"
+   ],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "invoice_number",
+     "description": "The invoice number as printed",
+     "type": "string",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "total_amount",
+     "description": "The total including VAT",
+     "type": "number",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": true
+ },
+ {
+  "ask": "invoice number, date and total; flag totals that do not add up",
+  "expected": {
+   "intent": "invoice number, date and total; flag totals that do not add up",
+   "task": "extract",
+   "doc_types": [
+    "finance.invoice"
+   ],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "invoice_number",
+     "description": "The invoice number as printed",
+     "type": "string",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "invoice_date",
+     "description": "The date the invoice was issued",
+     "type": "date",
+     "unit": null,
+     "required": true,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "total_amount",
+     "description": "The total including VAT",
+     "type": "number",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [
+    "finance.invoice_arithmetic"
+   ],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": true
+ },
+ {
+  "ask": "invoice number, date, supplier, IBAN, VAT and total; flag totals that do not add up",
+  "expected": {
+   "intent": "invoice number, date, supplier, IBAN, VAT and total; flag totals that do not add up",
+   "task": "extract",
+   "doc_types": [
+    "finance.invoice"
+   ],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "invoice_number",
+     "description": "The invoice number as printed",
+     "type": "string",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "invoice_date",
+     "description": "The date the invoice was issued",
+     "type": "date",
+     "unit": null,
+     "required": true,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "supplier_name",
+     "description": "The name of the supplier who issues the invoice",
+     "type": "string",
+     "unit": null,
+     "required": true,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "vat_amount",
+     "description": "The VAT amount",
+     "type": "number",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "total_amount",
+     "description": "The total including VAT",
+     "type": "number",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "iban",
+     "description": "The IBAN to pay to, without spaces",
+     "type": "string",
+     "unit": null,
+     "required": false,
+     "critical": true,
+     "hints": [],
+     "checks": [
+      "finance.iban_mod97"
+     ]
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [
+    "finance.invoice_arithmetic"
+   ],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": true
+ },
+ {
+  "ask": "Extract invoice number, date, supplier, VAT number, net, VAT and total from every invoice. Flag totals that do not add up.",
+  "expected": {
+   "intent": "Extract invoice number, date, supplier, VAT number, net, VAT and total from every invoice. Flag totals that do not add up.",
+   "task": "extract",
+   "doc_types": [
+    "finance.invoice"
+   ],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "invoice_number",
+     "description": "The invoice number as printed",
+     "type": "string",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "invoice_date",
+     "description": "The date the invoice was issued",
+     "type": "date",
+     "unit": null,
+     "required": true,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "supplier_name",
+     "description": "The name of the supplier who issues the invoice",
+     "type": "string",
+     "unit": null,
+     "required": true,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "supplier_vat_id",
+     "description": "The supplier's VAT number, without spaces",
+     "type": "string",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": [
+      "finance.vat_id"
+     ]
+    },
+    {
+     "name": "net_amount",
+     "description": "The total before VAT",
+     "type": "number",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "vat_amount",
+     "description": "The VAT amount",
+     "type": "number",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "total_amount",
+     "description": "The total including VAT",
+     "type": "number",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [
+    "finance.invoice_arithmetic"
+   ],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": true
+ },
+ {
+  "ask": "list sheet number, title and scale",
+  "expected": {
+   "intent": "list sheet number, title and scale",
+   "task": "extract",
+   "doc_types": [],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "sheet_number",
+     "description": "sheet number",
+     "type": "string",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "title",
+     "description": "title",
+     "type": "string",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "scale",
+     "description": "scale",
+     "type": "string",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [
+    "No installed pack knows these fields, so they are read from labels as written. Default: keep them as plain text."
+   ],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": true
+ },
+ {
+  "ask": "convert to markdown",
+  "expected": {
+   "intent": "convert to markdown",
+   "task": "convert",
+   "doc_types": [],
+   "group_by": "document",
+   "fields": [],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": false
+ },
+ {
+  "ask": "Convert everything to Markdown and keep the tables.",
+  "expected": {
+   "intent": "Convert everything to Markdown and keep the tables.",
+   "task": "convert",
+   "doc_types": [],
+   "group_by": "document",
+   "fields": [],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": false
+ },
+ {
+  "ask": "What is the IBAN?",
+  "expected": {
+   "intent": "What is the IBAN?",
+   "task": "answer",
+   "doc_types": [],
+   "group_by": "document",
+   "fields": [],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": false
+ },
+ {
+  "ask": "name, address and phone number",
+  "expected": {
+   "intent": "name, address and phone number",
+   "task": "convert",
+   "doc_types": [],
+   "group_by": "document",
+   "fields": [],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": false
+ },
+ {
+  "ask": "Extrahiere Rechnungsnummer, Datum und Gesamtbetrag aus jeder Rechnung",
+  "expected": {
+   "intent": "Extrahiere Rechnungsnummer, Datum und Gesamtbetrag aus jeder Rechnung",
+   "task": "extract",
+   "doc_types": [
+    "finance.invoice"
+   ],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "invoice_number",
+     "description": "The invoice number as printed",
+     "type": "string",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "invoice_date",
+     "description": "The date the invoice was issued",
+     "type": "date",
+     "unit": null,
+     "required": true,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "total_amount",
+     "description": "The total including VAT",
+     "type": "number",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": true
+ },
+ {
+  "ask": "Rechnungsnummer, Rechnungsdatum, Fälligkeit, Lieferant, USt-IdNr., MwSt-Satz und Brutto aus allen Rechnungen; prüfe, ob die Summen aufgehen",
+  "expected": {
+   "intent": "Rechnungsnummer, Rechnungsdatum, Fälligkeit, Lieferant, USt-IdNr., MwSt-Satz und Brutto aus allen Rechnungen; prüfe, ob die Summen aufgehen",
+   "task": "extract",
+   "doc_types": [
+    "finance.invoice"
+   ],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "invoice_number",
+     "description": "The invoice number as printed",
+     "type": "string",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "invoice_date",
+     "description": "The date the invoice was issued",
+     "type": "date",
+     "unit": null,
+     "required": true,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "due_date",
+     "description": "The date the payment is due",
+     "type": "date",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "supplier_name",
+     "description": "The name of the supplier who issues the invoice",
+     "type": "string",
+     "unit": null,
+     "required": true,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "supplier_vat_id",
+     "description": "The supplier's VAT number, without spaces",
+     "type": "string",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": [
+      "finance.vat_id"
+     ]
+    },
+    {
+     "name": "vat_rate",
+     "description": "The VAT rate in per cent, when one rate applies",
+     "type": "number",
+     "unit": "%",
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "total_amount",
+     "description": "The total including VAT",
+     "type": "number",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [
+    "finance.invoice_arithmetic"
+   ],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": true
+ },
+ {
+  "ask": "Extraire le numéro de facture et le montant total de chaque facture",
+  "expected": {
+   "intent": "Extraire le numéro de facture et le montant total de chaque facture",
+   "task": "extract",
+   "doc_types": [
+    "finance.invoice"
+   ],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "invoice_number",
+     "description": "The invoice number as printed",
+     "type": "string",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "total_amount",
+     "description": "The total including VAT",
+     "type": "number",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": true
+ },
+ {
+  "ask": "Pour chaque facture : numéro de TVA, montant HT, TVA, TTC et échéance. Vérifie que les montants s'additionnent",
+  "expected": {
+   "intent": "Pour chaque facture : numéro de TVA, montant HT, TVA, TTC et échéance. Vérifie que les montants s'additionnent",
+   "task": "extract",
+   "doc_types": [
+    "finance.invoice"
+   ],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "due_date",
+     "description": "The date the payment is due",
+     "type": "date",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "supplier_vat_id",
+     "description": "The supplier's VAT number, without spaces",
+     "type": "string",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": [
+      "finance.vat_id"
+     ]
+    },
+    {
+     "name": "net_amount",
+     "description": "The total before VAT",
+     "type": "number",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "vat_amount",
+     "description": "The VAT amount",
+     "type": "number",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "total_amount",
+     "description": "The total including VAT",
+     "type": "number",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [
+    "finance.invoice_arithmetic"
+   ],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": true
+ },
+ {
+  "ask": "Estrai numero fattura e totale da ogni fattura",
+  "expected": {
+   "intent": "Estrai numero fattura e totale da ogni fattura",
+   "task": "extract",
+   "doc_types": [
+    "finance.invoice"
+   ],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "invoice_number",
+     "description": "The invoice number as printed",
+     "type": "string",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "total_amount",
+     "description": "The total including VAT",
+     "type": "number",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": true
+ },
+ {
+  "ask": "Per ogni fattura: data fattura, fornitore, partita IVA, imponibile, IVA, totale e scadenza; controlla che i totali tornano",
+  "expected": {
+   "intent": "Per ogni fattura: data fattura, fornitore, partita IVA, imponibile, IVA, totale e scadenza; controlla che i totali tornano",
+   "task": "extract",
+   "doc_types": [
+    "finance.invoice"
+   ],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "invoice_date",
+     "description": "The date the invoice was issued",
+     "type": "date",
+     "unit": null,
+     "required": true,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "due_date",
+     "description": "The date the payment is due",
+     "type": "date",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "supplier_name",
+     "description": "The name of the supplier who issues the invoice",
+     "type": "string",
+     "unit": null,
+     "required": true,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "supplier_vat_id",
+     "description": "The supplier's VAT number, without spaces",
+     "type": "string",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": [
+      "finance.vat_id"
+     ]
+    },
+    {
+     "name": "net_amount",
+     "description": "The total before VAT",
+     "type": "number",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "vat_amount",
+     "description": "The VAT amount",
+     "type": "number",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "total_amount",
+     "description": "The total including VAT",
+     "type": "number",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [
+    "finance.invoice_arithmetic"
+   ],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": true
+ },
+ {
+  "ask": "From every receipt give me the date, the total and the currency",
+  "expected": {
+   "intent": "From every receipt give me the date, the total and the currency",
+   "task": "extract",
+   "doc_types": [
+    "finance.receipt"
+   ],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "invoice_date",
+     "description": "The date the invoice was issued",
+     "type": "date",
+     "unit": null,
+     "required": true,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "currency",
+     "description": "The ISO 4217 code of the invoice currency",
+     "type": "string",
+     "unit": null,
+     "required": true,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "total_amount",
+     "description": "The total including VAT",
+     "type": "number",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": true
+ },
+ {
+  "ask": "Quittung: Datum, Währung und Gesamtbetrag",
+  "expected": {
+   "intent": "Quittung: Datum, Währung und Gesamtbetrag",
+   "task": "extract",
+   "doc_types": [
+    "finance.receipt"
+   ],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "invoice_date",
+     "description": "The date the invoice was issued",
+     "type": "date",
+     "unit": null,
+     "required": true,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "currency",
+     "description": "The ISO 4217 code of the invoice currency",
+     "type": "string",
+     "unit": null,
+     "required": true,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "total_amount",
+     "description": "The total including VAT",
+     "type": "number",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": true
+ },
+ {
+  "ask": "Extract the opening balance, closing balance and transactions from each bank statement and reconcile them",
+  "expected": {
+   "intent": "Extract the opening balance, closing balance and transactions from each bank statement and reconcile them",
+   "task": "extract",
+   "doc_types": [
+    "finance.bank_statement"
+   ],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "opening_balance",
+     "description": "The balance at the start of the period",
+     "type": "number",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "closing_balance",
+     "description": "The balance at the end of the period",
+     "type": "number",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "transactions",
+     "description": "The bookings; carried-forward lines are not bookings",
+     "type": "list",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [
+    "finance.statement_reconciles"
+   ],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": true
+ },
+ {
+  "ask": "Aus jedem Kontoauszug: Kontoinhaber, IBAN, Anfangssaldo, Endsaldo und Buchungen",
+  "expected": {
+   "intent": "Aus jedem Kontoauszug: Kontoinhaber, IBAN, Anfangssaldo, Endsaldo und Buchungen",
+   "task": "extract",
+   "doc_types": [
+    "finance.bank_statement"
+   ],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "account_holder",
+     "description": "The name of the account holder",
+     "type": "string",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "iban",
+     "description": "The IBAN of the account, without spaces",
+     "type": "string",
+     "unit": null,
+     "required": false,
+     "critical": true,
+     "hints": [],
+     "checks": [
+      "finance.iban_mod97"
+     ]
+    },
+    {
+     "name": "opening_balance",
+     "description": "The balance at the start of the period",
+     "type": "number",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "closing_balance",
+     "description": "The balance at the end of the period",
+     "type": "number",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "transactions",
+     "description": "The bookings; carried-forward lines are not bookings",
+     "type": "list",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": true
+ },
+ {
+  "ask": "Relevé de compte : titulaire, solde initial, solde final et opérations",
+  "expected": {
+   "intent": "Relevé de compte : titulaire, solde initial, solde final et opérations",
+   "task": "extract",
+   "doc_types": [
+    "finance.bank_statement"
+   ],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "account_holder",
+     "description": "The name of the account holder",
+     "type": "string",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "opening_balance",
+     "description": "The balance at the start of the period",
+     "type": "number",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "closing_balance",
+     "description": "The balance at the end of the period",
+     "type": "number",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "transactions",
+     "description": "The bookings; carried-forward lines are not bookings",
+     "type": "list",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": true
+ },
+ {
+  "ask": "estratto conto: intestatario, saldo iniziale, saldo finale, movimenti",
+  "expected": {
+   "intent": "estratto conto: intestatario, saldo iniziale, saldo finale, movimenti",
+   "task": "extract",
+   "doc_types": [
+    "finance.bank_statement"
+   ],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "account_holder",
+     "description": "The name of the account holder",
+     "type": "string",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "opening_balance",
+     "description": "The balance at the start of the period",
+     "type": "number",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "closing_balance",
+     "description": "The balance at the end of the period",
+     "type": "number",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "transactions",
+     "description": "The bookings; carried-forward lines are not bookings",
+     "type": "list",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": true
+ },
+ {
+  "ask": "Which of these contracts mention a termination notice shorter than 30 days? Quote the clause.",
+  "expected": {
+   "intent": "Which of these contracts mention a termination notice shorter than 30 days? Quote the clause.",
+   "task": "answer",
+   "doc_types": [],
+   "group_by": "document",
+   "fields": [],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": false
+ },
+ {
+  "ask": "Sort this folder by document type and tell me what is missing for each client.",
+  "expected": {
+   "intent": "Sort this folder by document type and tell me what is missing for each client.",
+   "task": "classify",
+   "doc_types": [],
+   "group_by": "document",
+   "fields": [],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": false
+ },
+ {
+  "ask": "Compare the March and April invoices and list changed totals.",
+  "expected": {
+   "intent": "Compare the March and April invoices and list changed totals.",
+   "task": "compare",
+   "doc_types": [
+    "finance.invoice"
+   ],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "total_amount",
+     "description": "The total including VAT",
+     "type": "number",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": true
+ },
+ {
+  "ask": "Summarise each invoice in one sentence.",
+  "expected": {
+   "intent": "Summarise each invoice in one sentence.",
+   "task": "summarise",
+   "doc_types": [
+    "finance.invoice"
+   ],
+   "group_by": "document",
+   "fields": [],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": false
+ },
+ {
+  "ask": "Find all IBANs in these documents",
+  "expected": {
+   "intent": "Find all IBANs in these documents",
+   "task": "find",
+   "doc_types": [],
+   "group_by": "document",
+   "fields": [],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": false
+ },
+ {
+  "ask": "Extract the handwritten total from every invoice",
+  "expected": {
+   "intent": "Extract the handwritten total from every invoice",
+   "task": "extract",
+   "doc_types": [
+    "finance.invoice"
+   ],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "total_amount",
+     "description": "The total including VAT",
+     "type": "number",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [
+    "handwriting"
+   ],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": true
+ },
+ {
+  "ask": "Gesamtbetrag der handschriftlichen Quittungen",
+  "expected": {
+   "intent": "Gesamtbetrag der handschriftlichen Quittungen",
+   "task": "convert",
+   "doc_types": [],
+   "group_by": "document",
+   "fields": [],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [
+    "handwriting"
+   ],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": false
+ },
+ {
+  "ask": "Extract the passport number, surname and date of birth from each passport",
+  "expected": {
+   "intent": "Extract the passport number, surname and date of birth from each passport",
+   "task": "extract",
+   "doc_types": [
+    "finance.passport"
+   ],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "surname",
+     "description": "The surname",
+     "type": "string",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "date_of_birth",
+     "description": "The date of birth",
+     "type": "date",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": true
+ },
+ {
+  "ask": "Extract supplier name and customer name from the bills",
+  "expected": {
+   "intent": "Extract supplier name and customer name from the bills",
+   "task": "extract",
+   "doc_types": [
+    "finance.invoice"
+   ],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "supplier_name",
+     "description": "The name of the supplier who issues the invoice",
+     "type": "string",
+     "unit": null,
+     "required": true,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "customer_name",
+     "description": "The name of the customer the invoice is addressed to",
+     "type": "string",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": true
+ },
+ {
+  "ask": "Give me the line items of every invoice",
+  "expected": {
+   "intent": "Give me the line items of every invoice",
+   "task": "extract",
+   "doc_types": [
+    "finance.invoice"
+   ],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "the_line_items",
+     "description": "the line items",
+     "type": "string",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [
+    "No installed pack knows these fields, so they are read from labels as written. Default: keep them as plain text."
+   ],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": true
+ },
+ {
+  "ask": "Please list project code, client and due date for each document",
+  "expected": {
+   "intent": "Please list project code, client and due date for each document",
+   "task": "extract",
+   "doc_types": [],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "project_code",
+     "description": "project code",
+     "type": "string",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "client",
+     "description": "client",
+     "type": "string",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "due_date",
+     "description": "due date",
+     "type": "string",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [
+    "No installed pack knows these fields, so they are read from labels as written. Default: keep them as plain text."
+   ],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": true
+ },
+ {
+  "ask": "Gib mir Projektnummer und Auftraggeber aus jedem Dokument",
+  "expected": {
+   "intent": "Gib mir Projektnummer und Auftraggeber aus jedem Dokument",
+   "task": "extract",
+   "doc_types": [],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "jedem_dokument",
+     "description": "jedem Dokument",
+     "type": "string",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [
+    "No installed pack knows these fields, so they are read from labels as written. Default: keep them as plain text."
+   ],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": true
+ },
+ {
+  "ask": "Do the totals add up on these invoices?",
+  "expected": {
+   "intent": "Do the totals add up on these invoices?",
+   "task": "extract",
+   "doc_types": [
+    "finance.invoice"
+   ],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "total_amount",
+     "description": "The total including VAT",
+     "type": "number",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [
+    "finance.invoice_arithmetic"
+   ],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": true
+ },
+ {
+  "ask": "Is there a payment reference on the bills?",
+  "expected": {
+   "intent": "Is there a payment reference on the bills?",
+   "task": "answer",
+   "doc_types": [
+    "finance.invoice"
+   ],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "reference",
+     "description": "The payment reference, without spaces",
+     "type": "string",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": false
+ },
+ {
+  "ask": "OCR these scans to plain text",
+  "expected": {
+   "intent": "OCR these scans to plain text",
+   "task": "convert",
+   "doc_types": [],
+   "group_by": "document",
+   "fields": [],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": false
+ },
+ {
+  "ask": "Quel est le montant total de la facture ?",
+  "expected": {
+   "intent": "Quel est le montant total de la facture ?",
+   "task": "answer",
+   "doc_types": [
+    "finance.invoice"
+   ],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "total_amount",
+     "description": "The total including VAT",
+     "type": "number",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": false
+ },
+ {
+  "ask": "Quali fatture hanno una scadenza a gennaio?",
+  "expected": {
+   "intent": "Quali fatture hanno una scadenza a gennaio?",
+   "task": "answer",
+   "doc_types": [
+    "finance.invoice"
+   ],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "due_date",
+     "description": "The date the payment is due",
+     "type": "date",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": false
+ },
+ {
+  "ask": "Extract total and currency",
+  "output_schema": {
+   "type": "object",
+   "properties": {
+    "total": {
+     "type": "number",
+     "description": "The total"
+    },
+    "issued": {
+     "type": "string",
+     "format": "date"
+    },
+    "lines": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    },
+    "paid": {
+     "type": "boolean"
+    },
+    "count": {
+     "type": "integer"
+    },
+    "meta": {
+     "type": "object",
+     "properties": {}
+    },
+    "code": {
+     "type": "string"
+    }
+   }
+  },
+  "expected": {
+   "intent": "Extract total and currency",
+   "task": "extract",
+   "doc_types": [],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "total",
+     "description": "The total",
+     "type": "number",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "issued",
+     "description": "issued",
+     "type": "date",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "lines",
+     "description": "lines",
+     "type": "list",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "paid",
+     "description": "paid",
+     "type": "boolean",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "count",
+     "description": "count",
+     "type": "integer",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "meta",
+     "description": "meta",
+     "type": "object",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "code",
+     "description": "code",
+     "type": "string",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": {
+    "type": "object",
+    "properties": {
+     "total": {
+      "type": "number",
+      "description": "The total"
+     },
+     "issued": {
+      "type": "string",
+      "format": "date"
+     },
+     "lines": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "paid": {
+      "type": "boolean"
+     },
+     "count": {
+      "type": "integer"
+     },
+     "meta": {
+      "type": "object",
+      "properties": {}
+     },
+     "code": {
+      "type": "string"
+     }
+    }
+   },
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": true
+ },
+ {
+  "ask": "from each invoice the VAT rate, vat amount, net amount and the IBAN",
+  "budget": {
+   "max_level": 2,
+   "allow_remote": true
+  },
+  "expected": {
+   "intent": "from each invoice the VAT rate, vat amount, net amount and the IBAN",
+   "task": "extract",
+   "doc_types": [
+    "finance.invoice"
+   ],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "net_amount",
+     "description": "The total before VAT",
+     "type": "number",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "vat_rate",
+     "description": "The VAT rate in per cent, when one rate applies",
+     "type": "number",
+     "unit": "%",
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "vat_amount",
+     "description": "The VAT amount",
+     "type": "number",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "iban",
+     "description": "The IBAN to pay to, without spaces",
+     "type": "string",
+     "unit": null,
+     "required": false,
+     "critical": true,
+     "hints": [],
+     "checks": [
+      "finance.iban_mod97"
+     ]
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 2,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": true
+   },
+   "planner": "rules"
+  },
+  "reads_values": true
+ },
+ {
+  "ask": "List the tax id and the payment reference of every invoice, and check the arithmetic",
+  "expected": {
+   "intent": "List the tax id and the payment reference of every invoice, and check the arithmetic",
+   "task": "extract",
+   "doc_types": [
+    "finance.invoice"
+   ],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "supplier_vat_id",
+     "description": "The supplier's VAT number, without spaces",
+     "type": "string",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": [
+      "finance.vat_id"
+     ]
+    },
+    {
+     "name": "reference",
+     "description": "The payment reference, without spaces",
+     "type": "string",
+     "unit": null,
+     "required": false,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [
+    "finance.invoice_arithmetic"
+   ],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": true
+ },
+ {
+  "ask": "invoice no and invoice date",
+  "expected": {
+   "intent": "invoice no and invoice date",
+   "task": "extract",
+   "doc_types": [
+    "finance.invoice"
+   ],
+   "group_by": "document",
+   "fields": [
+    {
+     "name": "invoice_number",
+     "description": "The invoice number as printed",
+     "type": "string",
+     "unit": null,
+     "required": true,
+     "critical": true,
+     "hints": [],
+     "checks": []
+    },
+    {
+     "name": "invoice_date",
+     "description": "The date the invoice was issued",
+     "type": "date",
+     "unit": null,
+     "required": true,
+     "critical": false,
+     "hints": [],
+     "checks": []
+    }
+   ],
+   "output_schema": null,
+   "record_checks": [],
+   "capabilities": [],
+   "questions": [],
+   "budget": {
+    "max_level": 4,
+    "max_cost": null,
+    "max_seconds": null,
+    "allow_remote": false
+   },
+   "planner": "rules"
+  },
+  "reads_values": true
+ }
+]

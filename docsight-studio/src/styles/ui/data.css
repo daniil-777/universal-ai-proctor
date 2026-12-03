@@ -1,0 +1,331 @@
+/*
+ * Dense data: split pane, data grid, confidence bar, JSON view, keyboard hint.
+ * Skins only: the React half of each component owns behaviour, semantics and accessible names.
+ * Only tokens are used here: no literal colours, radii, durations or shadows.
+ */
+
+@layer components {
+  /* ── Split pane ─────────────────────────────────────────────────────────────────────────────────── */
+  .ds-split {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+  }
+  .ds-split[data-orientation='vertical'] {
+    flex-direction: column;
+  }
+  .ds-split__pane {
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .ds-split__separator {
+    position: relative;
+    z-index: 2;
+    flex: none;
+    background-color: var(--md-sys-color-outline-variant);
+    touch-action: none;
+    outline: none;
+  }
+  .ds-split[data-orientation='horizontal'] > .ds-split__separator {
+    width: 1px;
+    cursor: col-resize;
+  }
+  .ds-split[data-orientation='vertical'] > .ds-split__separator {
+    height: 1px;
+    cursor: row-resize;
+  }
+  /* A generous invisible hit area around the 1 px line. */
+  .ds-split__separator::before {
+    content: '';
+    position: absolute;
+  }
+  .ds-split[data-orientation='horizontal'] > .ds-split__separator::before {
+    inset: 0 -4px;
+  }
+  .ds-split[data-orientation='vertical'] > .ds-split__separator::before {
+    inset: -4px 0;
+  }
+  .ds-split__separator::after {
+    content: '';
+    position: absolute;
+    background-color: var(--md-sys-color-primary);
+    opacity: 0;
+    transition: opacity var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
+  }
+  .ds-split[data-orientation='horizontal'] > .ds-split__separator::after {
+    inset: 0 -1px;
+  }
+  .ds-split[data-orientation='vertical'] > .ds-split__separator::after {
+    inset: -1px 0;
+  }
+  .ds-split__separator:hover::after,
+  .ds-split__separator:focus-visible::after,
+  .ds-split__separator[data-dragging='true']::after {
+    opacity: 1;
+  }
+
+  /* ── Data grid ──────────────────────────────────────────────────────────────────────────────────── */
+  .ds-grid {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    outline: none;
+    font-size: var(--ds-typescale-dense-size);
+    line-height: var(--ds-typescale-dense-line-height);
+    letter-spacing: var(--ds-typescale-dense-tracking);
+    contain: strict;
+  }
+  .ds-grid__header {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    display: grid;
+    background-color: var(--md-sys-color-surface);
+    box-shadow: inset 0 -1px 0 0 var(--md-sys-color-outline-variant);
+  }
+  .ds-grid__row {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: grid;
+    box-shadow: inset 0 -1px 0 0 var(--md-sys-color-outline-variant);
+  }
+  @media (hover: hover) {
+    .ds-grid__row:hover {
+      background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 4%, transparent);
+    }
+  }
+  .ds-grid__row[aria-selected='true'] {
+    background-color: color-mix(in srgb, var(--md-sys-color-primary) 8%, transparent);
+  }
+  .ds-grid__cell,
+  .ds-grid__head {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 0 12px;
+    overflow: hidden;
+    outline-offset: -2px;
+  }
+  .ds-grid__cell > .ds-grid__text {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .ds-grid__cell[data-align='end'],
+  .ds-grid__head[data-align='end'] {
+    justify-content: flex-end;
+    text-align: right;
+  }
+  .ds-grid__cell[data-mono='true'] {
+    font-family: var(--md-ref-typeface-mono);
+    font-size: var(--ds-typescale-code-size);
+  }
+  .ds-grid__head {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--md-sys-color-on-surface-variant);
+    font-family: inherit;
+    font-size: var(--md-sys-typescale-label-medium-size);
+    line-height: var(--md-sys-typescale-label-medium-line-height);
+    font-weight: var(--md-sys-typescale-label-medium-weight);
+    letter-spacing: var(--md-sys-typescale-label-medium-tracking);
+    white-space: nowrap;
+    user-select: none;
+  }
+  .ds-grid__head[data-sortable='true'] {
+    cursor: pointer;
+  }
+  .ds-grid__head .ds-icon {
+    width: 16px;
+    height: 16px;
+    opacity: 0;
+  }
+  .ds-grid__head[aria-sort='ascending'],
+  .ds-grid__head[aria-sort='descending'] {
+    color: var(--md-sys-color-on-surface);
+  }
+  .ds-grid__head[aria-sort='ascending'] .ds-icon,
+  .ds-grid__head[aria-sort='descending'] .ds-icon,
+  .ds-grid__head[data-sortable='true']:hover .ds-icon,
+  .ds-grid__head[data-sortable='true']:focus-visible .ds-icon {
+    opacity: 1;
+  }
+  /* A field cell: value, a status mark, and confidence as a thin bar along the bottom edge. */
+  .ds-grid__cell[data-tone] {
+    background-color: color-mix(in srgb, var(--ds-status-container) 38%, transparent);
+  }
+  .ds-grid__cell[data-tone='success'] {
+    background-color: transparent;
+  }
+  .ds-grid__cell[data-active='true'] {
+    box-shadow: inset 0 0 0 2px var(--md-sys-color-primary);
+  }
+  .ds-grid__cell .ds-confidence[data-variant='edge'] {
+    position: absolute;
+    right: 12px;
+    bottom: 3px;
+    left: 12px;
+  }
+  .ds-grid__empty {
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  /* ── Confidence bar ─────────────────────────────────────────────────────────────────────────────── */
+  .ds-confidence {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+  .ds-confidence__track {
+    position: relative;
+    flex: 1;
+    min-width: 24px;
+    height: 4px;
+    overflow: hidden;
+    border-radius: var(--md-sys-shape-corner-full);
+    background-color: color-mix(in srgb, var(--md-sys-color-on-surface) 12%, transparent);
+  }
+  /* Along the edge of a grid cell the bar is a quiet 2 px line with no track. Values that passed are drawn
+     in a neutral tone, so that only the cells that need attention carry colour. */
+  .ds-confidence[data-variant='edge'] .ds-confidence__track {
+    height: 2px;
+    background-color: transparent;
+  }
+  .ds-confidence[data-variant='edge'][data-tone='success'] .ds-confidence__fill {
+    background-color: color-mix(in srgb, var(--md-sys-color-on-surface-variant) 36%, transparent);
+  }
+  .ds-confidence__fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    border-radius: inherit;
+    background-color: var(--ds-status-color, var(--md-sys-color-primary));
+  }
+  .ds-confidence[data-unknown='true'] .ds-confidence__track {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent 0 3px,
+      color-mix(in srgb, var(--md-sys-color-on-surface) 24%, transparent) 3px 4px
+    );
+  }
+  .ds-confidence__value {
+    flex: none;
+    min-width: 4ch;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-body-small-size);
+    line-height: var(--md-sys-typescale-body-small-line-height);
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  /* ── JSON view ──────────────────────────────────────────────────────────────────────────────────── */
+  .ds-json {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--md-ref-typeface-mono);
+    font-size: var(--ds-typescale-code-size);
+    line-height: 20px;
+    color: var(--md-sys-color-on-surface);
+  }
+  .ds-json ul {
+    margin: 0;
+    padding: 0 0 0 16px;
+    border-left: 1px solid var(--md-sys-color-outline-variant);
+    margin-left: 7px;
+    list-style: none;
+  }
+  .ds-json__row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    min-height: 20px;
+    padding-left: 16px;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  .ds-json__toggle {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: var(--md-sys-shape-corner-extra-small);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+  }
+  .ds-json__toggle .ds-icon {
+    align-self: center;
+    width: 16px;
+    height: 16px;
+    margin-right: -6px;
+    color: var(--md-sys-color-on-surface-variant);
+    transition: transform var(--md-sys-motion-duration-short2) var(--md-sys-motion-easing-standard);
+  }
+  .ds-json__toggle[aria-expanded='true'] .ds-icon {
+    transform: rotate(90deg);
+  }
+  .ds-json__key {
+    color: var(--md-sys-color-primary);
+  }
+  .ds-json__meta {
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .ds-json__value[data-type='string'] {
+    color: var(--md-sys-color-tertiary);
+  }
+  .ds-json__value[data-type='number'] {
+    color: var(--md-sys-color-secondary);
+  }
+  .ds-json__value[data-type='boolean'] {
+    color: var(--md-sys-color-warning);
+  }
+  .ds-json__value[data-type='null'] {
+    color: var(--md-sys-color-on-surface-variant);
+    font-style: italic;
+  }
+
+  /* ── Keyboard hint ──────────────────────────────────────────────────────────────────────────────── */
+  .ds-kbd-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-body-small-size);
+    line-height: var(--md-sys-typescale-body-small-line-height);
+    white-space: nowrap;
+  }
+  .ds-kbd-hint__keys {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+  }
+  .ds-kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+    border-radius: var(--md-sys-shape-corner-extra-small);
+    background-color: var(--md-sys-color-surface-container-high);
+    box-shadow: inset 0 -1px 0 0 var(--md-sys-color-outline-variant);
+    color: var(--md-sys-color-on-surface-variant);
+    font-family: var(--md-ref-typeface-mono);
+    font-size: 0.6875rem;
+    line-height: 1;
+    font-weight: 500;
+  }
+}
